@@ -16,13 +16,13 @@ env:
 
 jobs:
   node:
-    uses: smartfinanceai/github-workflows/.github/workflows/node-checks.yml@main
+    uses: smartfin-ai/github-workflows/.github/workflows/node-checks.yml@main
     with:
       node-version: "22"
     secrets: inherit
 
   security:
-    uses: smartfinanceai/github-workflows/.github/workflows/security-checks.yml@main
+    uses: smartfin-ai/github-workflows/.github/workflows/security-checks.yml@main
     with:
       ecosystem: node
     secrets: inherit

@@ -1,6 +1,6 @@
 "use client";
 
-import { createSmartFinanceClient, type SmartFinanceClient } from "@smartfinanceai/sdk";
+import { createSmartFinanceClient, type SmartFinanceClient } from "@smartfin-ai/sdk";
 
 import { env } from "@/lib/env";
 import { createClient as createBrowserSupabase } from "@/lib/supabase/client";

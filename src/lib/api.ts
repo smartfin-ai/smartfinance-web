@@ -1,4 +1,4 @@
-import { createSmartFinanceClient, type SmartFinanceClient } from "@smartfinanceai/sdk";
+import { createSmartFinanceClient, type SmartFinanceClient } from "@smartfin-ai/sdk";
 
 import { env } from "@/lib/env";
 import { createClient as createServerSupabase } from "@/lib/supabase/server";

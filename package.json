@@ -2,7 +2,7 @@
   "name": "smartfinance-web",
   "version": "0.1.0",
   "private": true,
-  "description": "SmartFinance AI web app (Next.js, i18n he/en, Supabase Auth, @smartfinanceai/sdk)",
+  "description": "SmartFinance AI web app (Next.js, i18n he/en, Supabase Auth, @smartfin-ai/sdk)",
   "engines": {
     "node": ">=20"
   },
@@ -15,7 +15,7 @@
     "test": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
-    "@smartfinanceai/sdk": "0.1.0",
+    "@smartfin-ai/sdk": "0.1.0",
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.49.1",
     "next": "^15.3.0",

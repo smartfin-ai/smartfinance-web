@@ -1,10 +1,10 @@
 # smartfinance-web
 
 The SmartFinance AI web application: Next.js (App Router) + TypeScript, Hebrew (RTL) and English (LTR)
-via `next-intl`, Supabase Auth, and the typed API client `@smartfinanceai/sdk`. Deployed on Vercel.
+via `next-intl`, Supabase Auth, and the typed API client `@smartfin-ai/sdk`. Deployed on Vercel.
 
-Part of the [SmartFinance AI](https://github.com/smartfinanceai) organization.
-Main project document: [smartfinance-api README](https://github.com/smartfinanceai/smartfinance-api#readme).
+Part of the [SmartFinance AI](https://github.com/smartfin-ai) organization.
+Main project document: [smartfinance-api README](https://github.com/smartfin-ai/smartfinance-api#readme).
 
 Area lead: **Osher** (frontend architecture, design system, all product screens, SDK/Realtime integration,
 accessibility, i18n upkeep). Nisan maintains the SDK contract, environments and CI wiring.
@@ -61,8 +61,8 @@ npm run dev                          # http://localhost:3000/he
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-Until `@smartfinanceai/sdk@0.1.0` is published, install it from the local build for development only:
-`npm install ../smartfinance-packages/sdk/smartfinanceai-sdk-0.1.0.tgz --no-save`
+Until `@smartfin-ai/sdk@0.1.0` is published, install it from the local build for development only:
+`npm install ../smartfinance-packages/sdk/smartfin-ai-sdk-0.1.0.tgz --no-save`
 (never commit a `file:` dependency; the lockfile is created from the published package).
 
 ## Environment variables
@@ -87,12 +87,12 @@ environment (and `http://localhost:3000/auth/callback`).
 
 `.github/workflows/ci.yml` calls the shared `node-checks.yml` (npm ci → lint → typecheck → test → build)
 and `security-checks.yml` (gitleaks + npm audit) from
-[github-workflows](https://github.com/smartfinanceai/github-workflows).
+[github-workflows](https://github.com/smartfin-ai/github-workflows).
 
 ## Related repositories
 
-- [smartfinance-api](https://github.com/smartfinanceai/smartfinance-api) — main document, the API
-- [smartfinance-packages](https://github.com/smartfinanceai/smartfinance-packages) — contract + SDK
-- [smartfinance-core](https://github.com/smartfinanceai/smartfinance-core)
-- [smartfinance-intelligence](https://github.com/smartfinanceai/smartfinance-intelligence)
-- [github-workflows](https://github.com/smartfinanceai/github-workflows)
+- [smartfinance-api](https://github.com/smartfin-ai/smartfinance-api) — main document, the API
+- [smartfinance-packages](https://github.com/smartfin-ai/smartfinance-packages) — contract + SDK
+- [smartfinance-core](https://github.com/smartfin-ai/smartfinance-core)
+- [smartfinance-intelligence](https://github.com/smartfin-ai/smartfinance-intelligence)
+- [github-workflows](https://github.com/smartfin-ai/github-workflows)

@@ -1,4 +1,4 @@
-import { ApiError, NetworkError, type DashboardSummary, type Me } from "@smartfinanceai/sdk";
+import { ApiError, NetworkError, type DashboardSummary, type Me } from "@smartfin-ai/sdk";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 
 import { CreateWorkspaceForm } from "@/components/CreateWorkspaceForm";

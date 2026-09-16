@@ -1,6 +1,6 @@
 "use client";
 
-import { ApiError } from "@smartfinanceai/sdk";
+import { ApiError } from "@smartfin-ai/sdk";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
