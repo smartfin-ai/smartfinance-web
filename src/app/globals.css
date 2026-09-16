@@ -1,0 +1,113 @@
+/* Base styles only. The design system is Osher's area; keep logical properties for RTL/LTR. */
+:root {
+  --sf-bg: #f7f8fa;
+  --sf-surface: #ffffff;
+  --sf-text: #1b1f24;
+  --sf-muted: #5c6470;
+  --sf-border: #d9dee5;
+  --sf-primary: #0f766e;
+  --sf-danger: #b42318;
+  --sf-radius: 10px;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--sf-bg);
+  color: var(--sf-text);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Heebo",
+    Arial,
+    sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--sf-primary);
+}
+
+.sf-container {
+  max-inline-size: 960px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  padding-block: 24px;
+}
+
+.sf-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+  border-block-end: 1px solid var(--sf-border);
+}
+
+.sf-card {
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  padding: 16px;
+}
+
+.sf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.sf-form {
+  display: grid;
+  gap: 10px;
+  max-inline-size: 360px;
+}
+
+.sf-form input,
+.sf-form button,
+.sf-button {
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: var(--sf-radius);
+  border: 1px solid var(--sf-border);
+}
+
+.sf-form button,
+.sf-button {
+  background: var(--sf-primary);
+  color: #fff;
+  border-color: var(--sf-primary);
+  cursor: pointer;
+}
+
+.sf-button--ghost {
+  background: transparent;
+  color: var(--sf-text);
+}
+
+.sf-muted {
+  color: var(--sf-muted);
+}
+
+.sf-error {
+  color: var(--sf-danger);
+}
+
+.sf-amount {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}

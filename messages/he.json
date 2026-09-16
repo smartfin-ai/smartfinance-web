@@ -1,0 +1,108 @@
+{
+  "app": {
+    "name": "SmartFinance AI",
+    "tagline": "ניהול פיננסי אישי, משפחתי ועסקי"
+  },
+  "locale": {
+    "label": "שפה",
+    "he": "עברית",
+    "en": "English"
+  },
+  "home": {
+    "brand": "SmartFinance AI",
+    "title": "כל הכסף שלכם במקום אחד",
+    "subtitle": "הכנסות, הוצאות, תקציבים ויעדים במרחב עבודה משותף ומאובטח, עם תחזית והסברים.",
+    "cta": "כניסה"
+  },
+  "nav": {
+    "main": "ניווט ראשי",
+    "dashboard": "לוח בקרה"
+  },
+  "auth": {
+    "title": "כניסה ל-SmartFinance AI",
+    "signinTitle": "כניסה",
+    "signupTitle": "הרשמה",
+    "resetTitle": "איפוס סיסמה",
+    "email": "דוא״ל",
+    "password": "סיסמה",
+    "signinAction": "כניסה",
+    "signupAction": "יצירת חשבון",
+    "resetAction": "שליחת קישור לאיפוס",
+    "google": "המשך עם Google",
+    "toSignup": "אין לך חשבון? הרשמה",
+    "toReset": "שכחת סיסמה?",
+    "toSignin": "חזרה לכניסה",
+    "checkEmail": "שלחנו קישור אימות לדוא״ל שלך.",
+    "resetSent": "אם הכתובת קיימת, נשלח אליה קישור לאיפוס.",
+    "genericError": "משהו השתבש. נסו שוב.",
+    "signOut": "יציאה"
+  },
+  "workspace": {
+    "name": "שם המרחב",
+    "type": "סוג המרחב",
+    "typePersonal": "אישי",
+    "typeFamily": "משפחתי",
+    "create": "יצירת מרחב",
+    "apiError": "השרת החזיר שגיאה ({code}).",
+    "genericError": "משהו השתבש. נסו שוב."
+  },
+  "dashboard": {
+    "title": "לוח בקרה",
+    "period": "{workspace} · {start} – {end}",
+    "balance": "יתרה כוללת",
+    "income": "הכנסות החודש",
+    "expense": "הוצאות החודש",
+    "net": "חיסכון נטו",
+    "budgetUsage": "תקציב: נוצלו {spent} מתוך {limit} ({level})",
+    "budgetLevel": {
+      "ok": "בטווח",
+      "warning_70": "מעל 70%",
+      "warning_90": "מעל 90%",
+      "exceeded": "חריגה"
+    },
+    "upcoming": "התחייבויות קרובות",
+    "noUpcoming": "אין חיובים או הכנסות קבועים ב-30 הימים הקרובים.",
+    "txType": {
+      "income": "הכנסה",
+      "expense": "הוצאה",
+      "transfer": "העברה"
+    },
+    "noWorkspace": "עדיין אין לך מרחב עבודה. צרו מרחב אישי או משפחתי כדי להתחיל.",
+    "apiError": "לא ניתן לטעון נתונים מהשרת ({code})."
+  },
+  "insights": {
+    "budget_threshold": "התקציב {category_id} הגיע ל-{utilization_pct}% ({spent} מתוך {limit}).",
+    "budget_exceeded": "חריגה מהתקציב {category_id}: {spent} מתוך {limit}.",
+    "budget_pace": "בקצב הנוכחי התקציב {category_id} צפוי להגיע ל-{projected} לעומת מסגרת של {limit}.",
+    "category_spike": "ההוצאה על {category_id} עלתה ב-{pct_change}% לעומת אותה תקופה בחודש הקודם ({previous} → {current}).",
+    "negative_balance_forecast": "היתרה צפויה להיות שלילית ({balance}) ב-{date}.",
+    "large_upcoming_charge": "חיוב משמעותי של {amount} צפוי ב-{due_date}.",
+    "possible_duplicate": "ייתכן שתנועה של {amount} נרשמה פעמיים ({first_date}, {second_date}). כדאי לבדוק.",
+    "goal_off_pace": "כדי להגיע ליעד עד {target_date} צריך לחסוך {required_per_month} בחודש; נותרו {remaining}."
+  },
+  "copilot": {
+    "disclaimer": "המידע מוצג לצורכי עזר בלבד ואינו מהווה ייעוץ פיננסי או הבטחה לתחזית."
+  },
+  "categories": {
+    "salary": "משכורת",
+    "other_income": "הכנסות אחרות",
+    "housing": "דיור",
+    "groceries": "מזון וסופר",
+    "transport": "תחבורה",
+    "utilities": "חשבונות",
+    "health": "בריאות",
+    "education": "חינוך",
+    "leisure": "פנאי",
+    "other_expense": "הוצאות אחרות"
+  },
+  "errors": {
+    "unauthorized": "יש להתחבר מחדש.",
+    "forbidden": "אין לך הרשאה לפעולה הזו.",
+    "not_found": "הפריט לא נמצא.",
+    "version_conflict": "הרשומה עודכנה על ידי משתמש אחר. טענו מחדש ונסו שוב.",
+    "validation_error": "חלק מהנתונים אינם תקינים.",
+    "rate_limited": "יותר מדי בקשות. נסו שוב בעוד רגע.",
+    "provider_unavailable": "העוזר אינו זמין כרגע; שאר הפעולות ממשיכות לעבוד.",
+    "network": "אין חיבור לשרת."
+  }
+}

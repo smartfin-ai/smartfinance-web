@@ -1,0 +1,98 @@
+# smartfinance-web
+
+The SmartFinance AI web application: Next.js (App Router) + TypeScript, Hebrew (RTL) and English (LTR)
+via `next-intl`, Supabase Auth, and the typed API client `@smartfinanceai/sdk`. Deployed on Vercel.
+
+Part of the [SmartFinance AI](https://github.com/smartfinanceai) organization.
+Main project document: [smartfinance-api README](https://github.com/smartfinanceai/smartfinance-api#readme).
+
+Area lead: **Osher** (frontend architecture, design system, all product screens, SDK/Realtime integration,
+accessibility, i18n upkeep). Nisan maintains the SDK contract, environments and CI wiring.
+
+## What lives here (and what does not)
+
+| Here | Not here |
+|---|---|
+| Screens, forms, navigation, design system, translations, Supabase Auth session, SDK calls, Realtime refresh | Business rules and money math (→ `core`, `api`), API models (→ `packages`), direct database access |
+
+The browser never talks to PostgREST directly for business data: all reads and writes go through the SDK
+to the API, which enforces permissions. Supabase is used from the browser only for **Auth** and
+**Realtime** (change notifications).
+
+## Folder structure
+
+```
+src/app/[locale]/            locale-prefixed routes (he default, en)
+  layout.tsx                 <html lang dir> + NextIntlClientProvider
+  page.tsx                   landing
+  login/page.tsx             email/password, sign-up, reset, Google (LoginForm)
+  (app)/layout.tsx           protected area: requires a session, header with locale switcher + sign out
+  (app)/dashboard/page.tsx   first SDK-backed screen: me + dashboard summary, create-workspace when empty
+src/app/auth/callback/route.ts   OAuth / magic-link code exchange
+src/i18n/                    routing (locales, direction) + request config (messages)
+src/middleware.ts            next-intl locale routing + Supabase session refresh
+src/lib/supabase/            browser / server / middleware clients
+src/lib/api.ts, api-client.ts    SDK client factories (server and browser) that forward the Supabase JWT
+src/components/              LoginForm, CreateWorkspaceForm, LocaleSwitcher, SignOutButton
+messages/he.json, en.json    all display text, including insight message keys and default category names
+scripts/check-i18n.mjs       fails on key mismatch or hard-coded Hebrew in src/ (runs as `npm test`)
+```
+
+## Rules
+
+- **No hard-coded display text** in components; every string is a key in both `messages/*.json`.
+  `npm test` enforces this.
+- `locale` and `dir` are set once on `<html>`; components use CSS logical properties
+  (`margin-inline`, `padding-block`, …). Numbers, dates and currency go through `next-intl`'s formatter.
+- Amounts arrive from the API as decimal strings; format them, never do arithmetic in the browser.
+- API errors are `ApiError` instances with a stable `code`; map codes to `errors.*` keys.
+
+## Requirements
+
+Node ≥ 20 (CI uses 22), a token with `read:packages` to install the SDK from GitHub Packages.
+
+## Local development
+
+```bash
+cp .env.example .env.local           # API URL + Supabase URL/anon key
+export NODE_AUTH_TOKEN=<read:packages token>    # Windows: $env:NODE_AUTH_TOKEN="..."
+npm install                          # first install after the SDK is published creates package-lock.json
+npm run dev                          # http://localhost:3000/he
+npm run lint && npm run typecheck && npm test && npm run build
+```
+
+Until `@smartfinanceai/sdk@0.1.0` is published, install it from the local build for development only:
+`npm install ../smartfinance-packages/sdk/smartfinanceai-sdk-0.1.0.tgz --no-save`
+(never commit a `file:` dependency; the lockfile is created from the published package).
+
+## Environment variables
+
+| Variable | Where | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_API_BASE_URL` | Vercel (per environment), `.env.local` | API origin, e.g. `https://api-test.…` |
+| `NEXT_PUBLIC_SUPABASE_URL` | same | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | same | public anon key (RLS protects data) |
+| `NODE_AUTH_TOKEN` | Vercel build, CI, local shell | installs the private SDK |
+
+Supabase Auth → URL configuration must list `https://<domain>/auth/callback` for every Vercel
+environment (and `http://localhost:3000/auth/callback`).
+
+## Deployment (Vercel)
+
+- Import the repo into Vercel (framework: Next.js). Preview deployments for every PR, a fixed test
+  environment (branch `test` or a preview alias), Production from `main`.
+- Set the variables above per environment; add `NODE_AUTH_TOKEN` as a build variable.
+
+## CI
+
+`.github/workflows/ci.yml` calls the shared `node-checks.yml` (npm ci → lint → typecheck → test → build)
+and `security-checks.yml` (gitleaks + npm audit) from
+[github-workflows](https://github.com/smartfinanceai/github-workflows).
+
+## Related repositories
+
+- [smartfinance-api](https://github.com/smartfinanceai/smartfinance-api) — main document, the API
+- [smartfinance-packages](https://github.com/smartfinanceai/smartfinance-packages) — contract + SDK
+- [smartfinance-core](https://github.com/smartfinanceai/smartfinance-core)
+- [smartfinance-intelligence](https://github.com/smartfinanceai/smartfinance-intelligence)
+- [github-workflows](https://github.com/smartfinanceai/github-workflows)

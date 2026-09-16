@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: read
+
+env:
+  NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+  NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
+
+jobs:
+  node:
+    uses: smartfinanceai/github-workflows/.github/workflows/node-checks.yml@main
+    with:
+      node-version: "22"
+    secrets: inherit
+
+  security:
+    uses: smartfinanceai/github-workflows/.github/workflows/security-checks.yml@main
+    with:
+      ecosystem: node
+    secrets: inherit
