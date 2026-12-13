@@ -6,7 +6,14 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 
 type WorkspaceOption = Pick<Workspace, "id" | "name" | "role">;
-const sections = ["dashboard", "accounts", "categories", "transactions"] as const;
+const sections = [
+  "dashboard", "transactions", "accounts", "categories", "planning", "recurring", "reports", "copilot", "alerts", "activity",
+] as const;
+const icons = {
+  dashboard: "◫", transactions: "⇄", accounts: "▤", categories: "◇", planning: "◎",
+  recurring: "↻", reports: "▥", copilot: "✦", alerts: "⌁", activity: "◷",
+};
+const mobileSections = new Set<string>(["dashboard", "transactions", "planning"]);
 
 export function WorkspaceSwitcher({ workspaces }: { workspaces: WorkspaceOption[] }) {
   const t = useTranslations("workspace");
@@ -39,21 +46,31 @@ export function AppNav({ workspaces }: { workspaces: WorkspaceOption[] }) {
   const pathname = usePathname();
   const [, scope, id] = pathname.split("/");
   const selected = (scope === "w" && workspaces.find((item) => item.id === id)) || workspaces[0];
-  const links = selected ? sections.map((section) => ({
+  const links: { label: keyof typeof icons | "workspaceSettings" | "profile"; href: string; mark: string }[] = selected ? sections.map((section) => ({
     label: section,
     href: `/w/${selected.id}/${section}`,
-  })) : [{ label: "dashboard" as const, href: "/dashboard" }];
-  const profile = selected ? `/w/${selected.id}/profile` : "/profile";
+    mark: icons[section],
+  })) : [{ label: "dashboard", href: "/dashboard", mark: icons.dashboard }];
+  if (selected?.role === "owner") links.push({ label: "workspaceSettings", href: `/w/${selected.id}/settings`, mark: "⚙" });
+  links.push({ label: "profile", href: selected ? `/w/${selected.id}/profile` : "/profile", mark: "◉" });
+  const current = (href: string) => pathname === href ? "page" : pathname.startsWith(`${href}/`) ? "location" : undefined;
   return (
     <nav className="sf-sidebar" aria-label={t("main")}>
-      {links.map(({ href, label }) => (
-        <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{t(label)}</Link>
+      {links.map(({ href, label, mark }) => (
+        <Link key={href} href={href} aria-current={current(href)} className={mobileSections.has(label) ? "sf-mobile-primary" : "sf-desktop-link"}>
+          <span aria-hidden="true">{mark}</span>{t(label)}
+        </Link>
       ))}
-      {selected?.role === "owner" && (
-        <Link href={`/w/${selected.id}/settings`}
-          aria-current={pathname === `/w/${selected.id}/settings` ? "page" : undefined}>{t("workspaceSettings")}</Link>
-      )}
-      <Link href={profile} aria-current={pathname === profile ? "page" : undefined}>{t("profile")}</Link>
+      <details className="sf-mobile-menu" key={pathname}>
+        <summary><span aria-hidden="true">☰</span>{t("more")}</summary>
+        <div className="sf-card sf-mobile-menu-panel">
+          {links.filter(({ label }) => !mobileSections.has(label)).map(({ href, label, mark }) =>
+            <Link key={href} href={href} aria-current={current(href)} onClick={(event) => {
+              const menu = event.currentTarget.closest("details");
+              if (menu) menu.open = false;
+            }}><span aria-hidden="true">{mark}</span>{t(label)}</Link>)}
+        </div>
+      </details>
     </nav>
   );
 }

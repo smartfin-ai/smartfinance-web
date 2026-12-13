@@ -1,7 +1,151 @@
 {
+  "planning": {
+    "subtitle": "Track monthly spending and save toward a target.",
+    "budgets": "Budgets",
+    "goals": "Savings goals",
+    "newBudget": "New budget",
+    "newGoal": "New savings goal",
+    "overall": "Overall monthly budget",
+    "categoryBudget": "Category budget",
+    "limit": "Budget limit",
+    "deleteBudget": "Delete this budget?",
+    "remaining": "{value} remaining",
+    "projected": "Projected spending {value}",
+    "targetAmount": "Target amount",
+    "savedAmount": "Amount saved",
+    "targetDate": "Target date",
+    "monthlyContribution": "Planned monthly contribution",
+    "noGoals": "No savings goals yet.",
+    "goalAmounts": "{saved} saved of {target}",
+    "goalDue": "Due {date}",
+    "requiredMonthly": "{value} per month needed",
+    "achieved": "Goal reached",
+    "onTrack": "On track",
+    "offTrack": "Behind schedule"
+  },
+  "recurring": {
+    "subtitle": "Manage scheduled income, expenses and transfers.",
+    "new": "New recurring rule",
+    "frequency": "Frequency",
+    "interval": "Repeat every (number of periods)",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "start": "Start date",
+    "end": "End date",
+    "paused": "Paused",
+    "ended": "Finished",
+    "next": "Next occurrence {date}",
+    "pause": "Pause",
+    "resume": "Resume",
+    "cancel": "Cancel schedule",
+    "confirmCancel": "Cancel future occurrences of this rule?",
+    "empty": "No recurring rules yet."
+  },
+  "reports": {
+    "subtitle": "Preview your data and export a report for the selected period.",
+    "new": "Report settings",
+    "kind": "Report type",
+    "transactions": "Transaction ledger",
+    "summary": "Period summary",
+    "format": "File format",
+    "csv": "CSV",
+    "xlsx": "Excel",
+    "pdf": "PDF",
+    "preview": "Preview",
+    "previewEmpty": "Choose a period and open the preview.",
+    "invalidRange": "The end date must be on or after the start date.",
+    "previewError": "Could not load the report preview.",
+    "generateError": "Could not retrieve the report. Try again.",
+    "generate": "Generate report",
+    "download": "Download report",
+    "preparing": "Preparing the report…",
+    "status": {
+      "queued": "Queued",
+      "running": "Preparing",
+      "succeeded": "Report ready.",
+      "failed": "Report generation failed."
+    }
+  },
+  "alerts": {
+    "markRead": "Mark as read",
+    "dismiss": "Dismiss",
+    "all": "All alerts",
+    "unread": "Unread",
+    "empty": "No alerts to display."
+  },
+  "activity": {
+    "subtitle": "See recent changes in this workspace.",
+    "empty": "No activity recorded yet.",
+    "operation": "Workspace change",
+    "system": "System",
+    "entry": "{entity} · {action}",
+    "entities": {
+      "transaction": "Transaction",
+      "account": "Account",
+      "budget": "Budget",
+      "goal": "Savings goal",
+      "workspace": "Workspace",
+      "member": "Member",
+      "category": "Category",
+      "recurring_rule": "Recurring rule"
+    },
+    "actions": {
+      "created": "Created",
+      "updated": "Updated",
+      "deleted": "Deleted",
+      "archived": "Archived",
+      "removed": "Removed",
+      "invited": "Invited",
+      "joined": "Joined",
+      "role_changed": "Role changed"
+    }
+  },
+  "csvImport": {
+    "title": "Import CSV",
+    "file": "CSV file",
+    "formatHint": "Use a UTF-8 CSV with date and signed amount columns. A positive amount is income.",
+    "mapping": "Match column names",
+    "columns": {
+      "date": "Date header",
+      "amount": "Amount header",
+      "description": "Description header",
+      "category": "Category header"
+    },
+    "preview": "Preview import",
+    "invalidFile": "Choose a CSV file up to 5 MB.",
+    "failed": "The import could not be completed.",
+    "importing": "Importing selected transactions…",
+    "imported": "{count} transactions were imported.",
+    "counts": "{ok} valid · {duplicate} duplicates · {error} errors",
+    "row": "Row",
+    "statusLabel": "Status",
+    "include": "Include",
+    "includeRow": "Include row {row}",
+    "previous": "Previous page",
+    "commit": "Import {count} transactions",
+    "status": {
+      "ok": "Valid",
+      "duplicate": "Duplicate",
+      "error": "Error"
+    },
+    "rowErrors": {
+      "invalidDate": "Invalid date",
+      "invalidAmount": "Invalid amount",
+      "zeroAmount": "Amount is zero",
+      "generic": "Invalid row"
+    }
+  },
   "app": {
     "name": "SmartFinance AI",
     "tagline": "Personal, family and business finance management"
+  },
+  "install": {
+    "action": "Install app",
+    "offlineTitle": "You’re offline",
+    "offlineCopy": "Reconnect to view your SmartFinance workspace.",
+    "tryAgain": "Try again"
   },
   "locale": {
     "label": "Language",
@@ -9,6 +153,9 @@
     "en": "English"
   },
   "home": {
+    "headline": "Know where your",
+    "headlineAccent": "money goes.",
+    "demo": "Explore the demo",
     "brand": "SmartFinance",
     "title": "All of your money in one place",
     "subtitle": "See what comes in, what goes out, and what’s ahead in one shared workspace.",
@@ -24,6 +171,13 @@
     "familyCopy": "Choose a personal or family workspace to manage your money."
   },
   "nav": {
+    "more": "More",
+    "planning": "Budgets & goals",
+    "recurring": "Recurring",
+    "reports": "Reports",
+    "copilot": "Copilot",
+    "activity": "Activity",
+    "alerts": "Alerts",
     "main": "Main navigation",
     "dashboard": "Dashboard",
     "account": "Account",
@@ -35,6 +189,10 @@
     "profile": "Profile settings"
   },
   "auth": {
+    "callbackError": "The sign-in link could not be verified. Request a new link or sign in again.",
+    "signinError": "Sign-in failed. Check your email and password.",
+    "updateTitle": "New password",
+    "updateAction": "Update password",
     "title": "Sign in to SmartFinance AI",
     "signinTitle": "Sign in",
     "signupTitle": "Create an account",
@@ -55,6 +213,27 @@
     "emailOption": "Or continue with email"
   },
   "workspace": {
+    "timezone": "Time zone",
+    "baseCurrency": "Base currency",
+    "members": "Workspace members",
+    "invite": "Create invitation",
+    "inviteEmail": "Invitee email",
+    "role": "Role",
+    "roles": {
+      "owner": "Owner",
+      "member": "Member",
+      "viewer": "Viewer"
+    },
+    "inviteLink": "Invitation link",
+    "copyLink": "Copy invitation link",
+    "copied": "Copied.",
+    "linkUnavailable": "The server recorded the invitation but returned no shareable link.",
+    "invited": "Invited",
+    "removeMember": "Remove member",
+    "confirmRemove": "Remove {email} from this workspace?",
+    "inviteTitle": "Workspace invitation",
+    "inviteAccount": "You are signed in as {email}.",
+    "acceptInvite": "Join workspace",
     "name": "Workspace name",
     "type": "Workspace type",
     "typePersonal": "Personal",
@@ -69,6 +248,44 @@
     "confirmDelete": "Permanently delete {name} and its financial data?"
   },
   "dashboard": {
+    "overview": "Financial overview",
+    "dateRange": "{start} to {end}",
+    "asOf": "As of {date}",
+    "metricSource": "View transactions for {metric}",
+    "trendTitle": "Income & spending",
+    "trendSubtitle": "Six-month cash flow",
+    "pointLabel": "{month} · Income {income} · Spending {expense}",
+    "noTrend": "No monthly data available.",
+    "monthlyBudget": "Monthly budget",
+    "budgetDetails": "View budgets",
+    "recent": "Recent transactions",
+    "recentPeriod": "In the selected month",
+    "allTransactions": "View transactions",
+    "forecastTitle": "Cash flow forecast",
+    "forecastSubtitle": "Next 30 days",
+    "knownBalance": "Known cash flow",
+    "estimatedBalance": "Including estimates",
+    "forecastHistory": "Estimates use activity from {start} to {end}.",
+    "forecastLimited": "There is too little history for an estimate. The forecast uses known commitments.",
+    "forecastDetails": "Forecast details",
+    "dataUnavailable": "Data is unavailable right now.",
+    "insightsTitle": "Insights",
+    "noInsights": "No insights to display yet.",
+    "unspecifiedCategory": "Category",
+    "source": {
+      "tx": "Transaction",
+      "budget": "Budget",
+      "goal": "Savings goal",
+      "rule": "Recurring rule"
+    },
+    "demoNotice": "Demo workspace with sample data",
+    "demoWorkspace": "Household workspace",
+    "demoAccount": "Checking account",
+    "demoSalary": "Monthly salary",
+    "demoGroceries": "Weekly groceries",
+    "demoHousing": "Rent",
+    "demoInternet": "Home internet",
+    "demoInsurance": "Insurance",
     "title": "Dashboard",
     "period": "{workspace} · {start} – {end}",
     "balance": "Total balance",
@@ -110,6 +327,23 @@
     "goal_off_pace": "To reach the goal by {target_date} you need to save {required_per_month} per month; {remaining} remaining."
   },
   "copilot": {
+    "subtitle": "Ask about your workspace, review the forecast and see what changed.",
+    "conversation": "Conversation",
+    "history": "Conversation history",
+    "start": "Try asking what drove your spending this month.",
+    "question": "Your question",
+    "send": "Send",
+    "working": "Checking workspace data…",
+    "clear": "New conversation",
+    "unavailable": "The assistant is unavailable right now.",
+    "opening": "Opening balance",
+    "minimum": "Lowest estimated balance {amount} on {date}",
+    "tools": {
+      "get_month_summary": "Monthly summary",
+      "compare_periods": "Period comparison",
+      "get_budget_status": "Budget data",
+      "run_cashflow_forecast": "Forecast data"
+    },
     "disclaimer": "This information is provided as assistance only and is not financial advice or a guaranteed forecast."
   },
   "categories": {
@@ -135,6 +369,9 @@
     "network": "No connection to the server."
   },
   "p1": {
+    "tagFilter": "Filter by tag",
+    "note": "Note",
+    "tags": "Tags, separated by commas",
     "loading": "Loading…",
     "loadError": "Could not load this data. Reload to try again.",
     "retry": "Try again",

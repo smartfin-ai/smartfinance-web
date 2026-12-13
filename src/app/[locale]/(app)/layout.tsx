@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { Brand } from "@/components/Brand";
+import { InstallApp } from "@/components/InstallApp";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { SignOutButton } from "@/components/SignOutButton";
 import { AppNav, WorkspaceSwitcher } from "@/components/AppNav";
@@ -43,7 +44,8 @@ export default async function AppLayout({
               <summary>{workspaceText("new")}</summary>
               <div className="sf-card sf-account-panel"><CreateWorkspaceForm locale={locale} /></div>
             </details>
-            <LocaleSwitcher />
+            <LocaleSwitcher persist />
+            <InstallApp />
             <details className="sf-account">
               <summary><span className="sf-avatar" aria-hidden="true" />{t("account")}</summary>
               <div className="sf-card sf-account-panel">

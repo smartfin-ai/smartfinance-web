@@ -39,6 +39,8 @@ export function TransactionForm({ locale, workspaceId, accounts, categories, tod
       const counterparty = transfer ? field(data, "destination") : undefined;
       const category = transfer ? transaction?.category_id : field(data, "category");
       const description = field(data, "description");
+      const note = field(data, "note");
+      const tags = field(data, "tags").split(",").map((tag) => tag.trim()).filter(Boolean);
       if (transaction) {
         await api.transactions.update(workspaceId, transaction.id, {
           ...values,
@@ -46,6 +48,8 @@ export function TransactionForm({ locale, workspaceId, accounts, categories, tod
           category_id: category || null,
           counterparty_account_id: counterparty,
           description: description || null,
+          note: note || null,
+          tags,
         });
         return;
       }
@@ -55,6 +59,8 @@ export function TransactionForm({ locale, workspaceId, accounts, categories, tod
         category_id: category || undefined,
         counterparty_account_id: counterparty,
         description: description || undefined,
+        note: note || undefined,
+        tags,
       };
       await api.transactions.create(workspaceId, body, attempts.keyFor(body));
       attempts.complete(body);
@@ -97,6 +103,8 @@ export function TransactionForm({ locale, workspaceId, accounts, categories, tod
       </label>
       <label>{t("date")}<input type="date" name="date" required defaultValue={transaction?.value_date ?? today} /></label>
       <label>{t("description")}<input name="description" maxLength={200} defaultValue={transaction?.description ?? ""} /></label>
+      <label>{t("note")}<textarea name="note" maxLength={1000} defaultValue={transaction?.note ?? ""} /></label>
+      <label>{t("tags")}<input name="tags" defaultValue={transaction?.tags.join(", ") ?? ""} /></label>
     </MutationForm>
     {transaction && <MutationForm action={t("delete")} confirmation={t("confirmTransactionDelete")}
       onSave={() => getBrowserApi(locale).transactions.delete(workspaceId, transaction.id)} />}

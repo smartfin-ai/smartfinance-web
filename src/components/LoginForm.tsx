@@ -8,17 +8,18 @@ import { createClient } from "@/lib/supabase/client";
 
 type Mode = "signin" | "signup" | "reset";
 
-export function LoginForm({ locale }: { locale: string }) {
+export function LoginForm({ locale, next, callbackFailed }: { locale: string; next: string; callbackFailed?: boolean }) {
   const t = useTranslations("auth");
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(callbackFailed ? t("callbackError") : null);
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const callbackUrl = () => `${window.location.origin}/auth/callback?next=/${locale}/dashboard`;
+  const callbackUrl = (destination: string) =>
+    `${window.location.origin}/auth/callback?${new URLSearchParams({ next: destination })}`;
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -30,24 +31,24 @@ export function LoginForm({ locale }: { locale: string }) {
       if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        router.replace(`/${locale}/dashboard`);
+        router.replace(next);
       } else if (mode === "signup") {
         const { error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: callbackUrl(), data: { locale } },
+          options: { emailRedirectTo: callbackUrl(next), data: { locale } },
         });
         if (error) throw error;
         setNotice(t("checkEmail"));
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/auth/callback?next=/${locale}/dashboard`,
+          redirectTo: callbackUrl(`/${locale}/update-password`),
         });
         if (error) throw error;
         setNotice(t("resetSent"));
       }
-    } catch (e) {
-      setError(e instanceof Error ? e.message : t("genericError"));
+    } catch {
+      setError(t(mode === "signin" ? "signinError" : "genericError"));
     } finally {
       setBusy(false);
     }
@@ -57,12 +58,14 @@ export function LoginForm({ locale }: { locale: string }) {
     setBusy(true);
     setError(null);
     const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: callbackUrl() },
-    });
-    if (error) {
-      setError(error.message);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: callbackUrl(next) },
+      });
+      if (error) throw error;
+    } catch {
+      setError(t("genericError"));
       setBusy(false);
     }
   }

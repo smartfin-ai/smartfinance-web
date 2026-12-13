@@ -4,6 +4,20 @@ type SearchParams = Record<string, string | string[] | undefined>;
 type LedgerQuery = NonNullable<operations["listTransactions"]["parameters"]["query"]>;
 export const transactionTypes = ["income", "expense", "transfer"] as const;
 
+export function monthParam(value: string | string[] | undefined) {
+  if (typeof value === "string" && /^(?!0000)\d{4}-(0[1-9]|1[0-2])$/.test(value)) return value;
+}
+
+export function monthRange(month: string) {
+  const end = new Date(`${month}-01T00:00:00Z`);
+  end.setUTCMonth(end.getUTCMonth() + 1, 0);
+  return { from: `${month}-01`, to: end.toISOString().slice(0, 10) };
+}
+
+export function todayIn(timeZone: string) {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone }).format(new Date());
+}
+
 function dateParam(value: string | undefined) {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith("0000")) return;
   const date = new Date(value);
@@ -25,6 +39,7 @@ export function ledgerQuery(params: SearchParams): LedgerQuery {
     account_id: idParam(single("account_id")),
     category_id: idParam(single("category_id")),
     type: transactionTypes.find((type) => type === single("type")),
+    tag: single("tag"),
     q: single("q"),
     cursor: single("cursor"),
   };

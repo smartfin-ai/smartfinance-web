@@ -17,18 +17,20 @@ test("ledger filters validate inputs and preserve search when moving between pag
     account_id: account,
     category_id: ["one", "two"],
     type: "transfer",
+    tag: "  home  ",
     q: "  rent & utilities  ",
     cursor: "previous=",
   });
   assert.deepEqual(query, {
     from: "2024-02-29", to: undefined, account_id: account, category_id: undefined,
-    type: "transfer", q: "rent & utilities", cursor: "previous=",
+    type: "transfer", tag: "home", q: "rent & utilities", cursor: "previous=",
   });
   const path = "/w/id/transactions";
   const next = new URL(ledgerHref(path, query, "next=/+"), "https://example.invalid");
   assert.equal(next.searchParams.get("cursor"), "next=/+");
   assert.equal(next.searchParams.get("q"), "rent & utilities");
   assert.equal(next.searchParams.get("account_id"), account);
+  assert.equal(next.searchParams.get("tag"), "home");
   assert.equal(new URL(ledgerHref(path, query), next).searchParams.has("cursor"), false);
   assert.equal(ledgerHref(path, ledgerQuery({ type: "invalid", account_id: "invalid", q: " " })), path);
 });

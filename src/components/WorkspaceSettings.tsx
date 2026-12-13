@@ -15,9 +15,14 @@ export function WorkspaceSettings({ locale, workspace }: { locale: string; works
     <div className="sf-stack">
       <section className="sf-card sf-panel">
         <MutationForm key={workspace.version} action={t("save")} onSave={(data) =>
-          getBrowserApi(locale).workspaces.update(workspace.id, { name: field(data, "name"), version: workspace.version })
+          getBrowserApi(locale).workspaces.update(workspace.id, {
+            name: field(data, "name"), timezone: field(data, "timezone"), version: workspace.version,
+          })
         }>
           <label>{w("name")}<input name="name" defaultValue={workspace.name} required maxLength={80} /></label>
+          <label>{w("timezone")}<input name="timezone" dir="ltr" defaultValue={workspace.timezone} required list="workspace-timezones" /></label>
+          <datalist id="workspace-timezones">{Intl.supportedValuesOf("timeZone").map((zone) => <option key={zone} value={zone} />)}</datalist>
+          <p className="sf-muted">{w("baseCurrency")} <bdi>{workspace.base_currency}</bdi></p>
         </MutationForm>
       </section>
       <section className="sf-card sf-panel">

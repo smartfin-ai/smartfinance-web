@@ -16,13 +16,31 @@ env:
 
 jobs:
   node:
-    uses: smartfin-ai/github-workflows/.github/workflows/node-checks.yml@2b2f664a5206c6eda87fb7cb7e45d02eaa236cae
-    with:
-      node-version: "22"
-    secrets: inherit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: "@smartfin-ai"
+      - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN || github.token }}
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --audit-level=high
 
-  security:
-    uses: smartfin-ai/github-workflows/.github/workflows/security-checks.yml@2b2f664a5206c6eda87fb7cb7e45d02eaa236cae
-    with:
-      ecosystem: node
-    secrets: inherit
+  secrets-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan for secrets
+        run: >-
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2
+          detect --source /repo --redact --verbose --exit-code 1

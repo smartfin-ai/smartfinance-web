@@ -3,8 +3,9 @@
 import { useLocale, useTranslations } from "next-intl";
 
 import { locales, usePathname, useRouter } from "@/i18n/routing";
+import { getBrowserApi } from "@/lib/api-client";
 
-export function LocaleSwitcher() {
+export function LocaleSwitcher({ persist = false }: { persist?: boolean }) {
   const t = useTranslations("locale");
   const locale = useLocale();
   const router = useRouter();
@@ -15,7 +16,16 @@ export function LocaleSwitcher() {
       <span className="sf-sr-only">{t("label")}</span>
       <select
         value={locale}
-        onChange={(event) => router.replace(pathname, { locale: event.target.value })}
+        onChange={async (event) => {
+          const next = event.target.value === "en" ? "en" : "he";
+          const url = new URL(window.location.href);
+          const destination = url.searchParams.get("next");
+          if (destination?.startsWith(`/${locale}/`)) {
+            url.searchParams.set("next", `/${next}${destination.slice(locale.length + 1)}`);
+          }
+          if (persist) await getBrowserApi(locale).me.update({ locale: next }).catch(() => undefined);
+          router.replace(`${pathname}${url.search}${url.hash}`, { locale: next, scroll: false });
+        }}
       >
         {locales.map((code) => (
           <option key={code} value={code}>

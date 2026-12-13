@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { directionFor, routing } from "@/i18n/routing";
+import { AppInstallProvider } from "@/components/InstallApp";
 
 import "../globals.css";
+
+export const viewport: Viewport = { themeColor: "#141738" };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -19,7 +22,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "app" });
-  return { title: t("name"), description: t("tagline") };
+  return { title: t("name"), description: t("tagline"), icons: { apple: "/icons/app-192.png" } };
 }
 
 export default async function LocaleLayout({
@@ -36,7 +39,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={directionFor(locale)}>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider><AppInstallProvider>{children}</AppInstallProvider></NextIntlClientProvider>
       </body>
     </html>
   );
