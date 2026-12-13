@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 
 import { LoadError } from "@/components/PageState";
 import { WorkspaceSettings } from "@/components/WorkspaceSettings";
+import { MembersSettings } from "@/components/MembersSettings";
+import { createServerApi } from "@/lib/api";
+import { readApi } from "@/lib/read-api";
+import { createClient } from "@/lib/supabase/server";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
 
 export default async function SettingsPage({ params }: { params: WorkspaceParams }) {
@@ -10,6 +14,17 @@ export default async function SettingsPage({ params }: { params: WorkspaceParams
   if (!context) return <LoadError />;
   const { workspace, locale } = context;
   if (workspace.role !== "owner") notFound();
-  const t = await getTranslations("nav");
-  return <><h1>{t("workspaceSettings")}</h1><WorkspaceSettings key={workspace.id} locale={locale} workspace={workspace} /></>;
+  const [t, members, auth] = await Promise.all([
+    getTranslations("nav"),
+    readApi(async () => (await createServerApi(locale)).members.list(workspace.id)),
+    createClient().then((client) => client.auth.getUser()),
+  ]);
+  return <>
+    <header className="sf-page-head"><h1>{t("workspaceSettings")}</h1><p><bdi>{workspace.name}</bdi></p></header>
+    <div className="sf-feature-grid">
+      <WorkspaceSettings key={workspace.id} locale={locale} workspace={workspace} />
+      {members.ok && auth.data.user ? <MembersSettings key={`${workspace.id}-members`} workspaceId={workspace.id}
+        userId={auth.data.user.id} locale={locale} members={members.data} /> : <LoadError />}
+    </div>
+  </>;
 }

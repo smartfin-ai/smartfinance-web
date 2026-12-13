@@ -1,10 +1,11 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 
 import { LoadError } from "@/components/PageState";
+import { CsvImport } from "@/components/CsvImport";
 import { TransactionForm } from "@/components/TransactionForm";
 import { Link } from "@/i18n/routing";
 import { createServerApi } from "@/lib/api";
-import { ledgerHref, ledgerQuery, transactionTypes } from "@/lib/ledger";
+import { ledgerHref, ledgerQuery, todayIn, transactionTypes } from "@/lib/ledger";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
 
@@ -30,7 +31,7 @@ export default async function TransactionsPage({ params, searchParams }: {
   const totals = records.ok ? records.data.totals : undefined;
   const accounts = options.ok ? options.data.accounts : [];
   const categories = options.ok ? options.data.categories : [];
-  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: workspace.timezone }).format(new Date());
+  const today = todayIn(workspace.timezone);
   const editor = { locale, workspaceId: workspace.id, accounts, categories, today };
   const hasAccount = accounts.some((account) => !account.archived);
   const money = (amount: string) => format.number(Number(amount), {
@@ -42,10 +43,11 @@ export default async function TransactionsPage({ params, searchParams }: {
   return <>
     <h1>{nav("transactions")}</h1>
     {!options.ok && <LoadError />}
-    {canWrite && options.ok && (hasAccount ? <details className="sf-card sf-panel sf-editor">
+    {canWrite && options.ok && (hasAccount ? <details className="sf-card sf-panel sf-editor" id="new-transaction" open={search.new === "1" || undefined}>
       <summary>{t("createTransaction")}</summary>
       <TransactionForm key={workspace.id} {...editor} />
     </details> : <p className="sf-empty">{t("needAccount")}</p>)}
+    {canWrite && hasAccount && <CsvImport key={workspace.id} workspaceId={workspace.id} locale={locale} accounts={accounts} currency={workspace.base_currency} />}
     <form className="sf-card sf-panel sf-form sf-filter" action={`/${locale}${path}`} method="get"
       key={ledgerHref(path, query)} aria-label={t("filters")}>
       <label>{t("from")}<input name="from" type="date" defaultValue={query.from} /></label>
@@ -73,6 +75,7 @@ export default async function TransactionsPage({ params, searchParams }: {
         </select>
       </label>
       <label>{t("search")}<input name="q" type="search" defaultValue={query.q} /></label>
+      <label>{t("tagFilter")}<input name="tag" type="search" defaultValue={query.tag} /></label>
       <div className="sf-actions">
         <button type="submit">{t("apply")}</button>
         <Link href={path} className="sf-button sf-button--ghost">{t("clear")}</Link>
@@ -98,6 +101,8 @@ export default async function TransactionsPage({ params, searchParams }: {
                       dateStyle: "medium", timeZone: "UTC",
                     })}</time> · {t(transaction.type)}
                   </p>
+                  {transaction.note && <p className="sf-muted"><bdi>{transaction.note}</bdi></p>}
+                  {!!transaction.tags.length && <p className="sf-tag-list">{transaction.tags.map((tag, index) => <bdi key={`${tag}-${index}`}>{tag}</bdi>)}</p>}
                   <p className="sf-muted">
                     <bdi>{names.get(transaction.account_id)}</bdi>
                     {transaction.counterparty_account_id && <> → <bdi>{names.get(transaction.counterparty_account_id)}</bdi></>}

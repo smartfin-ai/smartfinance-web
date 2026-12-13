@@ -1,7 +1,151 @@
 {
+  "planning": {
+    "subtitle": "עקבו אחר ההוצאות החודשיות והתקדמו לעבר יעדי חיסכון.",
+    "budgets": "תקציבים",
+    "goals": "יעדי חיסכון",
+    "newBudget": "תקציב חדש",
+    "newGoal": "יעד חיסכון חדש",
+    "overall": "תקציב חודשי כולל",
+    "categoryBudget": "תקציב לפי קטגוריה",
+    "limit": "מסגרת תקציב",
+    "deleteBudget": "למחוק את התקציב?",
+    "remaining": "נותרו {value}",
+    "projected": "צפי הוצאות {value}",
+    "targetAmount": "סכום יעד",
+    "savedAmount": "סכום שנחסך",
+    "targetDate": "תאריך יעד",
+    "monthlyContribution": "הפקדה חודשית מתוכננת",
+    "noGoals": "עדיין אין יעדי חיסכון.",
+    "goalAmounts": "נחסכו {saved} מתוך {target}",
+    "goalDue": "עד {date}",
+    "requiredMonthly": "נדרשים {value} בחודש",
+    "achieved": "היעד הושג",
+    "onTrack": "בקצב המתוכנן",
+    "offTrack": "מתחת לקצב המתוכנן"
+  },
+  "recurring": {
+    "subtitle": "נהלו הכנסות, הוצאות והעברות מחזוריות.",
+    "new": "תנועה קבועה חדשה",
+    "frequency": "תדירות",
+    "interval": "מרווח בין תנועות (מספר מחזורים)",
+    "daily": "יומי",
+    "weekly": "שבועי",
+    "monthly": "חודשי",
+    "yearly": "שנתי",
+    "start": "תאריך התחלה",
+    "end": "תאריך סיום",
+    "paused": "מושהה",
+    "ended": "הסתיים",
+    "next": "המועד הבא {date}",
+    "pause": "השהיה",
+    "resume": "חידוש",
+    "cancel": "ביטול תזמון",
+    "confirmCancel": "לבטל את המופעים העתידיים של התנועה?",
+    "empty": "עדיין אין תנועות קבועות."
+  },
+  "reports": {
+    "subtitle": "בדקו את הנתונים לפני ייצוא דוח לתקופה שנבחרה.",
+    "new": "הגדרות דוח",
+    "kind": "סוג דוח",
+    "transactions": "יומן תנועות",
+    "summary": "סיכום תקופה",
+    "format": "פורמט קובץ",
+    "csv": "CSV",
+    "xlsx": "Excel",
+    "pdf": "PDF",
+    "preview": "תצוגה מקדימה",
+    "previewEmpty": "בחרו תקופה ופתחו תצוגה מקדימה.",
+    "invalidRange": "תאריך הסיום צריך להיות זהה לתאריך ההתחלה או אחריו.",
+    "previewError": "לא ניתן לטעון את התצוגה המקדימה.",
+    "generateError": "לא ניתן לקבל את הדוח. נסו שוב.",
+    "generate": "הפקת דוח",
+    "download": "הורדת דוח",
+    "preparing": "הדוח בהכנה…",
+    "status": {
+      "queued": "ממתין בתור",
+      "running": "בהכנה",
+      "succeeded": "הדוח מוכן.",
+      "failed": "הפקת הדוח נכשלה."
+    }
+  },
+  "alerts": {
+    "markRead": "סימון כנקראה",
+    "dismiss": "הסתרה",
+    "all": "כל ההתראות",
+    "unread": "טרם נקראו",
+    "empty": "אין התראות להצגה."
+  },
+  "activity": {
+    "subtitle": "ראו שינויים אחרונים במרחב העבודה.",
+    "empty": "עדיין אין פעילות מתועדת.",
+    "operation": "שינוי במרחב",
+    "system": "מערכת",
+    "entry": "{entity} · {action}",
+    "entities": {
+      "transaction": "תנועה",
+      "account": "חשבון",
+      "budget": "תקציב",
+      "goal": "יעד חיסכון",
+      "workspace": "מרחב",
+      "member": "חבר",
+      "category": "קטגוריה",
+      "recurring_rule": "תנועה קבועה"
+    },
+    "actions": {
+      "created": "נוצר",
+      "updated": "עודכן",
+      "deleted": "נמחק",
+      "archived": "הועבר לארכיון",
+      "removed": "הוסר",
+      "invited": "הוזמן",
+      "joined": "הצטרף",
+      "role_changed": "ההרשאה שונתה"
+    }
+  },
+  "csvImport": {
+    "title": "ייבוא CSV",
+    "file": "קובץ CSV",
+    "formatHint": "השתמשו בקובץ CSV בקידוד UTF-8 עם עמודות תאריך וסכום עם סימן. סכום חיובי הוא הכנסה.",
+    "mapping": "התאמת שמות עמודות",
+    "columns": {
+      "date": "כותרת תאריך",
+      "amount": "כותרת סכום",
+      "description": "כותרת תיאור",
+      "category": "כותרת קטגוריה"
+    },
+    "preview": "תצוגה מקדימה",
+    "invalidFile": "בחרו קובץ CSV עד 5 MB.",
+    "failed": "לא ניתן היה להשלים את הייבוא.",
+    "importing": "מייבא את התנועות שנבחרו…",
+    "imported": "יובאו {count} תנועות.",
+    "counts": "{ok} תקינות · {duplicate} כפילויות · {error} שגיאות",
+    "row": "שורה",
+    "statusLabel": "מצב",
+    "include": "לכלול",
+    "includeRow": "לכלול את שורה {row}",
+    "previous": "לעמוד הקודם",
+    "commit": "ייבוא {count} תנועות",
+    "status": {
+      "ok": "תקינה",
+      "duplicate": "כפילות",
+      "error": "שגיאה"
+    },
+    "rowErrors": {
+      "invalidDate": "תאריך לא תקין",
+      "invalidAmount": "סכום לא תקין",
+      "zeroAmount": "סכום אפס",
+      "generic": "שורה לא תקינה"
+    }
+  },
   "app": {
     "name": "SmartFinance AI",
     "tagline": "ניהול פיננסי אישי, משפחתי ועסקי"
+  },
+  "install": {
+    "action": "התקנת האפליקציה",
+    "offlineTitle": "אין חיבור לאינטרנט",
+    "offlineCopy": "עם חזרת החיבור יהיה אפשר לפתוח שוב את מרחב העבודה.",
+    "tryAgain": "ניסיון נוסף"
   },
   "locale": {
     "label": "שפה",
@@ -9,6 +153,9 @@
     "en": "English"
   },
   "home": {
+    "headline": "לדעת לאן",
+    "headlineAccent": "הכסף הולך.",
+    "demo": "לצפייה בהדגמה",
     "brand": "SmartFinance",
     "title": "כל הכסף שלכם במקום אחד",
     "subtitle": "ראו מה נכנס, מה יוצא ומה צפוי בהמשך, במרחב עבודה משותף אחד.",
@@ -24,6 +171,13 @@
     "familyCopy": "בחרו מרחב אישי או משפחתי לניהול הכסף שלכם."
   },
   "nav": {
+    "more": "עוד",
+    "planning": "תקציבים ויעדים",
+    "recurring": "תנועות קבועות",
+    "reports": "דוחות",
+    "copilot": "עוזר פיננסי",
+    "activity": "יומן פעילות",
+    "alerts": "התראות",
     "main": "ניווט ראשי",
     "dashboard": "לוח בקרה",
     "account": "חשבון",
@@ -35,6 +189,10 @@
     "profile": "הגדרות פרופיל"
   },
   "auth": {
+    "callbackError": "לא ניתן היה לאמת את הקישור. בקשו קישור חדש או התחברו שוב.",
+    "signinError": "הכניסה נכשלה. בדקו את כתובת הדוא״ל והסיסמה.",
+    "updateTitle": "סיסמה חדשה",
+    "updateAction": "עדכון סיסמה",
     "title": "כניסה ל-SmartFinance AI",
     "signinTitle": "כניסה",
     "signupTitle": "הרשמה",
@@ -55,6 +213,27 @@
     "emailOption": "או המשיכו עם דוא״ל"
   },
   "workspace": {
+    "timezone": "אזור זמן",
+    "baseCurrency": "מטבע בסיס",
+    "members": "חברי המרחב",
+    "invite": "יצירת הזמנה",
+    "inviteEmail": "דוא״ל המוזמן",
+    "role": "הרשאה",
+    "roles": {
+      "owner": "בעלים",
+      "member": "חבר",
+      "viewer": "צופה"
+    },
+    "inviteLink": "קישור להזמנה",
+    "copyLink": "העתקת קישור להזמנה",
+    "copied": "הקישור הועתק.",
+    "linkUnavailable": "השרת רשם את ההזמנה אך לא סיפק קישור לשיתוף.",
+    "invited": "הוזמן",
+    "removeMember": "הסרת חבר",
+    "confirmRemove": "להסיר את {email} מהמרחב?",
+    "inviteTitle": "הזמנה למרחב עבודה",
+    "inviteAccount": "התחברת עם {email}.",
+    "acceptInvite": "הצטרפות למרחב",
     "name": "שם המרחב",
     "type": "סוג המרחב",
     "typePersonal": "אישי",
@@ -69,6 +248,44 @@
     "confirmDelete": "למחוק לצמיתות את {name} ואת הנתונים הכספיים שלו?"
   },
   "dashboard": {
+    "overview": "סקירה פיננסית",
+    "dateRange": "{start} עד {end}",
+    "asOf": "נכון ל־{date}",
+    "metricSource": "לתנועות המקור של {metric}",
+    "trendTitle": "הכנסות והוצאות",
+    "trendSubtitle": "תזרים בשישה חודשים",
+    "pointLabel": "{month} · הכנסות {income} · הוצאות {expense}",
+    "noTrend": "אין נתונים חודשיים להצגה.",
+    "monthlyBudget": "התקציב החודשי",
+    "budgetDetails": "לכל התקציבים",
+    "recent": "תנועות אחרונות",
+    "recentPeriod": "בחודש שנבחר",
+    "allTransactions": "לכל התנועות",
+    "forecastTitle": "תחזית תזרים",
+    "forecastSubtitle": "30 הימים הקרובים",
+    "knownBalance": "יתרה לפי התחייבויות ידועות",
+    "estimatedBalance": "יתרה כולל אומדנים",
+    "forecastHistory": "האומדן מבוסס על פעילות בין {start} ל־{end}.",
+    "forecastLimited": "אין מספיק היסטוריה לחישוב אומדן. התחזית מבוססת על התחייבויות ידועות.",
+    "forecastDetails": "לפירוט התחזית",
+    "dataUnavailable": "הנתונים אינם זמינים כרגע.",
+    "insightsTitle": "תובנות",
+    "noInsights": "עדיין אין תובנות להצגה.",
+    "unspecifiedCategory": "קטגוריה",
+    "source": {
+      "tx": "תנועה",
+      "budget": "תקציב",
+      "goal": "יעד חיסכון",
+      "rule": "תנועה קבועה"
+    },
+    "demoNotice": "מרחב הדגמה עם נתונים לדוגמה",
+    "demoWorkspace": "המרחב המשפחתי",
+    "demoAccount": "חשבון עו״ש",
+    "demoSalary": "משכורת חודשית",
+    "demoGroceries": "קניות לשבוע",
+    "demoHousing": "שכר דירה",
+    "demoInternet": "אינטרנט ביתי",
+    "demoInsurance": "ביטוח",
     "title": "לוח בקרה",
     "period": "{workspace} · {start} – {end}",
     "balance": "יתרה כוללת",
@@ -110,6 +327,23 @@
     "goal_off_pace": "כדי להגיע ליעד עד {target_date} צריך לחסוך {required_per_month} בחודש; נותרו {remaining}."
   },
   "copilot": {
+    "subtitle": "שאלו על נתוני המרחב, בדקו את התחזית וראו מה השתנה.",
+    "conversation": "שיחה",
+    "history": "היסטוריית שיחה",
+    "start": "אפשר להתחיל בשאלה מה היו ההוצאות העיקריות החודש.",
+    "question": "השאלה שלך",
+    "send": "שליחה",
+    "working": "בודק את נתוני המרחב…",
+    "clear": "שיחה חדשה",
+    "unavailable": "העוזר אינו זמין כרגע.",
+    "opening": "יתרת פתיחה",
+    "minimum": "יתרה חזויה נמוכה ביותר בסך {amount} בתאריך {date}",
+    "tools": {
+      "get_month_summary": "סיכום חודשי",
+      "compare_periods": "השוואת תקופות",
+      "get_budget_status": "נתוני תקציב",
+      "run_cashflow_forecast": "נתוני תחזית"
+    },
     "disclaimer": "המידע מוצג לצורכי עזר בלבד ואינו מהווה ייעוץ פיננסי או הבטחה לתחזית."
   },
   "categories": {
@@ -135,6 +369,9 @@
     "network": "אין חיבור לשרת."
   },
   "p1": {
+    "tagFilter": "סינון לפי תגית",
+    "note": "הערה",
+    "tags": "תגיות, מופרדות בפסיקים",
     "loading": "בטעינה…",
     "loadError": "לא ניתן לטעון את הנתונים. אפשר לנסות שוב לאחר טעינה מחדש.",
     "retry": "ניסיון נוסף",
