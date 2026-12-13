@@ -5,7 +5,9 @@ import type { ReactNode } from "react";
 import { Brand } from "@/components/Brand";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { SignOutButton } from "@/components/SignOutButton";
-import { Link } from "@/i18n/routing";
+import { AppNav, WorkspaceSwitcher } from "@/components/AppNav";
+import { CreateWorkspaceForm } from "@/components/CreateWorkspaceForm";
+import { listWorkspaces } from "@/lib/workspaces";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -25,7 +27,10 @@ export default async function AppLayout({
   } = await supabase.auth.getUser();
   if (!user) redirect(`/${locale}/login`);
 
-  const t = await getTranslations("nav");
+  const [t, workspaceText, result] = await Promise.all([
+    getTranslations("nav"), getTranslations("workspace"), listWorkspaces(locale),
+  ]);
+  const workspaces = result.ok ? result.data : [];
   return (
     <>
       <a className="sf-skip" href="#main-content">{t("skip")}</a>
@@ -33,6 +38,11 @@ export default async function AppLayout({
         <div className="sf-header sf-container">
           <Brand />
           <div className="sf-header-actions">
+            <WorkspaceSwitcher workspaces={workspaces} />
+            <details className="sf-account">
+              <summary>{workspaceText("new")}</summary>
+              <div className="sf-card sf-account-panel"><CreateWorkspaceForm locale={locale} /></div>
+            </details>
             <LocaleSwitcher />
             <details className="sf-account">
               <summary><span className="sf-avatar" aria-hidden="true" />{t("account")}</summary>
@@ -45,12 +55,7 @@ export default async function AppLayout({
         </div>
       </header>
       <div className="sf-container sf-shell">
-        <nav className="sf-sidebar" aria-label={t("main")}>
-          <Link href="/dashboard" aria-current="page">
-            <span className="sf-nav-icon" aria-hidden="true" />
-            {t("dashboard")}
-          </Link>
-        </nav>
+        <AppNav workspaces={workspaces} />
         <main id="main-content" className="sf-main" tabIndex={-1}>{children}</main>
       </div>
     </>

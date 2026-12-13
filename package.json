@@ -12,7 +12,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/check-i18n.mjs"
+    "test": "node scripts/check-i18n.mjs && node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "@smartfin-ai/sdk": "0.1.0",

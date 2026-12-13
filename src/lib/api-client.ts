@@ -5,13 +5,14 @@ import { createSmartFinanceClient, type SmartFinanceClient } from "@smartfin-ai/
 import { env } from "@/lib/env";
 import { createClient as createBrowserSupabase } from "@/lib/supabase/client";
 
-let cached: SmartFinanceClient | undefined;
+const clients = new Map<string, SmartFinanceClient>();
 
 /** Browser-side API client (client components). */
 export function getBrowserApi(locale: string): SmartFinanceClient {
+  const cached = clients.get(locale);
   if (cached) return cached;
   const supabase = createBrowserSupabase();
-  cached = createSmartFinanceClient({
+  const client = createSmartFinanceClient({
     baseUrl: env.apiBaseUrl,
     headers: { "Accept-Language": locale },
     getAccessToken: async () => {
@@ -19,5 +20,6 @@ export function getBrowserApi(locale: string): SmartFinanceClient {
       return data.session?.access_token ?? null;
     },
   });
-  return cached;
+  clients.set(locale, client);
+  return client;
 }
