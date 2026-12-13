@@ -6,8 +6,8 @@ via `next-intl`, Supabase Auth, and the typed API client `@smartfin-ai/sdk`. Dep
 Part of the [SmartFinance AI](https://github.com/smartfin-ai) organization.
 Main project document: [smartfinance-api README](https://github.com/smartfin-ai/smartfinance-api#readme).
 
-Area lead: **Osher** (frontend architecture, design system, all product screens, SDK/Realtime integration,
-accessibility, i18n upkeep). Nisan maintains the SDK contract, environments and CI wiring.
+Owner: **Nisan** (frontend architecture, design system, product screens, SDK/Realtime integration,
+accessibility, i18n, environments and CI wiring).
 
 ## What lives here (and what does not)
 
