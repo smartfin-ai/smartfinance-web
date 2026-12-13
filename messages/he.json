@@ -9,14 +9,25 @@
     "en": "English"
   },
   "home": {
-    "brand": "SmartFinance AI",
+    "brand": "SmartFinance",
     "title": "כל הכסף שלכם במקום אחד",
-    "subtitle": "הכנסות, הוצאות, תקציבים ויעדים במרחב עבודה משותף ומאובטח, עם תחזית והסברים.",
-    "cta": "כניסה"
+    "subtitle": "ראו מה נכנס, מה יוצא ומה צפוי בהמשך, במרחב עבודה משותף אחד.",
+    "cta": "כניסה",
+    "audience": "כספים אישיים ומשפחתיים",
+    "preview": "סקירה חודשית לדוגמה",
+    "benefits": "מה אפשר לעשות",
+    "overviewTitle": "להבין לאן הכסף הולך",
+    "overviewCopy": "היתרה, ההכנסות וההוצאות מוצגות יחד במקום אחד.",
+    "planningTitle": "להתכונן לתשלומים הקרובים",
+    "planningCopy": "ראו מה צפוי לרדת בקרוב וכמה מהתקציב כבר נוצל.",
+    "familyTitle": "לנהל יחד את כספי המשפחה",
+    "familyCopy": "בחרו מרחב אישי או משפחתי לניהול הכסף שלכם."
   },
   "nav": {
     "main": "ניווט ראשי",
-    "dashboard": "לוח בקרה"
+    "dashboard": "לוח בקרה",
+    "account": "חשבון",
+    "skip": "דילוג לתוכן הראשי"
   },
   "auth": {
     "title": "כניסה ל-SmartFinance AI",
@@ -35,7 +46,8 @@
     "checkEmail": "שלחנו קישור אימות לדוא״ל שלך.",
     "resetSent": "אם הכתובת קיימת, נשלח אליה קישור לאיפוס.",
     "genericError": "משהו השתבש. נסו שוב.",
-    "signOut": "יציאה"
+    "signOut": "יציאה",
+    "emailOption": "או המשיכו עם דוא״ל"
   },
   "workspace": {
     "name": "שם המרחב",
@@ -68,7 +80,13 @@
       "transfer": "העברה"
     },
     "noWorkspace": "עדיין אין לך מרחב עבודה. צרו מרחב אישי או משפחתי כדי להתחיל.",
-    "apiError": "לא ניתן לטעון נתונים מהשרת ({code})."
+    "apiError": "לא ניתן לטעון נתונים מהשרת ({code}).",
+    "budgetTitle": "מצב התקציב",
+    "budgetAmounts": "נוצלו {spent} מתוך {limit}",
+    "noBudget": "אין תקציב לתקופה הזו.",
+    "loading": "טוען את הסקירה הכספית…",
+    "loadErrorTitle": "הסקירה אינה זמינה",
+    "workspaceTitle": "הגדירו את מרחב העבודה שלכם"
   },
   "insights": {
     "budget_threshold": "התקציב {category_id} הגיע ל-{utilization_pct}% ({spent} מתוך {limit}).",

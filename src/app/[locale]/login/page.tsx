@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 
+import { Brand } from "@/components/Brand";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { LoginForm } from "@/components/LoginForm";
 import { createClient } from "@/lib/supabase/server";
@@ -16,16 +17,23 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
   } = await supabase.auth.getUser();
   if (user) redirect(`/${locale}/dashboard`);
 
-  const t = await getTranslations("auth");
+  const t = await getTranslations("home");
   return (
-    <main className="sf-container">
-      <header className="sf-header">
-        <strong>{t("title")}</strong>
+    <>
+      <header className="sf-header sf-container">
+        <Brand />
         <LocaleSwitcher />
       </header>
-      <section className="sf-card" style={{ marginBlockStart: 24 }}>
-        <LoginForm locale={locale} />
-      </section>
-    </main>
+      <main className="sf-container sf-login">
+        <div className="sf-login-intro">
+          <p className="sf-eyebrow">{t("audience")}</p>
+          <p className="sf-login-headline">{t("title")}</p>
+          <p>{t("subtitle")}</p>
+        </div>
+        <section className="sf-card sf-login-card" aria-labelledby="login-title">
+          <LoginForm locale={locale} />
+        </section>
+      </main>
+    </>
   );
 }

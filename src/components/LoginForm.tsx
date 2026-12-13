@@ -69,11 +69,18 @@ export function LoginForm({ locale }: { locale: string }) {
 
   return (
     <form className="sf-form" onSubmit={submit} aria-busy={busy}>
-      <h1>{t(`${mode}Title`)}</h1>
+      <h1 id="login-title">{t(`${mode}Title`)}</h1>
+      {mode !== "reset" && (
+        <button type="button" className="sf-button sf-button--ghost" onClick={google} disabled={busy}>
+          <span className="sf-google-mark" aria-hidden="true">G</span>{t("google")}
+        </button>
+      )}
+      {mode !== "reset" && <div className="sf-divider">{t("emailOption")}</div>}
       <label htmlFor="email">{t("email")}</label>
       <input
         id="email"
         type="email"
+        dir="ltr"
         autoComplete="email"
         required
         value={email}
@@ -85,6 +92,7 @@ export function LoginForm({ locale }: { locale: string }) {
           <input
             id="password"
             type="password"
+            dir="ltr"
             autoComplete={mode === "signup" ? "new-password" : "current-password"}
             required
             minLength={8}
@@ -96,33 +104,28 @@ export function LoginForm({ locale }: { locale: string }) {
       <button type="submit" disabled={busy}>
         {t(`${mode}Action`)}
       </button>
-      {mode !== "reset" && (
-        <button type="button" className="sf-button sf-button--ghost" onClick={google} disabled={busy}>
-          {t("google")}
-        </button>
-      )}
       {error && (
         <p role="alert" className="sf-error">
           {error}
         </p>
       )}
       {notice && <p role="status">{notice}</p>}
-      <p className="sf-muted">
+      <div className="sf-auth-links">
         {mode === "signin" ? (
           <>
-            <button type="button" className="sf-button sf-button--ghost" onClick={() => setMode("signup")}>
+            <button type="button" className="sf-text-button" onClick={() => setMode("signup")}>
               {t("toSignup")}
             </button>{" "}
-            <button type="button" className="sf-button sf-button--ghost" onClick={() => setMode("reset")}>
+            <button type="button" className="sf-text-button" onClick={() => setMode("reset")}>
               {t("toReset")}
             </button>
           </>
         ) : (
-          <button type="button" className="sf-button sf-button--ghost" onClick={() => setMode("signin")}>
+          <button type="button" className="sf-text-button" onClick={() => setMode("signin")}>
             {t("toSignin")}
           </button>
         )}
-      </p>
+      </div>
     </form>
   );
 }

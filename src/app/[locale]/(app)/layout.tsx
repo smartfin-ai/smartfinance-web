@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { Brand } from "@/components/Brand";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { SignOutButton } from "@/components/SignOutButton";
 import { Link } from "@/i18n/routing";
@@ -26,18 +27,32 @@ export default async function AppLayout({
 
   const t = await getTranslations("nav");
   return (
-    <div className="sf-container">
-      <header className="sf-header">
-        <nav aria-label={t("main")} style={{ display: "flex", gap: 12 }}>
-          <Link href="/dashboard">{t("dashboard")}</Link>
-        </nav>
-        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <span className="sf-muted">{user.email}</span>
-          <LocaleSwitcher />
-          <SignOutButton locale={locale} />
+    <>
+      <a className="sf-skip" href="#main-content">{t("skip")}</a>
+      <header className="sf-shell-header">
+        <div className="sf-header sf-container">
+          <Brand />
+          <div className="sf-header-actions">
+            <LocaleSwitcher />
+            <details className="sf-account">
+              <summary><span className="sf-avatar" aria-hidden="true" />{t("account")}</summary>
+              <div className="sf-card sf-account-panel">
+                {user.email && <bdi className="sf-muted">{user.email}</bdi>}
+                <SignOutButton locale={locale} />
+              </div>
+            </details>
+          </div>
         </div>
       </header>
-      <main style={{ marginBlockStart: 24 }}>{children}</main>
-    </div>
+      <div className="sf-container sf-shell">
+        <nav className="sf-sidebar" aria-label={t("main")}>
+          <Link href="/dashboard" aria-current="page">
+            <span className="sf-nav-icon" aria-hidden="true" />
+            {t("dashboard")}
+          </Link>
+        </nav>
+        <main id="main-content" className="sf-main" tabIndex={-1}>{children}</main>
+      </div>
+    </>
   );
 }

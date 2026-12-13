@@ -11,14 +11,11 @@ export function LocaleSwitcher() {
   const pathname = usePathname();
 
   return (
-    <label>
-      <span className="sf-muted" style={{ marginInlineEnd: 6 }}>
-        {t("label")}
-      </span>
+    <label className="sf-locale">
+      <span className="sf-sr-only">{t("label")}</span>
       <select
         value={locale}
         onChange={(event) => router.replace(pathname, { locale: event.target.value })}
-        aria-label={t("label")}
       >
         {locales.map((code) => (
           <option key={code} value={code}>

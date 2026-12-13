@@ -9,14 +9,25 @@
     "en": "English"
   },
   "home": {
-    "brand": "SmartFinance AI",
+    "brand": "SmartFinance",
     "title": "All of your money in one place",
-    "subtitle": "Income, expenses, budgets and goals in a secure shared workspace, with a forecast and explanations.",
-    "cta": "Sign in"
+    "subtitle": "See what comes in, what goes out, and what’s ahead in one shared workspace.",
+    "cta": "Sign in",
+    "audience": "Personal & family finance",
+    "preview": "Example monthly overview",
+    "benefits": "What you can do",
+    "overviewTitle": "See where your money goes",
+    "overviewCopy": "View balances, income, and spending together.",
+    "planningTitle": "Plan for upcoming payments",
+    "planningCopy": "See what’s due soon and how much of your budget you’ve used.",
+    "familyTitle": "Keep family finances together",
+    "familyCopy": "Choose a personal or family workspace to manage your money."
   },
   "nav": {
     "main": "Main navigation",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "account": "Account",
+    "skip": "Skip to main content"
   },
   "auth": {
     "title": "Sign in to SmartFinance AI",
@@ -35,7 +46,8 @@
     "checkEmail": "We sent a confirmation link to your email.",
     "resetSent": "If the address exists, a reset link is on its way.",
     "genericError": "Something went wrong. Please try again.",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "emailOption": "Or continue with email"
   },
   "workspace": {
     "name": "Workspace name",
@@ -68,7 +80,13 @@
       "transfer": "Transfer"
     },
     "noWorkspace": "You do not have a workspace yet. Create a personal or family workspace to get started.",
-    "apiError": "Could not load data from the server ({code})."
+    "apiError": "Could not load data from the server ({code}).",
+    "budgetTitle": "Budget status",
+    "budgetAmounts": "{spent} of {limit} used",
+    "noBudget": "No budget for this period.",
+    "loading": "Loading your financial overview…",
+    "loadErrorTitle": "Overview unavailable",
+    "workspaceTitle": "Set up your workspace"
   },
   "insights": {
     "budget_threshold": "Budget {category_id} reached {utilization_pct}% ({spent} of {limit}).",
