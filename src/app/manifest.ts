@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "SmartFinance AI",
     short_name: "SmartFinance",
-    start_url: "/",
+    start_url: "/launch",
     scope: "/",
     display: "standalone",
     theme_color: "#141738",
