@@ -16,13 +16,13 @@ env:
 
 jobs:
   node:
-    uses: smartfin-ai/github-workflows/.github/workflows/node-checks.yml@7010ab36cfd76afa372e4fb792f5f629d96f9ea1
+    uses: smartfin-ai/github-workflows/.github/workflows/node-checks.yml@2b2f664a5206c6eda87fb7cb7e45d02eaa236cae
     with:
       node-version: "22"
     secrets: inherit
 
   security:
-    uses: smartfin-ai/github-workflows/.github/workflows/security-checks.yml@7010ab36cfd76afa372e4fb792f5f629d96f9ea1
+    uses: smartfin-ai/github-workflows/.github/workflows/security-checks.yml@2b2f664a5206c6eda87fb7cb7e45d02eaa236cae
     with:
       ecosystem: node
     secrets: inherit
