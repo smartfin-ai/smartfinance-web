@@ -6,7 +6,7 @@ import { refreshSession } from "@/lib/supabase/middleware";
 
 const intl = createIntlMiddleware(routing);
 
-export default async function middleware(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
   const response = intl(request);
   await refreshSession(request, response);
   return response;
