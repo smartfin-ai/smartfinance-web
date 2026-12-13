@@ -79,9 +79,13 @@ environment (and `http://localhost:3000/auth/callback`).
 
 ## Deployment (Vercel)
 
-- Import the repo into Vercel (framework: Next.js). Preview deployments for every PR, a fixed test
-  environment (branch `test` or a preview alias), Production from `main`.
-- Set the variables above per environment; add `NODE_AUTH_TOKEN` as a build variable.
+Create a Next.js project in Vercel and set the variables above for Production. In GitHub, set
+the repository secret `VERCEL_TOKEN` and variable `VERCEL_PROJECT_ID`. Give this repository
+read access to the private `@smartfin-ai` packages it uses.
+
+The production workflow runs on pushes to `main` and can be started manually. It builds with
+the GitHub Actions token for GitHub Packages and deploys the prebuilt output to Vercel.
+Automatic Vercel Git deployments are disabled.
 
 ## CI
 
