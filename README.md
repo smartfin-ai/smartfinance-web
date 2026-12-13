@@ -24,16 +24,22 @@ to the API, which enforces permissions. Supabase is used from the browser only f
 ```
 src/app/[locale]/            locale-prefixed routes (he default, en)
   layout.tsx                 <html lang dir> + NextIntlClientProvider
-  page.tsx                   landing
+  page.tsx                   landing and install action
+  demo/page.tsx              public dashboard with sample data
   login/page.tsx             email/password, sign-up, reset, Google (LoginForm)
+  launch/route.ts            installed app entry, routed by session
+  update-password/page.tsx   finishes password recovery
+  invite/[token]/page.tsx    accepts a workspace invitation
   (app)/layout.tsx           protected area: requires a session, header with locale switcher + sign out
-  (app)/dashboard/page.tsx   first SDK-backed screen: me + dashboard summary, create-workspace when empty
+  (app)/dashboard/page.tsx   workspace selection and onboarding
+  (app)/w/[workspaceId]/    overview, ledger, planning, recurring, reports, Copilot, alerts and activity
+src/app/manifest.ts             Chromium web app identity, launch URL and icons
 src/app/auth/callback/route.ts   OAuth / magic-link code exchange
 src/i18n/                    routing (locales, direction) + request config (messages)
-src/middleware.ts            next-intl locale routing + Supabase session refresh
+src/proxy.ts                 next-intl locale routing + Supabase session refresh
 src/lib/supabase/            browser / server / middleware clients
 src/lib/api.ts, api-client.ts    SDK client factories (server and browser) that forward the Supabase JWT
-src/components/              LoginForm, CreateWorkspaceForm, LocaleSwitcher, SignOutButton
+public/sw.js                 network navigation with localized offline fallback
 messages/he.json, en.json    all display text, including insight message keys and default category names
 scripts/check-i18n.mjs       fails on key mismatch or hard-coded Hebrew in src/ (runs as `npm test`)
 ```
@@ -60,6 +66,11 @@ npm install                          # first install after the SDK is published 
 npm run dev                          # http://localhost:3000/he
 npm run lint && npm run typecheck && npm test && npm run build
 ```
+
+Open `http://localhost:3000/he/demo` to view the dashboard with sample data. In a regular Chrome
+profile, open the site and use its install button or Chrome’s install action. The installed window
+opens at sign-in or the workspace dashboard according to the session. The service worker caches
+the two public offline pages. Workspace data is fetched from the API when online.
 
 Until `@smartfin-ai/sdk@0.1.0` is published, install it from the local build for development only:
 `npm install ../smartfinance-packages/sdk/smartfin-ai-sdk-0.1.0.tgz --no-save`
@@ -89,9 +100,8 @@ Automatic Vercel Git deployments are disabled.
 
 ## CI
 
-`.github/workflows/ci.yml` calls the shared `node-checks.yml` (npm ci → lint → typecheck → test → build)
-and `security-checks.yml` (gitleaks + npm audit) from
-[github-workflows](https://github.com/smartfin-ai/github-workflows).
+`.github/workflows/ci.yml` runs a locked install, lint, TypeScript, tests, the production build,
+dependency audit, and gitleaks directly in this public repository.
 
 ## Related repositories
 
