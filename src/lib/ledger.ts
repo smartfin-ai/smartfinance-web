@@ -3,6 +3,7 @@ import type { operations, TransactionCreate } from "@smartfin-ai/sdk";
 type SearchParams = Record<string, string | string[] | undefined>;
 type LedgerQuery = NonNullable<operations["listTransactions"]["parameters"]["query"]>;
 export const transactionTypes = ["income", "expense", "transfer"] as const;
+export const earliestDashboardMonth = "0001-06";
 
 export function monthParam(value: string | string[] | undefined) {
   if (typeof value === "string" && /^(?!0000)\d{4}-(0[1-9]|1[0-2])$/.test(value)) return value;
@@ -12,6 +13,14 @@ export function monthRange(month: string) {
   const end = new Date(`${month}-01T00:00:00Z`);
   end.setUTCMonth(end.getUTCMonth() + 1, 0);
   return { from: `${month}-01`, to: end.toISOString().slice(0, 10) };
+}
+
+export function adjacentMonth(month: string, offset: -1 | 1) {
+  const date = new Date(`${month}-01T00:00:00Z`);
+  date.setUTCMonth(date.getUTCMonth() + offset);
+  if (date.getUTCFullYear() >= 1 && date.getUTCFullYear() <= 9999) {
+    return date.toISOString().slice(0, 7);
+  }
 }
 
 export function todayIn(timeZone: string) {

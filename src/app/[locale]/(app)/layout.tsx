@@ -3,11 +3,13 @@ import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { Brand } from "@/components/Brand";
+import { HeaderMenu } from "@/components/HeaderMenu";
 import { InstallApp } from "@/components/InstallApp";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { SignOutButton } from "@/components/SignOutButton";
 import { AppNav, WorkspaceSwitcher } from "@/components/AppNav";
 import { CreateWorkspaceForm } from "@/components/CreateWorkspaceForm";
+import { Link } from "@/i18n/routing";
 import { listWorkspaces } from "@/lib/workspaces";
 import { createClient } from "@/lib/supabase/server";
 
@@ -36,23 +38,18 @@ export default async function AppLayout({
     <>
       <a className="sf-skip" href="#main-content">{t("skip")}</a>
       <header className="sf-shell-header">
-        <div className="sf-header sf-container">
+        <div className="sf-app-header sf-container">
           <Brand />
-          <div className="sf-header-actions">
-            <WorkspaceSwitcher workspaces={workspaces} />
-            <details className="sf-account">
-              <summary>{workspaceText("new")}</summary>
-              <div className="sf-card sf-account-panel"><CreateWorkspaceForm locale={locale} /></div>
-            </details>
+          <HeaderMenu kind="user" label={t("account")}>
+            {user.email && <bdi className="sf-account-email">{user.email}</bdi>}
+            <Link className="sf-button sf-button--ghost" href="/profile">{t("profile")}</Link>
             <LocaleSwitcher persist />
             <InstallApp />
-            <details className="sf-account">
-              <summary><span className="sf-avatar" aria-hidden="true" />{t("account")}</summary>
-              <div className="sf-card sf-account-panel">
-                {user.email && <bdi className="sf-muted">{user.email}</bdi>}
-                <SignOutButton locale={locale} />
-              </div>
-            </details>
+            <SignOutButton locale={locale} />
+          </HeaderMenu>
+          <div className="sf-workspace-toolbar">
+            <WorkspaceSwitcher workspaces={workspaces} />
+            <HeaderMenu kind="workspace" label={workspaceText("new")}><CreateWorkspaceForm locale={locale} /></HeaderMenu>
           </div>
         </div>
       </header>

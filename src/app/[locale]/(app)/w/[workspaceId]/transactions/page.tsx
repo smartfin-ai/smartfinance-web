@@ -47,7 +47,8 @@ export default async function TransactionsPage({ params, searchParams }: {
       <summary>{t("createTransaction")}</summary>
       <TransactionForm key={workspace.id} {...editor} />
     </details> : <p className="sf-empty">{t("needAccount")}</p>)}
-    {canWrite && hasAccount && <CsvImport key={workspace.id} workspaceId={workspace.id} locale={locale} accounts={accounts} currency={workspace.base_currency} />}
+    {canWrite && hasAccount && <CsvImport key={workspace.id} workspaceId={workspace.id} locale={locale}
+      accounts={accounts} currency={workspace.base_currency} open={search.import === "1" || undefined} />}
     <form className="sf-card sf-panel sf-form sf-filter" action={`/${locale}${path}`} method="get"
       key={ledgerHref(path, query)} aria-label={t("filters")}>
       <label>{t("from")}<input name="from" type="date" defaultValue={query.from} /></label>

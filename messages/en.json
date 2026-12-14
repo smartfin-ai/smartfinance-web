@@ -248,6 +248,12 @@
     "confirmDelete": "Permanently delete {name} and its financial data?"
   },
   "dashboard": {
+    "accountBalances": "Balances by account",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "trendDetails": "Monthly totals",
+    "savingsRate": "{rate} savings rate",
+    "shortcuts": "Quick actions",
     "overview": "Financial overview",
     "dateRange": "{start} to {end}",
     "asOf": "As of {date}",

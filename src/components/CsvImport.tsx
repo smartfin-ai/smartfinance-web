@@ -12,8 +12,8 @@ const pageSize = 40;
 const columns = ["date", "amount", "description", "category"] as const;
 const rowErrors: Record<string, string> = { "invalid date": "invalidDate", "invalid amount": "invalidAmount", "amount is zero": "zeroAmount" };
 
-export function CsvImport({ workspaceId, locale, accounts, currency }: {
-  workspaceId: string; locale: string; accounts: Account[]; currency: string;
+export function CsvImport({ workspaceId, locale, accounts, currency, open }: {
+  workspaceId: string; locale: string; accounts: Account[]; currency: string; open?: boolean;
 }) {
   const t = useTranslations("csvImport");
   const common = useTranslations("p1");
@@ -103,7 +103,7 @@ export function CsvImport({ workspaceId, locale, accounts, currency }: {
     }
   }
 
-  return <details className="sf-card sf-editor">
+  return <details className="sf-card sf-editor" id="csv-import" open={open}>
     <summary>{t("title")}</summary>
     <form className="sf-form" onChange={resetPreview} onSubmit={prepare} aria-busy={busy}>
       <fieldset className="sf-fields" disabled={busy}>

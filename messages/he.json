@@ -248,6 +248,12 @@
     "confirmDelete": "למחוק לצמיתות את {name} ואת הנתונים הכספיים שלו?"
   },
   "dashboard": {
+    "accountBalances": "יתרות לפי חשבון",
+    "previousMonth": "החודש הקודם",
+    "nextMonth": "החודש הבא",
+    "trendDetails": "סכומים לפי חודש",
+    "savingsRate": "שיעור חיסכון {rate}",
+    "shortcuts": "פעולות מהירות",
     "overview": "סקירה פיננסית",
     "dateRange": "{start} עד {end}",
     "asOf": "נכון ל־{date}",
