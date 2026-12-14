@@ -764,6 +764,8 @@ button:disabled { opacity: .65; cursor: wait; }
 .sf-table th, .sf-table td { padding: .55rem; border-block-end: 1px solid var(--sf-border); text-align: start; }
 .sf-table th { background: var(--sf-mint); }
 .sf-row-error { display: block; color: var(--sf-danger); }
+.sf-copilot-starters { display: flex; flex-wrap: wrap; gap: .45rem; }
+.sf-copilot-starters .sf-button { padding-inline: .7rem; font-size: .85rem; }
 .sf-chat-log, .sf-chat-turn { display: grid; gap: .65rem; margin-block-end: .65rem; }
 .sf-chat-question, .sf-chat-answer { padding: .7rem .85rem; width: fit-content; max-inline-size: 100%; overflow-wrap: anywhere; white-space: pre-wrap; border-radius: .75rem; }
 .sf-chat-question { background: #28265d; color: #fff; justify-self: end; }
