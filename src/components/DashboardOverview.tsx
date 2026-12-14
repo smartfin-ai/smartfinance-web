@@ -3,6 +3,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/routing";
 import { adjacentMonth, earliestDashboardMonth, ledgerHref, monthRange } from "@/lib/ledger";
+import { MonthComparison } from "@/components/MonthComparison";
 import { InsightList } from "@/components/Insights";
 
 export async function DashboardOverview({ summary, name, locale, workspaceId, forecast, insights, recent, canWrite, categories, monthBounds }: {
@@ -45,6 +46,14 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
   ] as const;
   const budget = summary.budget;
   const scale = Math.max(1, ...summary.trends.flatMap((item) => [Number(item.income), Number(item.expense)]));
+  function comparisonPeriod(period: string, amounts: Pick<DashboardSummary, "income" | "expense" | "net">) {
+    return {
+      month: period, label: date(period, { month: "short", year: "numeric" }),
+      income: money(amounts.income), expense: money(amounts.expense), net: money(amounts.net),
+    };
+  }
+  const earlier = summary.trends.filter((point) => point.month < summary.period_start)
+    .map((point) => comparisonPeriod(point.month, point)).reverse();
   const accounts = new Map(summary.accounts.map((account) => [account.account_id, account.name]));
 
   return (
@@ -59,9 +68,9 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
           <div className="sf-dashboard-period">
             {previousMonth && previousMonth >= firstMonth
               ? <Link className="sf-button sf-button--ghost sf-month-arrow" href={monthHref(previousMonth)} aria-label={t("previousMonth")}>
-                <span className="sf-arrow" aria-hidden="true">‹</span>
+                <span className="sf-arrow" dir="ltr" aria-hidden="true">‹</span>
               </Link> : <button type="button" className="sf-button sf-button--ghost sf-month-arrow" disabled aria-label={t("previousMonth")}>
-                <span className="sf-arrow" aria-hidden="true">‹</span>
+                <span className="sf-arrow" dir="ltr" aria-hidden="true">‹</span>
               </button>}
             <form className="sf-overview-date" method="get" action={`/${locale}${dashboardPath}`}>
               <label className="sf-sr-only" htmlFor="dashboard-month">{t("month")}</label>
@@ -71,11 +80,13 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
             </form>
             {nextMonth && nextMonth <= lastMonth
               ? <Link className="sf-button sf-button--ghost sf-month-arrow" href={monthHref(nextMonth)} aria-label={t("nextMonth")}>
-                <span className="sf-arrow" aria-hidden="true">›</span>
+                <span className="sf-arrow" dir="ltr" aria-hidden="true">›</span>
               </Link> : <button type="button" className="sf-button sf-button--ghost sf-month-arrow" disabled aria-label={t("nextMonth")}>
-                <span className="sf-arrow" aria-hidden="true">›</span>
+                <span className="sf-arrow" dir="ltr" aria-hidden="true">›</span>
               </button>}
           </div>
+          {monthBounds && month < lastMonth &&
+            <Link className="sf-overview-link" href={dashboardPath}>{t("backToLatest")}</Link>}
           {canWrite && <Link className="sf-button sf-dashboard-create" href={hasAccount ? `${root}/transactions?new=1#new-transaction` : createAccount}>
             <span aria-hidden="true">＋</span>{form(hasAccount ? "createTransaction" : "createAccount")}
           </Link>}
@@ -139,6 +150,8 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
               </li>;
             })}
           </ul>
+            <MonthComparison key={month} current={comparisonPeriod(summary.period_start, summary)}
+              earlier={earlier} partial={summary.as_of < summary.period_end} />
             <details className="sf-trend-details">
               <summary>{t("trendDetails")}</summary>
               <div className="sf-table-scroll" tabIndex={0} role="region" aria-label={t("trendDetails")}>
@@ -163,9 +176,17 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
             <span className="sf-overview-icon" aria-hidden="true">◎</span>
           </div>
           {budget ? <>
-            <strong className="sf-budget-percent"><bdi>{format.number(Number(budget.utilization), { style: "percent", maximumFractionDigits: 1 })}</bdi></strong>
+            <div className={`sf-budget-visual sf-budget-meter--${budget.level}`}>
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="var(--sf-mint)" strokeWidth="10" />
+                <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" strokeWidth="10"
+                  pathLength="100" strokeDasharray={`${Math.min(100, Math.max(0, Number(budget.utilization) * 100))} 100`}
+                  transform="rotate(-90 60 60)" />
+              </svg>
+              <strong className="sf-budget-percent"><bdi>{format.number(Number(budget.utilization), { style: "percent", maximumFractionDigits: 1 })}</bdi></strong>
+            </div>
             <p id="overview-budget-amounts" className="sf-muted">{t("budgetAmounts", { spent: money(budget.spent), limit: money(budget.limit) })}</p>
-            <meter className={`sf-budget-meter sf-budget-meter--${budget.level}`} min={0} max={1}
+            <meter className="sf-sr-only" min={0} max={1}
               aria-labelledby="budget-title" aria-describedby="overview-budget-amounts"
               value={Math.min(1, Math.max(0, Number(budget.utilization)))} />
             <span className={`sf-budget-status sf-budget-status--${budget.level}`}>{t(`budgetLevel.${budget.level}`)}</span>
@@ -193,7 +214,8 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
         </section>
         <section className="sf-card sf-overview-panel" aria-labelledby="forecast-title">
           <div className="sf-overview-panel-heading">
-            <div><h2 id="forecast-title">{t("forecastTitle")}</h2><p>{t("forecastSubtitle")}</p></div>
+            <div><h2 id="forecast-title">{t("forecastTitle")}</h2><p>{t("forecastSubtitle")}
+              {forecast && <> · {t("asOf", { date: date(forecast.as_of) })}</>}</p></div>
             <span className="sf-overview-icon" aria-hidden="true">✦</span>
           </div>
           {forecast ? <>
@@ -209,7 +231,7 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
         </section>
         <section className="sf-card sf-overview-panel" aria-labelledby="upcoming-title">
           <div className="sf-overview-panel-heading">
-            <div><h2 id="upcoming-title">{t("upcoming")}</h2><p>{t("forecastSubtitle")}</p></div>
+            <div><h2 id="upcoming-title">{t("upcoming")}</h2><p>{t("forecastSubtitle")} · {t("asOf", { date: date(summary.as_of) })}</p></div>
             {workspaceId && <Link className="sf-overview-link" href={`${root}/recurring`}>{nav("recurring")}</Link>}
           </div>
           {summary.upcoming_commitments.length === 0 ? <p className="sf-empty">{t("noUpcoming")}</p> : <ul className="sf-commitments">
@@ -218,7 +240,8 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
                 <strong>{commitment.description || t(`txType.${commitment.type}`)}</strong>
                 <time className="sf-muted" dateTime={commitment.due_date}>{date(commitment.due_date)}</time>
               </div>
-              <bdi className="sf-amount">{money(commitment.amount)}</bdi>
+              <bdi className="sf-amount">{commitment.type === "expense" ? money(`-${commitment.amount}`)
+                : money(commitment.amount, commitment.type === "income" ? "always" : "auto")}</bdi>
             </li>)}
           </ul>}
         </section>

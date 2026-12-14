@@ -76,6 +76,13 @@ Until `@smartfin-ai/sdk@0.1.0` is published, install it from the local build for
 `npm install ../smartfinance-packages/sdk/smartfin-ai-sdk-0.1.0.tgz --no-save`
 (never commit a `file:` dependency; the lockfile is created from the published package).
 
+## End-to-end checks
+
+Run `npx playwright install chromium` once, then `npm run test:e2e`. The suite builds a production
+bundle with loopback-only test services for Auth and the workspace API. It uses ports 3730 and 54329.
+Run it separately from development or other builds that use the same .next directory. Rebuild with
+the intended environment before serving a real workspace.
+
 ## Environment variables
 
 | Variable | Where | Purpose |
