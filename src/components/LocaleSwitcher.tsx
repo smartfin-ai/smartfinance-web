@@ -3,7 +3,6 @@
 import { useLocale, useTranslations } from "next-intl";
 
 import { locales, usePathname, useRouter } from "@/i18n/routing";
-import { getBrowserApi } from "@/lib/api-client";
 
 export function LocaleSwitcher({ persist = false }: { persist?: boolean }) {
   const t = useTranslations("locale");
@@ -23,7 +22,11 @@ export function LocaleSwitcher({ persist = false }: { persist?: boolean }) {
           if (destination?.startsWith(`/${locale}/`)) {
             url.searchParams.set("next", `/${next}${destination.slice(locale.length + 1)}`);
           }
-          if (persist) await getBrowserApi(locale).me.update({ locale: next }).catch(() => undefined);
+          if (persist) {
+            await import("@/lib/api-client")
+              .then(({ getBrowserApi }) => getBrowserApi(locale).me.update({ locale: next }))
+              .catch(() => undefined);
+          }
           router.replace(`${pathname}${url.search}${url.hash}`, { locale: next, scroll: false });
         }}
       >

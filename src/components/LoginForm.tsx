@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
-import { createClient } from "@/lib/supabase/client";
+const loadAuth = () => import("@/lib/supabase/client");
 
 type Mode = "signin" | "signup" | "reset";
 
@@ -35,8 +35,9 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
     setBusy(true);
     setError(null);
     setNotice(null);
-    const supabase = createClient();
     try {
+      const { createClient } = await loadAuth();
+      const supabase = createClient();
       if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -67,8 +68,9 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
   async function google() {
     setBusy(true);
     setError(null);
-    const supabase = createClient();
     try {
+      const { createClient } = await loadAuth();
+      const supabase = createClient();
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: { redirectTo: callbackUrl(next) },
@@ -81,7 +83,8 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
   }
 
   return (
-    <form className="sf-form" onSubmit={submit} aria-busy={busy}>
+    <form className="sf-form" onSubmit={submit} aria-busy={busy}
+      onFocus={() => { void loadAuth().catch(() => undefined); }}>
       <h1 id="login-title">{t(`${mode}Title`)}</h1>
       {mode !== "reset" && (
         <button type="button" className="sf-button sf-button--ghost" onClick={google} disabled={busy}>

@@ -70,7 +70,7 @@ export default async function DemoPage({ params, searchParams }: {
     <main className="sf-container sf-demo">
       <p className="sf-demo-notice">{t("demoNotice")}</p>
       <DashboardOverview summary={summary} name={t("demoWorkspace")} locale={locale} forecast={forecast}
-        insights={insights} recent={recent} monthBounds={monthBounds} />
+        insights={{ items: insights }} recent={recent} monthBounds={monthBounds} />
     </main>
   </>;
 }

@@ -5,6 +5,9 @@ const user = { id: "test-user", email: "test@example.invalid", app_metadata: {},
 const workspace = { id: "test-space", name: "Test space", timezone: "UTC", role: "owner", base_currency: "ILS" };
 const account = { id: "test-account", name: "Test bank", type: "bank", archived: false };
 const entries = [];
+let forecastGate;
+let release;
+const counts = { auth: 0, forecasts: 0, categories: 0 };
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url, "http://127.0.0.1");
@@ -17,13 +20,27 @@ createServer(async (req, res) => {
     res.end(JSON.stringify(data));
   };
   if (req.method === "OPTIONS" || pathname === "/ready") return send({});
+  if (pathname === "/test/hold-forecast" && req.method === "POST") {
+    counts.auth = counts.forecasts = counts.categories = 0;
+    forecastGate = new Promise((resolve) => { release = resolve; });
+    return send({});
+  }
+  if (pathname === "/test/release-forecast" && req.method === "POST") {
+    release?.();
+    forecastGate = undefined;
+    return send({});
+  }
+  if (pathname === "/test/counts") return send(counts);
   if (pathname === "/auth/v1/token") {
     entries.length = 0;
     return send({ user, access_token: "local-test-token", refresh_token: "local-test-refresh",
       token_type: "bearer", expires_in: 3600 });
   }
   if (req.headers.authorization !== "Bearer local-test-token") return send({}, 401);
-  if (pathname === "/auth/v1/user") return send(user);
+  if (pathname === "/auth/v1/user") {
+    counts.auth++;
+    return send(user);
+  }
   if (pathname === "/auth/v1/logout") return send({});
   if (pathname === "/v1/workspaces") return send({ items: [workspace] });
   const endpoint = pathname.replace("/v1/workspaces/test-space/", "");
@@ -34,8 +51,13 @@ createServer(async (req, res) => {
     trends: [], upcoming_commitments: [],
   });
   if (endpoint === "accounts") return send({ items: [account] });
+  if (endpoint === "categories") counts.categories++;
   if (endpoint === "categories" || endpoint === "insights") return send({ items: [] });
-  if (endpoint === "forecast") return send({}, 503);
+  if (endpoint === "forecast") {
+    counts.forecasts++;
+    await forecastGate;
+    return send({}, 503);
+  }
   if (endpoint === "transactions") {
     if (req.method === "GET") return send({ items: entries });
     if (req.method === "POST" && req.headers["idempotency-key"]) {

@@ -118,3 +118,29 @@ test("local auth, degraded forecast, expense creation, reload and logout", async
   await page.goto("/en/dashboard");
   await expect(page).toHaveURL("/en/login");
 });
+
+test("summary renders before a slow forecast without prefetching private pages", async ({ page, request }) => {
+  const fixture = "http://127.0.0.1:54329/test/";
+  await page.goto("/en/login");
+  await page.locator("#email").fill("test@example.invalid");
+  await page.locator("#password").fill("fixture-only");
+  await page.locator("button[type=submit]").click();
+  await expect(page.locator("#forecast-title")).toBeVisible();
+
+  await request.post(fixture + "hold-forecast");
+  try {
+    await page.reload({ waitUntil: "commit" });
+    await expect(page.locator(".sf-balance-number")).toContainText("1,000");
+    await expect(page.locator('[aria-labelledby="forecast-title"] [role="status"]')).toBeVisible();
+    await expect(page.locator('[aria-labelledby="recent-title"] .sf-empty')).toBeVisible();
+    await page.locator(".sf-account--user summary").click();
+    await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+    const counts = await (await request.get(fixture + "counts")).json();
+    expect(counts.forecasts).toBe(1);
+    expect(counts.categories).toBe(0);
+    expect(counts.auth).toBeLessThanOrEqual(3);
+  } finally {
+    await request.post(fixture + "release-forecast");
+  }
+  await expect(page.locator('[aria-labelledby="forecast-title"] .sf-empty')).toBeVisible();
+});

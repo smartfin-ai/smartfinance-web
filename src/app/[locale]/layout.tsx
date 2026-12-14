@@ -7,7 +7,6 @@ import type { ReactNode } from "react";
 import { directionFor, routing } from "@/i18n/routing";
 import { AppInstallProvider } from "@/components/InstallApp";
 
-import "@fontsource-variable/heebo";
 import "../globals.css";
 
 export const viewport: Viewport = { themeColor: "#141738" };
