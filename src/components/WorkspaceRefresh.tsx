@@ -25,7 +25,13 @@ export function WorkspaceRefresh({ workspaceId }: { workspaceId: string }) {
       channel.on("postgres_changes", { ...filter, event: "INSERT" }, refresh);
       if (table !== "audit_logs") channel.on("postgres_changes", { ...filter, event: "UPDATE" }, refresh);
     }
-    channel.subscribe((status) => { if (status === "SUBSCRIBED") refresh(); });
+    // The initial render just read the workspace. Catch up on later reconnects.
+    let subscribed = false;
+    channel.subscribe((status) => {
+      if (status !== "SUBSCRIBED") return;
+      if (subscribed) refresh();
+      subscribed = true;
+    });
     const refreshVisible = () => { if (document.visibilityState === "visible") refresh(); };
     const interval = setInterval(refreshVisible, 60_000);
     window.addEventListener("online", refresh);

@@ -1,21 +1,30 @@
 import type { CashflowForecast, DashboardSummary, Insight, Transaction } from "@smartfin-ai/sdk";
 import { getFormatter, getTranslations } from "next-intl/server";
 
+import { Suspense, type ReactNode } from "react";
+
 import { Link } from "@/i18n/routing";
 import { adjacentMonth, earliestDashboardMonth, ledgerHref, monthRange } from "@/lib/ledger";
 import { MonthComparison } from "@/components/MonthComparison";
 import { InsightList } from "@/components/Insights";
 
-export async function DashboardOverview({ summary, name, locale, workspaceId, forecast, insights, recent, canWrite, categories, monthBounds }: {
+type PanelData<T> = T | Promise<T | undefined>;
+
+async function PanelContent<T>({ data, children }: {
+  data: PanelData<T>; children: (value: T | undefined) => ReactNode;
+}) {
+  return children(await data);
+}
+
+export async function DashboardOverview({ summary, name, locale, workspaceId, forecast, insights, recent, canWrite, monthBounds }: {
   summary: DashboardSummary;
   name: string;
   locale: string;
   workspaceId?: string;
-  forecast?: CashflowForecast;
-  insights?: Insight[];
-  recent?: Transaction[];
+  forecast: PanelData<CashflowForecast>;
+  insights: PanelData<{ items: Insight[]; categories?: Record<string, string> }>;
+  recent: PanelData<Transaction[]>;
   canWrite?: boolean;
-  categories?: Record<string, string>;
   monthBounds?: { first: string; last: string };
 }) {
   const [t, nav, form, csv, format] = await Promise.all([
@@ -44,6 +53,7 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
     { key: "expense", value: summary.expense, mark: "↗", href: ledger({ ...range, type: "expense" }) },
     { key: "net", value: summary.net, mark: "≋", href: ledger(range) },
   ] as const;
+  const loading = <div className="sf-skeleton" role="status">{form("loading")}<span aria-hidden="true" /></div>;
   const budget = summary.budget;
   const scale = Math.max(1, ...summary.trends.flatMap((item) => [Number(item.income), Number(item.expense)]));
   function comparisonPeriod(period: string, amounts: Pick<DashboardSummary, "income" | "expense" | "net">) {
@@ -202,35 +212,47 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
             <div><h2 id="recent-title">{t("recent")}</h2><p>{t("recentPeriod")}</p></div>
             {workspaceId && <Link className="sf-overview-link" href={ledger(range)!}>{t("allTransactions")} <span className="sf-arrow" aria-hidden="true">→</span></Link>}
           </div>
-          {!recent ? <p className="sf-empty">{t("dataUnavailable")}</p> : recent.length === 0 ? <p className="sf-empty">{form("noTransactions")}</p> :
-            <ul className="sf-overview-list">
-              {recent.map((transaction) => <li key={transaction.id}>
-                <span className={`sf-overview-icon sf-overview-icon--${transaction.type}`} aria-hidden="true">{transaction.type === "income" ? "↙" : transaction.type === "expense" ? "↗" : "⇄"}</span>
-                <div>
-                  {workspaceId ? <Link href={`${root}/transactions/${transaction.id}`}><bdi>{transaction.description || t(`txType.${transaction.type}`)}</bdi></Link>
-                    : <strong><bdi>{transaction.description || t(`txType.${transaction.type}`)}</bdi></strong>}
-                  <small><bdi>{accounts.get(transaction.account_id)}</bdi>{accounts.has(transaction.account_id) && " · "}{date(transaction.value_date)}</small>
-                </div>
-                <bdi>{transaction.type === "expense" ? money(`-${transaction.amount}`)
-                  : money(transaction.amount, transaction.type === "income" ? "always" : "auto")}</bdi>
-              </li>)}
-            </ul>}
+          <Suspense key={month} fallback={loading}>
+            <PanelContent data={recent}>{(recent) => (
+              <>
+                {!recent ? <p className="sf-empty">{t("dataUnavailable")}</p> : recent.length === 0 ? <p className="sf-empty">{form("noTransactions")}</p> :
+                  <ul className="sf-overview-list">
+                    {recent.map((transaction) => <li key={transaction.id}>
+                      <span className={`sf-overview-icon sf-overview-icon--${transaction.type}`} aria-hidden="true">{transaction.type === "income" ? "↙" : transaction.type === "expense" ? "↗" : "⇄"}</span>
+                      <div>
+                        {workspaceId ? <Link href={`${root}/transactions/${transaction.id}`}><bdi>{transaction.description || t(`txType.${transaction.type}`)}</bdi></Link>
+                          : <strong><bdi>{transaction.description || t(`txType.${transaction.type}`)}</bdi></strong>}
+                        <small><bdi>{accounts.get(transaction.account_id)}</bdi>{accounts.has(transaction.account_id) && " · "}{date(transaction.value_date)}</small>
+                      </div>
+                      <bdi>{transaction.type === "expense" ? money(`-${transaction.amount}`)
+                        : money(transaction.amount, transaction.type === "income" ? "always" : "auto")}</bdi>
+                    </li>)}
+                  </ul>}
+              </>
+            )}</PanelContent>
+          </Suspense>
         </section>
         <section className="sf-card sf-overview-panel" aria-labelledby="forecast-title">
-          <div className="sf-overview-panel-heading">
-            <div><h2 id="forecast-title">{t("forecastTitle")}</h2><p>{t("forecastSubtitle")}
-              {forecast && <> · {t("asOf", { date: date(forecast.as_of) })}</>}</p></div>
-            <span className="sf-overview-icon" aria-hidden="true">✦</span>
-          </div>
-          {forecast ? <>
-            <div className="sf-forecast-totals">
-              <div><small>{t("knownBalance")}</small><strong><bdi>{money(forecast.ending_balance_known)}</bdi></strong></div>
-              {forecast.assumptions.has_sufficient_history && <div><small>{t("estimatedBalance")}</small><strong><bdi>{money(forecast.ending_balance_total)}</bdi></strong></div>}
-            </div>
-            <p className="sf-muted">{forecast.assumptions.has_sufficient_history
-              ? t("forecastHistory", { start: date(forecast.assumptions.history_start), end: date(forecast.assumptions.history_end) })
-              : t("forecastLimited")}</p>
-          </> : <p className="sf-empty">{t("dataUnavailable")}</p>}
+          <Suspense key={month} fallback={loading}>
+            <PanelContent data={forecast}>{(forecast) => (
+              <>
+                <div className="sf-overview-panel-heading">
+                  <div><h2 id="forecast-title">{t("forecastTitle")}</h2><p>{t("forecastSubtitle")}
+                    {forecast && <> · {t("asOf", { date: date(forecast.as_of) })}</>}</p></div>
+                  <span className="sf-overview-icon" aria-hidden="true">✦</span>
+                </div>
+                {forecast ? <>
+                  <div className="sf-forecast-totals">
+                    <div><small>{t("knownBalance")}</small><strong><bdi>{money(forecast.ending_balance_known)}</bdi></strong></div>
+                    {forecast.assumptions.has_sufficient_history && <div><small>{t("estimatedBalance")}</small><strong><bdi>{money(forecast.ending_balance_total)}</bdi></strong></div>}
+                  </div>
+                  <p className="sf-muted">{forecast.assumptions.has_sufficient_history
+                    ? t("forecastHistory", { start: date(forecast.assumptions.history_start), end: date(forecast.assumptions.history_end) })
+                    : t("forecastLimited")}</p>
+                </> : <p className="sf-empty">{t("dataUnavailable")}</p>}
+              </>
+            )}</PanelContent>
+          </Suspense>
           {workspaceId && <Link className="sf-overview-link" href={`${root}/copilot#cashflow`}>{t("forecastDetails")} <span className="sf-arrow" aria-hidden="true">→</span></Link>}
         </section>
         <section className="sf-card sf-overview-panel" aria-labelledby="upcoming-title">
@@ -254,7 +276,13 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
             <h2 id="insights-title">{t("insightsTitle")}</h2>
             {workspaceId && <Link className="sf-overview-link" href={`${root}/copilot#insights`}>{nav("copilot")}</Link>}
           </div>
-          <InsightList items={insights?.slice(0, 3)} workspaceId={workspaceId} currency={summary.currency} categories={categories} />
+          <Suspense key={month} fallback={loading}>
+            <PanelContent data={insights}>{(insights) => (
+              <>
+                <InsightList items={insights?.items} workspaceId={workspaceId} currency={summary.currency} categories={insights?.categories} />
+              </>
+            )}</PanelContent>
+          </Suspense>
         </section>
       </div>
       {hasAccount && <section className="sf-card sf-overview-panel" aria-labelledby="account-balances-title">
