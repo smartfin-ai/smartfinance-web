@@ -11,6 +11,7 @@ import { monthParam, monthRange } from "@/lib/ledger";
 const sampleMonths = [
   [12600, 7900], [14700, 9440], [13400, 9600], [15900, 10890], [15250, 10240], [18850, 12470],
 ] as const;
+const monthBounds = { first: "2026-07", last: "2026-12" };
 
 export default async function DemoPage({ params, searchParams }: {
   params: Promise<{ locale: string }>;
@@ -20,7 +21,7 @@ export default async function DemoPage({ params, searchParams }: {
   setRequestLocale(locale);
   const [t, home] = await Promise.all([getTranslations("dashboard"), getTranslations("home")]);
   const requested = monthParam(query.month);
-  const month = requested && requested >= "2026-07" && requested <= "2026-12" ? requested : "2026-12";
+  const month = requested && requested >= monthBounds.first && requested <= monthBounds.last ? requested : monthBounds.last;
   const { from, to } = monthRange(month);
   const trends = sampleMonths.map(([income, expense], index) => ({
     month: `2026-${String(index + 7).padStart(2, "0")}-01`, income: String(income), expense: String(expense), net: String(income - expense),
@@ -42,13 +43,14 @@ export default async function DemoPage({ params, searchParams }: {
     { rule_id: "demo-rule", due_date: "2026-12-19", type: "expense", amount: "240", account_id: "demo-account", description: t("demoInternet") },
     { rule_id: "demo-rule-2", due_date: "2026-12-27", type: "expense", amount: "330", account_id: "demo-account", description: t("demoInsurance") },
   ] : [];
+  const balance = current ? "48620" : String(20740 + trends.reduce((sum, item) => sum + Number(item.net), 0));
   const summary: DashboardSummary = {
     period_start: from, period_end: to, as_of: current ? "2026-12-14" : to, currency: "ILS",
-    balance_total: current ? "48620" : String(20740 + trends.reduce((sum, item) => sum + Number(item.net), 0)),
-    income: point.income, expense: point.expense, net: point.net, savings_rate: null, trends,
+    balance_total: balance,
+    income: point.income, expense: point.expense, net: point.net, savings_rate: String(Number(point.net) / Number(point.income)), trends,
     budget: current ? { limit: "18000", spent: "12470", utilization: "0.6928", level: "ok" } : null,
     upcoming_commitments: commitments,
-    accounts: [{ account_id: "demo-account", name: account, type: "bank", balance: "48620" }],
+    accounts: [{ account_id: "demo-account", name: account, type: "bank", balance }],
   };
   const forecast: CashflowForecast = {
     as_of: "2026-12-14", currency: "ILS", horizon_days: 30, opening_balance: "48620",
@@ -66,7 +68,8 @@ export default async function DemoPage({ params, searchParams }: {
     </div></header>
     <main className="sf-container sf-demo">
       <p className="sf-demo-notice">{t("demoNotice")}</p>
-      <DashboardOverview summary={summary} name={t("demoWorkspace")} locale={locale} forecast={forecast} insights={insights} recent={recent} />
+      <DashboardOverview summary={summary} name={t("demoWorkspace")} locale={locale} forecast={forecast}
+        insights={insights} recent={recent} monthBounds={monthBounds} />
     </main>
   </>;
 }

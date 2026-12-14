@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { DashboardOverview } from "@/components/DashboardOverview";
 import { LoadError } from "@/components/PageState";
 import { createServerApi } from "@/lib/api";
-import { monthParam } from "@/lib/ledger";
+import { earliestDashboardMonth, monthParam } from "@/lib/ledger";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
 
@@ -15,7 +15,9 @@ export default async function DashboardPage({ params, searchParams }: {
   if (!context) return <LoadError />;
   const { workspace, locale, canWrite } = context;
   const api = await createServerApi(locale);
-  const summaryPromise = readApi(() => api.analytics.dashboard(workspace.id, monthParam(query.month)));
+  const requestedMonth = monthParam(query.month);
+  const selectedMonth = requestedMonth && requestedMonth >= earliestDashboardMonth ? requestedMonth : undefined;
+  const summaryPromise = readApi(() => api.analytics.dashboard(workspace.id, selectedMonth));
   const [summary, forecast, insights, recent, categories] = await Promise.all([
     summaryPromise,
     readApi(() => api.analytics.forecast(workspace.id, 30)),

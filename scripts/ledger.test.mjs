@@ -5,9 +5,16 @@ import ts from "typescript";
 
 const source = await readFile(new URL("../src/lib/ledger.ts", import.meta.url), "utf8");
 const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } });
-const { createTransactionAttempts, ledgerHref, ledgerQuery } = await import(
+const { adjacentMonth, createTransactionAttempts, ledgerHref, ledgerQuery } = await import(
   `data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`
 );
+
+test("dashboard month navigation crosses years and stays within the date format", () => {
+  assert.equal(adjacentMonth("2026-01", -1), "2025-12");
+  assert.equal(adjacentMonth("2026-12", 1), "2027-01");
+  assert.equal(adjacentMonth("0001-01", -1), undefined);
+  assert.equal(adjacentMonth("9999-12", 1), undefined);
+});
 
 test("ledger filters validate inputs and preserve search when moving between pages", () => {
   const account = "5dd23c80-a39c-49ce-89ad-7e27c886efc9";

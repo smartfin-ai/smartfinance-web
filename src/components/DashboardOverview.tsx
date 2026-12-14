@@ -2,10 +2,10 @@ import type { CashflowForecast, DashboardSummary, Insight, Transaction } from "@
 import { getFormatter, getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/routing";
-import { ledgerHref, monthRange } from "@/lib/ledger";
+import { adjacentMonth, earliestDashboardMonth, ledgerHref, monthRange } from "@/lib/ledger";
 import { InsightList } from "@/components/Insights";
 
-export async function DashboardOverview({ summary, name, locale, workspaceId, forecast, insights, recent, canWrite, categories }: {
+export async function DashboardOverview({ summary, name, locale, workspaceId, forecast, insights, recent, canWrite, categories, monthBounds }: {
   summary: DashboardSummary;
   name: string;
   locale: string;
@@ -15,9 +15,10 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
   recent?: Transaction[];
   canWrite?: boolean;
   categories?: Record<string, string>;
+  monthBounds?: { first: string; last: string };
 }) {
-  const [t, nav, form, format] = await Promise.all([
-    getTranslations("dashboard"), getTranslations("nav"), getTranslations("p1"), getFormatter(),
+  const [t, nav, form, csv, format] = await Promise.all([
+    getTranslations("dashboard"), getTranslations("nav"), getTranslations("p1"), getTranslations("csvImport"), getFormatter(),
   ]);
   const money = (value: string, signDisplay?: "auto" | "always") =>
     format.number(Number(value), { style: "currency", currency: summary.currency, signDisplay });
@@ -25,6 +26,14 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
     format.dateTime(new Date(value), { ...options, timeZone: "UTC" });
   const month = summary.period_start.slice(0, 7);
   const root = workspaceId ? `/w/${workspaceId}` : "/demo";
+  const dashboardPath = workspaceId ? `${root}/dashboard` : root;
+  const monthHref = (period: string) => `${dashboardPath}?month=${period}`;
+  const previousMonth = adjacentMonth(month, -1);
+  const nextMonth = adjacentMonth(month, 1);
+  const firstMonth = monthBounds?.first ?? earliestDashboardMonth;
+  const lastMonth = monthBounds?.last ?? "9999-12";
+  const hasAccount = summary.accounts.length > 0;
+  const createAccount = `${root}/accounts?new=1#new-account`;
   const range = { from: summary.period_start, to: summary.period_end };
   const ledger = (filters: Parameters<typeof ledgerHref>[1]) => workspaceId
     ? ledgerHref(`${root}/transactions`, filters)
@@ -47,14 +56,28 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
           <p className="sf-muted">{t("dateRange", { start: date(summary.period_start), end: date(summary.period_end) })}</p>
         </div>
         <div className="sf-overview-actions">
-          <form className="sf-overview-date" method="get" action={`/${locale}${root}${workspaceId ? "/dashboard" : ""}`}>
-            <label className="sf-sr-only" htmlFor="dashboard-month">{t("month")}</label>
-            <input id="dashboard-month" name="month" type="month" min={workspaceId ? "0001-01" : "2026-07"}
-              max={workspaceId ? "9999-12" : "2026-12"} defaultValue={month} key={month} />
-            <button type="submit" className="sf-button sf-button--ghost">{form("apply")}</button>
-          </form>
-          {canWrite && <Link className="sf-button" href={`${root}/transactions?new=1#new-transaction`}>
-            <span aria-hidden="true">＋</span>{form("createTransaction")}
+          <div className="sf-dashboard-period">
+            {previousMonth && previousMonth >= firstMonth
+              ? <Link className="sf-button sf-button--ghost sf-month-arrow" href={monthHref(previousMonth)} aria-label={t("previousMonth")}>
+                <span className="sf-arrow" aria-hidden="true">‹</span>
+              </Link> : <button type="button" className="sf-button sf-button--ghost sf-month-arrow" disabled aria-label={t("previousMonth")}>
+                <span className="sf-arrow" aria-hidden="true">‹</span>
+              </button>}
+            <form className="sf-overview-date" method="get" action={`/${locale}${dashboardPath}`}>
+              <label className="sf-sr-only" htmlFor="dashboard-month">{t("month")}</label>
+              <input id="dashboard-month" name="month" type="month" min={firstMonth}
+                max={lastMonth} defaultValue={month} key={month} />
+              <button type="submit" className="sf-button sf-button--ghost">{form("apply")}</button>
+            </form>
+            {nextMonth && nextMonth <= lastMonth
+              ? <Link className="sf-button sf-button--ghost sf-month-arrow" href={monthHref(nextMonth)} aria-label={t("nextMonth")}>
+                <span className="sf-arrow" aria-hidden="true">›</span>
+              </Link> : <button type="button" className="sf-button sf-button--ghost sf-month-arrow" disabled aria-label={t("nextMonth")}>
+                <span className="sf-arrow" aria-hidden="true">›</span>
+              </button>}
+          </div>
+          {canWrite && <Link className="sf-button sf-dashboard-create" href={hasAccount ? `${root}/transactions?new=1#new-transaction` : createAccount}>
+            <span aria-hidden="true">＋</span>{form(hasAccount ? "createTransaction" : "createAccount")}
           </Link>}
         </div>
       </header>
@@ -74,6 +97,9 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
             <div className={`sf-card sf-overview-metric sf-overview-metric--${key}`} key={key}>
               <dt><span className="sf-overview-icon" aria-hidden="true">{mark}</span>{t(key)}</dt>
               <dd><bdi>{money(value)}</bdi></dd>
+              {key === "net" && summary.savings_rate !== null && <dd className="sf-savings-rate">
+                {t("savingsRate", { rate: format.number(Number(summary.savings_rate), { style: "percent", maximumFractionDigits: 1 }) })}
+              </dd>}
               {href && <Link href={href} className="sf-metric-source" aria-label={t("metricSource", { metric: t(key) })}>
                 <span className="sf-arrow" aria-hidden="true">↗</span>
               </Link>}
@@ -82,16 +108,23 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
         </dl>
       </section>
 
+      {workspaceId && <nav className="sf-dashboard-shortcuts" aria-label={t("shortcuts")}>
+        {canWrite && hasAccount && <Link href={createAccount}><span aria-hidden="true">＋</span>{form("createAccount")}</Link>}
+        {canWrite && hasAccount && <Link href={`${root}/transactions?import=1#csv-import`}><span aria-hidden="true">↑</span>{csv("title")}</Link>}
+        <Link href={`${root}/planning?month=${month}`}><span aria-hidden="true">◎</span>{nav("planning")}</Link>
+        <Link href={`${root}/reports`}><span aria-hidden="true">▥</span>{nav("reports")}</Link>
+      </nav>}
+
       <div className="sf-overview-grid">
         <section className="sf-card sf-overview-panel" aria-labelledby="trend-title">
           <div className="sf-overview-panel-heading">
             <div><h2 id="trend-title">{t("trendTitle")}</h2><p>{t("trendSubtitle")}</p></div>
             <div className="sf-chart-legend"><span>{form("income")}</span><span>{form("expense")}</span></div>
           </div>
-          {summary.trends.length ? <ul className="sf-month-chart">
+          {summary.trends.length ? <><ul className="sf-month-chart">
             {summary.trends.map((point) => {
               const period = point.month.slice(0, 7);
-              const href = ledger(monthRange(period));
+              const href = ledger(monthRange(period)) ?? monthHref(period);
               const label = t("pointLabel", { month: date(point.month, { month: "long", year: "numeric" }),
                 income: money(point.income), expense: money(point.expense) });
               const bars = <>
@@ -102,11 +135,27 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
                 <span className="sf-chart-month" aria-hidden="true">{date(point.month, { month: "short" })}</span>
               </>;
               return <li key={point.month} className={period === month ? "sf-chart-current" : undefined}>
-                {href ? <Link href={href} aria-label={label} title={label}>{bars}</Link>
-                  : <div className="sf-chart-point" title={label}><span className="sf-sr-only">{label}</span>{bars}</div>}
+                <Link href={href} aria-label={label} title={label}>{bars}</Link>
               </li>;
             })}
-          </ul> : <p className="sf-empty">{t("noTrend")}</p>}
+          </ul>
+            <details className="sf-trend-details">
+              <summary>{t("trendDetails")}</summary>
+              <div className="sf-table-scroll" tabIndex={0} role="region" aria-label={t("trendDetails")}>
+                <table className="sf-table sf-trend-table">
+                  <thead><tr><th scope="col">{t("month")}</th><th scope="col">{form("income")}</th>
+                    <th scope="col">{form("expense")}</th><th scope="col">{t("net")}</th></tr></thead>
+                  <tbody>{summary.trends.map((point) => <tr key={point.month}>
+                    <th scope="row"><Link href={monthHref(point.month.slice(0, 7))}>
+                      {date(point.month, { month: "short", year: "numeric" })}
+                    </Link></th>
+                    <td><bdi>{money(point.income)}</bdi></td><td><bdi>{money(point.expense)}</bdi></td>
+                    <td><bdi>{money(point.net)}</bdi></td>
+                  </tr>)}</tbody>
+                </table>
+              </div>
+            </details>
+          </> : <p className="sf-empty">{t("noTrend")}</p>}
         </section>
         <section className="sf-card sf-overview-panel sf-overview-budget" aria-labelledby="budget-title">
           <div className="sf-overview-panel-heading">
@@ -181,6 +230,24 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
           <InsightList items={insights?.slice(0, 3)} workspaceId={workspaceId} currency={summary.currency} categories={categories} />
         </section>
       </div>
+      {hasAccount && <section className="sf-card sf-overview-panel" aria-labelledby="account-balances-title">
+        <div className="sf-overview-panel-heading">
+          <div><h2 id="account-balances-title">{t("accountBalances")}</h2><p>{t("asOf", { date: date(summary.as_of) })}</p></div>
+          {workspaceId && <Link className="sf-overview-link" href={`${root}/accounts`}>{nav("accounts")} <span className="sf-arrow" aria-hidden="true">→</span></Link>}
+        </div>
+        <ul className="sf-account-balances">
+          {summary.accounts.slice(0, 4).map((account) => <li key={account.account_id}>
+            <div>
+              <strong><bdi>{account.name}</bdi></strong>
+              <small>{form(account.type)}</small>
+            </div>
+            <bdi className="sf-amount">{money(account.balance)}</bdi>
+            {workspaceId && <Link className="sf-overview-link" href={ledger({ to: summary.as_of, account_id: account.account_id })!}>
+              {t("allTransactions")} <span className="sf-arrow" aria-hidden="true">→</span>
+            </Link>}
+          </li>)}
+        </ul>
+      </section>}
     </div>
   );
 }

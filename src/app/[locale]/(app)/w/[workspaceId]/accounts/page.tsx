@@ -6,16 +6,19 @@ import { createServerApi } from "@/lib/api";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
 
-export default async function AccountsPage({ params }: { params: WorkspaceParams }) {
-  const [context, t, nav, format] = await Promise.all([
-    workspaceContext(params), getTranslations("p1"), getTranslations("nav"), getFormatter(),
+export default async function AccountsPage({ params, searchParams }: {
+  params: WorkspaceParams;
+  searchParams: Promise<{ new?: string | string[] }>;
+}) {
+  const [context, search, t, nav, format] = await Promise.all([
+    workspaceContext(params), searchParams, getTranslations("p1"), getTranslations("nav"), getFormatter(),
   ]);
   if (!context) return <LoadError />;
   const { locale, workspace, canWrite } = context;
   const result = await readApi(async () => (await createServerApi(locale)).accounts.list(workspace.id));
   return <>
     <h1>{nav("accounts")}</h1>
-    {canWrite && <details className="sf-card sf-panel sf-editor">
+    {canWrite && <details className="sf-card sf-panel sf-editor" id="new-account" open={search.new === "1" || undefined}>
       <summary>{t("createAccount")}</summary>
       <AccountForm key={workspace.id} locale={locale} workspaceId={workspace.id} />
     </details>}
