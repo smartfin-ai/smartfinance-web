@@ -17,6 +17,15 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
   const [error, setError] = useState<string | null>(callbackFailed ? t("callbackError") : null);
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  function switchMode(nextMode: Mode) {
+    setMode(nextMode);
+    setPassword("");
+    setVisible(false);
+    setError(null);
+    setNotice(null);
+  }
 
   const callbackUrl = (destination: string) =>
     `${window.location.origin}/auth/callback?${new URLSearchParams({ next: destination })}`;
@@ -33,13 +42,14 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
         if (error) throw error;
         router.replace(next);
       } else if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email,
           password,
           options: { emailRedirectTo: callbackUrl(next), data: { locale } },
         });
         if (error) throw error;
-        setNotice(t("checkEmail"));
+        if (data.session) router.replace(next);
+        else setNotice(t("checkEmail"));
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: callbackUrl(`/${locale}/update-password`),
@@ -91,17 +101,23 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
       />
       {mode !== "reset" && (
         <>
-          <label htmlFor="password">{t("password")}</label>
+          <div className="sf-password-label">
+            <label htmlFor="password">{t("password")}</label>
+            <button type="button" className="sf-text-button" aria-controls="password"
+              onClick={() => setVisible(!visible)}>{t(visible ? "hidePassword" : "showPassword")}</button>
+          </div>
           <input
             id="password"
-            type="password"
+            type={visible ? "text" : "password"}
             dir="ltr"
             autoComplete={mode === "signup" ? "new-password" : "current-password"}
             required
-            minLength={8}
+            minLength={mode === "signup" ? 8 : undefined}
+            aria-describedby={mode === "signup" ? "password-hint" : undefined}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
+          {mode === "signup" && <small className="sf-muted" id="password-hint">{t("passwordHint")}</small>}
         </>
       )}
       <button type="submit" disabled={busy}>
@@ -116,15 +132,15 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
       <div className="sf-auth-links">
         {mode === "signin" ? (
           <>
-            <button type="button" className="sf-text-button" onClick={() => setMode("signup")}>
+            <button type="button" className="sf-text-button" disabled={busy} onClick={() => switchMode("signup")}>
               {t("toSignup")}
             </button>{" "}
-            <button type="button" className="sf-text-button" onClick={() => setMode("reset")}>
+            <button type="button" className="sf-text-button" disabled={busy} onClick={() => switchMode("reset")}>
               {t("toReset")}
             </button>
           </>
         ) : (
-          <button type="button" className="sf-text-button" onClick={() => setMode("signin")}>
+          <button type="button" className="sf-text-button" disabled={busy} onClick={() => switchMode("signin")}>
             {t("toSignin")}
           </button>
         )}

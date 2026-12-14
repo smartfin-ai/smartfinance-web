@@ -161,14 +161,19 @@
     "subtitle": "See what comes in, what goes out, and what’s ahead in one shared workspace.",
     "cta": "Sign in",
     "audience": "Personal & family finance",
-    "preview": "Example monthly overview",
+    "preview": "Sample data",
     "benefits": "What you can do",
     "overviewTitle": "See where your money goes",
     "overviewCopy": "View balances, income, and spending together.",
     "planningTitle": "Plan for upcoming payments",
     "planningCopy": "See what’s due soon and how much of your budget you’ve used.",
     "familyTitle": "Keep family finances together",
-    "familyCopy": "Choose a personal or family workspace to manage your money."
+    "familyCopy": "Choose a personal or family workspace to manage your money.",
+    "income": "Income",
+    "expense": "Spending",
+    "net": "Net savings",
+    "pickMonth": "Choose a month to see the balance and cash flow",
+    "openMonth": "Open the demo for {month}"
   },
   "nav": {
     "more": "More",
@@ -210,7 +215,10 @@
     "resetSent": "If the address exists, a reset link is on its way.",
     "genericError": "Something went wrong. Please try again.",
     "signOut": "Sign out",
-    "emailOption": "Or continue with email"
+    "emailOption": "Or continue with email",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "passwordHint": "At least 8 characters"
   },
   "workspace": {
     "timezone": "Time zone",
@@ -259,7 +267,7 @@
     "asOf": "As of {date}",
     "metricSource": "View transactions for {metric}",
     "trendTitle": "Income & spending",
-    "trendSubtitle": "Six-month cash flow",
+    "trendSubtitle": "Monthly cash flow",
     "pointLabel": "{month} · Income {income} · Spending {expense}",
     "noTrend": "No monthly data available.",
     "monthlyBudget": "Monthly budget",
@@ -320,7 +328,11 @@
     "loading": "Loading your financial overview…",
     "loadErrorTitle": "Overview unavailable",
     "workspaceTitle": "Set up your workspace",
-    "month": "Month"
+    "month": "Month",
+    "compare": "Compare months",
+    "compareWith": "Compare with",
+    "backToLatest": "Latest month",
+    "partial": "This comparison includes a partial month."
   },
   "insights": {
     "budget_threshold": "Budget {category_id} reached {utilization_pct}% ({spent} of {limit}).",

@@ -155,20 +155,25 @@
   "home": {
     "headline": "לדעת לאן",
     "headlineAccent": "הכסף הולך.",
-    "demo": "לצפייה בהדגמה",
+    "demo": "לנסות את הדמו",
     "brand": "SmartFinance",
     "title": "כל הכסף שלכם במקום אחד",
     "subtitle": "ראו מה נכנס, מה יוצא ומה צפוי בהמשך, במרחב עבודה משותף אחד.",
     "cta": "כניסה",
     "audience": "כספים אישיים ומשפחתיים",
-    "preview": "סקירה חודשית לדוגמה",
+    "preview": "נתונים לדוגמה",
     "benefits": "מה אפשר לעשות",
     "overviewTitle": "להבין לאן הכסף הולך",
     "overviewCopy": "היתרה, ההכנסות וההוצאות מוצגות יחד במקום אחד.",
     "planningTitle": "להתכונן לתשלומים הקרובים",
     "planningCopy": "ראו מה צפוי לרדת בקרוב וכמה מהתקציב כבר נוצל.",
     "familyTitle": "לנהל יחד את כספי המשפחה",
-    "familyCopy": "בחרו מרחב אישי או משפחתי לניהול הכסף שלכם."
+    "familyCopy": "בחרו מרחב אישי או משפחתי לניהול הכסף שלכם.",
+    "income": "הכנסות",
+    "expense": "הוצאות",
+    "net": "חיסכון נטו",
+    "pickMonth": "בחרו חודש להצגת היתרה והתזרים",
+    "openMonth": "לפתיחת הדמו לחודש {month}"
   },
   "nav": {
     "more": "עוד",
@@ -210,7 +215,10 @@
     "resetSent": "אם הכתובת קיימת, נשלח אליה קישור לאיפוס.",
     "genericError": "משהו השתבש. נסו שוב.",
     "signOut": "יציאה",
-    "emailOption": "או המשיכו עם דוא״ל"
+    "emailOption": "או המשיכו עם דוא״ל",
+    "showPassword": "הצגת סיסמה",
+    "hidePassword": "הסתרת סיסמה",
+    "passwordHint": "לפחות 8 תווים"
   },
   "workspace": {
     "timezone": "אזור זמן",
@@ -259,7 +267,7 @@
     "asOf": "נכון ל־{date}",
     "metricSource": "לתנועות המקור של {metric}",
     "trendTitle": "הכנסות והוצאות",
-    "trendSubtitle": "תזרים בשישה חודשים",
+    "trendSubtitle": "תזרים חודשי",
     "pointLabel": "{month} · הכנסות {income} · הוצאות {expense}",
     "noTrend": "אין נתונים חודשיים להצגה.",
     "monthlyBudget": "התקציב החודשי",
@@ -320,7 +328,11 @@
     "loading": "טוען את הסקירה הכספית…",
     "loadErrorTitle": "הסקירה אינה זמינה",
     "workspaceTitle": "הגדירו את מרחב העבודה שלכם",
-    "month": "חודש"
+    "month": "חודש",
+    "compare": "השוואה לחודש אחר",
+    "compareWith": "להשוות מול",
+    "backToLatest": "לחודש האחרון",
+    "partial": "ההשוואה כוללת חודש חלקי."
   },
   "insights": {
     "budget_threshold": "התקציב {category_id} הגיע ל-{utilization_pct}% ({spent} מתוך {limit}).",
