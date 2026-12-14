@@ -336,7 +336,16 @@
     "subtitle": "Ask about your workspace, review the forecast and see what changed.",
     "conversation": "Conversation",
     "history": "Conversation history",
-    "start": "Try asking what drove your spending this month.",
+    "start": "Answers are calculated from your workspace data.",
+    "examples": "Example questions",
+    "prompts": {
+      "balance": "What is my current balance?",
+      "spending": "How much did I spend last month?",
+      "budget": "How much is left in the budget?",
+      "goals": "How are my savings goals doing?",
+      "recurring": "Which recurring charges are due soon?",
+      "forecast": "What is my 30-day cash flow forecast?"
+    },
     "question": "Your question",
     "send": "Send",
     "working": "Checking workspace data…",
