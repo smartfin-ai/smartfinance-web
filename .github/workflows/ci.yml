@@ -31,8 +31,10 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e # builds the production bundle against local fixtures
+      - name: Build and test against local fixtures
+        run: npm run test:e2e
+        env:
+          PLAYWRIGHT_CHANNEL: chrome # preinstalled on the GitHub-hosted Ubuntu runner
       - run: npm audit --audit-level=high
 
   secrets-scan:

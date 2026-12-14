@@ -755,12 +755,30 @@ button:disabled { opacity: .65; cursor: wait; }
 .sf-chart-bars { block-size: 100%; padding-inline: .15rem; }
 .sf-chart-month { align-self: center; text-align: center; font-size: .76rem; color: var(--sf-muted); overflow-wrap: anywhere; }
 .sf-chart-current .sf-chart-month { font-weight: 800; color: var(--sf-primary); }
-.sf-trend-details { padding-block-start: .5rem; border-block-start: 1px solid var(--sf-border); }
+.sf-trend-details { container-type: inline-size; padding-block-start: .5rem; border-block-start: 1px solid var(--sf-border); }
 .sf-trend-details summary { color: var(--sf-primary); font-size: .9rem; font-weight: 720; cursor: pointer; }
 .sf-trend-details .sf-table-scroll { margin-block-start: .6rem; }
 .sf-trend-table :is(th, td) { white-space: nowrap; }
 .sf-trend-table tbody th { background: var(--sf-surface); }
 .sf-trend-table td { font-variant-numeric: tabular-nums; }
+.sf-trend-table td span { display: none; }
+@container (width < 27rem) {
+  .sf-trend-table thead { position: absolute; clip-path: inset(50%); inline-size: 1px; overflow: hidden; }
+  .sf-trend-table, .sf-trend-table tbody { display: block; }
+  .sf-trend-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sf-trend-table tbody th { grid-column: 1 / -1; padding: .45rem; border: none; background: var(--sf-mint); }
+  .sf-trend-table tbody td {
+    display: grid;
+    gap: .2rem;
+    padding: .5rem .1rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    font-size: clamp(.75rem, 4cqi, .92rem);
+    font-weight: 650;
+  }
+  .sf-trend-table td span { display: block; font-weight: 450; color: var(--sf-muted); }
+}
 .sf-overview-budget { grid-auto-rows: min-content; }
 .sf-budget-visual {
   display: grid;

@@ -6,7 +6,7 @@ const backend = "http://127.0.0.1:54329";
 export default defineConfig({
   testDir: "./e2e",
   workers: 1,
-  use: { baseURL, locale: "he-IL" },
+  use: { baseURL, locale: "he-IL", channel: process.env.PLAYWRIGHT_CHANNEL },
   webServer: [
     { command: "node e2e/fixtures.mjs", url: backend + "/ready" },
     {

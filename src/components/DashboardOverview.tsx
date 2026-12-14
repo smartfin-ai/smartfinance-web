@@ -162,8 +162,12 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
                     <th scope="row"><Link href={monthHref(point.month.slice(0, 7))}>
                       {date(point.month, { month: "short", year: "numeric" })}
                     </Link></th>
-                    <td><bdi>{money(point.income)}</bdi></td><td><bdi>{money(point.expense)}</bdi></td>
-                    <td><bdi>{money(point.net)}</bdi></td>
+                    {(["income", "expense", "net"] as const).map((field) => (
+                      <td key={field}>
+                        <span aria-hidden="true">{field === "net" ? t("net") : form(field)}</span>
+                        <bdi>{money(point[field])}</bdi>
+                      </td>
+                    ))}
                   </tr>)}</tbody>
                 </table>
               </div>

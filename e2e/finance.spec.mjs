@@ -3,6 +3,9 @@ import { expect, test } from "@playwright/test";
 async function fits(page) {
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  for (const table of await page.locator(".sf-trend-details[open] .sf-table-scroll").all()) {
+    expect(await table.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+  }
 }
 
 for (const [locale, dir, width] of [["he", "rtl", 390], ["en", "ltr", 1280]]) {
