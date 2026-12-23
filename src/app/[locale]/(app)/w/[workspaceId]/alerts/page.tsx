@@ -5,6 +5,7 @@ import { InsightList } from "@/components/Insights";
 import { LoadError } from "@/components/PageState";
 import { Link } from "@/i18n/routing";
 import { createServerApi } from "@/lib/api";
+import { listCategories } from "@/lib/categories";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
 
@@ -20,7 +21,7 @@ export default async function AlertsPage({ params, searchParams }: {
   const api = await createServerApi(locale);
   const [alerts, categories] = await Promise.all([
     readApi(() => api.alerts.list(workspace.id, { unread_only: unread || undefined })),
-    readApi(() => api.categories.list(workspace.id)),
+    readApi(() => listCategories(api, workspace.id, locale)),
   ]);
   const names = categories.ok ? Object.fromEntries(categories.data.map(({ id, name }) => [id, name])) : undefined;
   const path = `/w/${workspace.id}/alerts`;

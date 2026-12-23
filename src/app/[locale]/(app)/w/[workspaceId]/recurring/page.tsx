@@ -3,6 +3,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/PageState";
 import { RecurringForm } from "@/components/RecurringForm";
 import { createServerApi } from "@/lib/api";
+import { listCategories } from "@/lib/categories";
 import { todayIn } from "@/lib/ledger";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
@@ -17,7 +18,7 @@ export default async function RecurringPage({ params }: { params: WorkspaceParam
   const [rules, accounts, categories] = await Promise.all([
     readApi(() => api.recurringRules.list(workspace.id)),
     readApi(() => api.accounts.list(workspace.id)),
-    readApi(() => api.categories.list(workspace.id)),
+    readApi(() => listCategories(api, workspace.id, locale)),
   ]);
   const editor = accounts.ok && categories.ok ? {
     workspaceId: workspace.id, locale, accounts: accounts.data, categories: categories.data, today: todayIn(workspace.timezone),
