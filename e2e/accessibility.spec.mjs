@@ -1,9 +1,9 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const publicPages = ["", "/demo", "/login", "/accessibility", "/missing-page"];
+const publicPages = ["", "/demo", "/login", "/accessibility", "/privacy", "/missing-page"];
 const workspacePages = ["dashboard", "transactions", "accounts", "categories", "reports", "copilot"]
-  .map((name) => "/w/test-space/" + name);
+  .map((name) => "/w/test-space/" + name).concat("/profile");
 
 async function signIn(page, locale) {
   await page.goto(`/${locale}/login`);
@@ -41,6 +41,15 @@ test("the statement offers a way to report a problem", async ({ page }) => {
     await page.goto(`/${locale}/accessibility`);
     await expect(page.locator("main a[href^='mailto:']")).toBeVisible();
   }
+});
+
+test("the sign-up form with its privacy notice passes the automated checks", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto("/he/login");
+  await page.locator(".sf-auth-links button").first().click();
+  await expect(page.locator("[name=privacy]")).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(violations.map(({ id }) => id)).toEqual([]);
 });
 
 test("each page has its own title", async ({ page }) => {

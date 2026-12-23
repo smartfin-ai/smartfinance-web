@@ -26,6 +26,7 @@ src/app/[locale]/            locale-prefixed routes (he default, en)
   layout.tsx                 <html lang dir> + NextIntlClientProvider
   page.tsx                   landing and install action
   demo/page.tsx              public dashboard with sample data
+  privacy/page.tsx           privacy policy (text in messages/*.json, version in src/lib/privacy.ts)
   login/page.tsx             email/password, sign-up, reset, Google (LoginForm)
   launch/route.ts            installed app entry, routed by session
   update-password/page.tsx   finishes password recovery
