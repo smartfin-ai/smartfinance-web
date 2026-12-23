@@ -4,6 +4,10 @@ import { createServer } from "node:http";
 const user = { id: "test-user", email: "test@example.invalid", app_metadata: {}, user_metadata: {} };
 const workspace = { id: "test-space", name: "Test space", timezone: "UTC", role: "owner", base_currency: "ILS" };
 const account = { id: "test-account", name: "Test bank", type: "bank", archived: false };
+const categories = [
+  { id: "groceries", name: "categories.groceries", kind: "expense", is_system: true },
+  { id: "pets", name: "Pets", kind: "expense", is_system: false },
+];
 const entries = [];
 let forecastGate;
 let release;
@@ -52,7 +56,8 @@ createServer(async (req, res) => {
   });
   if (endpoint === "accounts") return send({ items: [account] });
   if (endpoint === "categories") counts.categories++;
-  if (endpoint === "categories" || endpoint === "insights") return send({ items: [] });
+  if (endpoint === "categories") return send({ items: categories });
+  if (endpoint === "insights") return send({ items: [] });
   if (endpoint === "forecast") {
     counts.forecasts++;
     await forecastGate;

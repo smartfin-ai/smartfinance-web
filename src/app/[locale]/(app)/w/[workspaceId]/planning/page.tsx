@@ -4,6 +4,7 @@ import { BudgetForm, GoalForm } from "@/components/PlanningForms";
 import { LoadError } from "@/components/PageState";
 import { Link } from "@/i18n/routing";
 import { createServerApi } from "@/lib/api";
+import { listCategories } from "@/lib/categories";
 import { ledgerHref, monthParam, monthRange, todayIn } from "@/lib/ledger";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
@@ -22,7 +23,7 @@ export default async function PlanningPage({ params, searchParams }: {
   const [budgets, goals, categories] = await Promise.all([
     readApi(() => api.budgets.list(workspace.id, month)),
     readApi(() => api.goals.list(workspace.id)),
-    readApi(() => api.categories.list(workspace.id)),
+    readApi(() => listCategories(api, workspace.id, locale)),
   ]);
   const scope = { workspaceId: workspace.id, locale };
   const money = (value: string) => format.number(Number(value), { style: "currency", currency: workspace.base_currency });
