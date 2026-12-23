@@ -5,6 +5,7 @@ import { Brand } from "@/components/Brand";
 import { InstallApp } from "@/components/InstallApp";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { LoginForm } from "@/components/LoginForm";
+import { SiteFooter } from "@/components/SiteFooter";
 import { authReturn } from "@/lib/auth-return";
 import { createClient } from "@/lib/supabase/server";
 
@@ -39,6 +40,7 @@ export default async function LoginPage({ params, searchParams }: {
           <LoginForm locale={locale} next={next} callbackFailed={query.error === "auth"} />
         </section>
       </main>
+      <SiteFooter />
     </>
   );
 }

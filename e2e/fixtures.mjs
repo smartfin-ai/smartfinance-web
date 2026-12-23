@@ -10,7 +10,7 @@ let release;
 const counts = { auth: 0, forecasts: 0, categories: 0 };
 
 createServer(async (req, res) => {
-  const { pathname } = new URL(req.url, "http://127.0.0.1");
+  const { pathname, searchParams } = new URL(req.url, "http://127.0.0.1");
   res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:3730");
   res.setHeader("Access-Control-Allow-Headers", req.headers["access-control-request-headers"] || "*");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
@@ -42,6 +42,7 @@ createServer(async (req, res) => {
     return send(user);
   }
   if (pathname === "/auth/v1/logout") return send({});
+  if (pathname === "/v1/me") return send({ user_id: user.id, email: user.email, display_name: "Test", locale: "en", workspaces: [] });
   if (pathname === "/v1/workspaces") return send({ items: [workspace] });
   const endpoint = pathname.replace("/v1/workspaces/test-space/", "");
   if (endpoint === "dashboard/summary") return send({
@@ -53,6 +54,13 @@ createServer(async (req, res) => {
   if (endpoint === "accounts") return send({ items: [account] });
   if (endpoint === "categories") counts.categories++;
   if (endpoint === "categories" || endpoint === "insights") return send({ items: [] });
+  if (["budgets", "goals", "recurring-rules", "alerts"].includes(endpoint)) return send({ items: [] });
+  if (endpoint === "activity") {
+    // Two pages, with another member's action on the first one.
+    return searchParams.get("cursor")
+      ? send({ items: [{ id: "a2", actor_id: user.id, action: "goal.created" }], next_cursor: null })
+      : send({ items: [{ id: "a1", actor_id: "someone-else", actor_email: "other@example.invalid", action: "goal.created" }], next_cursor: "next" });
+  }
   if (endpoint === "forecast") {
     counts.forecasts++;
     await forecastGate;

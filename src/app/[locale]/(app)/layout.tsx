@@ -7,6 +7,7 @@ import { HeaderMenu } from "@/components/HeaderMenu";
 import { InstallApp } from "@/components/InstallApp";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { SignOutButton } from "@/components/SignOutButton";
+import { SiteFooter } from "@/components/SiteFooter";
 import { AppNav, WorkspaceSwitcher } from "@/components/AppNav";
 import { CreateWorkspaceForm } from "@/components/CreateWorkspaceForm";
 import { Link } from "@/i18n/routing";
@@ -57,6 +58,7 @@ export default async function AppLayout({
         <AppNav workspaces={workspaces} />
         <main id="main-content" className="sf-main" tabIndex={-1}>{children}</main>
       </div>
+      <SiteFooter />
     </>
   );
 }

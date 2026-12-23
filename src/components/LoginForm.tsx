@@ -2,7 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, type ReactNode, useRef, useState } from "react";
+
+import { Link } from "@/i18n/routing";
+import { privacyVersion } from "@/lib/privacy";
 
 const loadAuth = () => import("@/lib/supabase/client");
 
@@ -10,6 +13,7 @@ type Mode = "signin" | "signup" | "reset";
 
 export function LoginForm({ locale, next, callbackFailed }: { locale: string; next: string; callbackFailed?: boolean }) {
   const t = useTranslations("auth");
+  const privacy = useTranslations("privacy");
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
@@ -18,6 +22,9 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [visible, setVisible] = useState(false);
+  const consent = useRef<HTMLInputElement>(null);
+  // Opens in a new tab so that the details already typed in the form are kept.
+  const policyLink = (chunks: ReactNode) => <Link href="/privacy" target="_blank">{chunks}</Link>;
 
   function switchMode(nextMode: Mode) {
     setMode(nextMode);
@@ -46,7 +53,7 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: callbackUrl(next), data: { locale } },
+          options: { emailRedirectTo: callbackUrl(next), data: { locale, privacy_version: privacyVersion } },
         });
         if (error) throw error;
         if (data.session) router.replace(next);
@@ -66,6 +73,7 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
   }
 
   async function google() {
+    if (mode === "signup" && !consent.current?.reportValidity()) return;
     setBusy(true);
     setError(null);
     try {
@@ -123,6 +131,17 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
           {mode === "signup" && <small className="sf-muted" id="password-hint">{t("passwordHint")}</small>}
         </>
       )}
+      {mode === "signup" && (
+        <div className="sf-privacy-notice">
+          <p>{privacy("notice.summary")}</p>
+          <p>{privacy("notice.controller", { name: privacy("controller.name"), email: privacy("controller.email") })}</p>
+          <label className="sf-consent">
+            <input ref={consent} name="privacy" type="checkbox" required />
+            <span>{privacy.rich("notice.consent", { link: policyLink })}</span>
+          </label>
+        </div>
+      )}
+      {mode === "signin" && <p className="sf-privacy-notice"><span>{privacy.rich("notice.signin", { link: policyLink })}</span></p>}
       <button type="submit" disabled={busy}>
         {t(`${mode}Action`)}
       </button>

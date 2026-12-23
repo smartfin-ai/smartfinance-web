@@ -4,6 +4,7 @@ import { LandingHero } from "@/components/LandingHero";
 import { Brand } from "@/components/Brand";
 import { InstallApp } from "@/components/InstallApp";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { SiteFooter } from "@/components/SiteFooter";
 import { Link } from "@/i18n/routing";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -34,6 +35,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </article>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

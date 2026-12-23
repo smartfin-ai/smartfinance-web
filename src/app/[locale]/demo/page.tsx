@@ -5,6 +5,7 @@ import { Brand } from "@/components/Brand";
 import { DashboardOverview } from "@/components/DashboardOverview";
 import { InstallApp } from "@/components/InstallApp";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { SiteFooter } from "@/components/SiteFooter";
 import { Link } from "@/i18n/routing";
 import { demoMonths, monthBounds } from "@/lib/demo";
 import { adjacentMonth, monthParam, monthRange } from "@/lib/ledger";
@@ -72,5 +73,6 @@ export default async function DemoPage({ params, searchParams }: {
       <DashboardOverview summary={summary} name={t("demoWorkspace")} locale={locale} forecast={forecast}
         insights={{ items: insights }} recent={recent} monthBounds={monthBounds} />
     </main>
+    <SiteFooter />
   </>;
 }

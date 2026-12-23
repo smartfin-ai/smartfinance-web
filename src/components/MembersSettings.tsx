@@ -15,6 +15,7 @@ export function MembersSettings({ workspaceId, locale, members, userId }: {
 }) {
   const t = useTranslations("workspace");
   const common = useTranslations("p1");
+  const privacy = useTranslations("privacy.notice");
   const [link, setLink] = useState("");
   const [copied, setCopied] = useState(false);
   const [missingLink, setMissingLink] = useState(false);
@@ -34,7 +35,8 @@ export function MembersSettings({ workspaceId, locale, members, userId }: {
         setMissingLink(true);
       }
     }}>
-      <label>{t("inviteEmail")}<input name="email" type="email" required dir="ltr" /></label>
+      <label>{t("inviteEmail")}<input name="email" type="email" required dir="ltr" aria-describedby="invite-privacy" /></label>
+      <small className="sf-muted" id="invite-privacy">{privacy("invite")}</small>
       <label>{t("role")}<select name="role">{roles.map((role) => <option key={role} value={role}>{t(`roles.${role}`)}</option>)}</select></label>
     </MutationForm>
     {link && <div className="sf-form sf-stack">
