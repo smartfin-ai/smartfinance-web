@@ -55,6 +55,14 @@ scripts/check-i18n.mjs       fails on key mismatch or hard-coded Hebrew in src/ 
 - Amounts arrive from the API as decimal strings; format them, never do arithmetic in the browser.
 - API errors are `ApiError` instances with a stable `code`; map codes to `errors.*` keys.
 
+## Browser security
+
+- `src/proxy.ts` sends a Content-Security-Policy on every page. Pages rendered per request (sign-in, profile,
+  workspaces) use a nonce; prerendered public pages allow inline scripts. A new per-request route must be added
+  to `perRequest` in `src/lib/csp.ts`; a new external host must be added to the policy there.
+- `next.config.ts` sets the other security headers.
+- Session cookies are `Secure` in production. Changing the password signs out all other sessions.
+
 ## Accessibility
 
 The target is Israeli Standard 5568 part 1 at level AA (WCAG 2.0), as regulation 35A of the service accessibility
