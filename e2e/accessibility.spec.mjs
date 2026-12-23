@@ -36,6 +36,13 @@ for (const [locale, width, display] of [["he", 1280, ""], ["en", 390, ""], ["he"
   });
 }
 
+test("the statement offers a way to report a problem", async ({ page }) => {
+  for (const locale of ["he", "en"]) {
+    await page.goto(`/${locale}/accessibility`);
+    await expect(page.locator("main a[href^='mailto:']")).toBeVisible();
+  }
+});
+
 test("each page has its own title", async ({ page }) => {
   const titles = [];
   for (const path of publicPages) {

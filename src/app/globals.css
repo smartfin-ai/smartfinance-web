@@ -974,6 +974,7 @@ button:disabled { opacity: .65; cursor: wait; }
 .sf-statement { display: grid; gap: var(--sf-space-2); max-inline-size: 52rem; padding-block: var(--sf-space-5); }
 .sf-statement h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
 .sf-statement h2 { margin-block-start: var(--sf-space-3); }
+.sf-statement a { overflow-wrap: anywhere; }
 .sf-statement ul { display: grid; gap: var(--sf-space-1); margin: 0; padding-inline-start: 1.4rem; }
 
 /* Windows high contrast removes backgrounds, which carry the chart and the selected month. */

@@ -499,6 +499,7 @@
     "contactTitle": "Found an accessibility problem?",
     "contact": "Tell us which page the problem was on, what you were trying to do, and which browser or assistive technology you used.",
     "contactName": "Contact:",
+    "contactPerson": "Nisan Sinai",
     "contactEmail": "Email:",
     "contactPhone": "Phone:",
     "updated": "Statement updated {date}.",

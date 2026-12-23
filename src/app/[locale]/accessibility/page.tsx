@@ -15,7 +15,7 @@ export default async function AccessibilityPage({ params }: { params: Promise<{ 
   const { locale } = await params;
   setRequestLocale(locale);
   const [t, format] = await Promise.all([getTranslations("accessibility"), getFormatter()]);
-  const { name, email, phone } = accessibilityContact;
+  const { email, phone } = accessibilityContact;
 
   return <>
     <header className="sf-shell-header"><div className="sf-header sf-container">
@@ -38,7 +38,7 @@ export default async function AccessibilityPage({ params }: { params: Promise<{ 
         <h2>{t("contactTitle")}</h2>
         <p>{t("contact")}</p>
         <ul>
-          {name && <li>{t("contactName")} <bdi>{name}</bdi></li>}
+          <li>{t("contactName")} <bdi>{t("contactPerson")}</bdi></li>
           {email && <li>{t("contactEmail")} <a href={`mailto:${email}`}><bdi>{email}</bdi></a></li>}
           {phone && <li>{t("contactPhone")} <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}><bdi dir="ltr">{phone}</bdi></a></li>}
         </ul>
