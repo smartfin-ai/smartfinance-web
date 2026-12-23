@@ -4,6 +4,7 @@ import type { Budget, Category, Goal } from "@smartfin-ai/sdk";
 import { useTranslations } from "next-intl";
 
 import { field, MutationForm } from "@/components/MutationForm";
+import { OptionalLabel } from "@/components/OptionalLabel";
 import { getBrowserApi } from "@/lib/api-client";
 
 type Scope = { workspaceId: string; locale: string };
@@ -48,9 +49,9 @@ export function GoalForm({ workspaceId, locale, goal }: Scope & { goal?: Goal })
     }}>
       <label>{common("name")}<input name="name" maxLength={80} required defaultValue={goal?.name} /></label>
       <label>{t("targetAmount")}<input name="target" type="number" min="0.01" step="0.01" required defaultValue={goal?.target_amount} /></label>
-      <label>{t("savedAmount")}<input name="saved" type="number" min="0" step="0.01" defaultValue={goal?.saved_amount} /></label>
+      <label><OptionalLabel>{t("savedAmount")}</OptionalLabel><input name="saved" type="number" min="0" step="0.01" defaultValue={goal?.saved_amount} /></label>
       <label>{t("targetDate")}<input name="date" type="date" required defaultValue={goal?.target_date} /></label>
-      <label>{t("monthlyContribution")}<input name="monthly" type="number" min="0" step="0.01" defaultValue={goal?.planned_monthly_contribution ?? ""} /></label>
+      <label><OptionalLabel>{t("monthlyContribution")}</OptionalLabel><input name="monthly" type="number" min="0" step="0.01" defaultValue={goal?.planned_monthly_contribution ?? ""} /></label>
     </MutationForm>
     {goal && <MutationForm action={common("delete")} confirmation={common("confirmDelete", { name: goal.name })}
       onSave={() => api().delete(workspaceId, goal.id)} />}

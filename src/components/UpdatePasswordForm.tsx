@@ -13,6 +13,7 @@ export function UpdatePasswordForm({ locale }: { locale: string }) {
     const { error } = await createClient().auth.updateUser({ password: String(data.get("password") ?? "") });
     if (error) throw error;
   }} afterSave={() => router.replace(`/${locale}/dashboard`)}>
-    <label>{t("updateTitle")}<input name="password" type="password" dir="ltr" autoComplete="new-password" required minLength={8} /></label>
+    <label>{t("updateTitle")}<input name="password" type="password" dir="ltr" autoComplete="new-password" required minLength={8} aria-describedby="password-hint" /></label>
+    <small className="sf-muted" id="password-hint">{t("passwordHint")}</small>
   </MutationForm>;
 }

@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 
+import { useFocusReturn } from "@/lib/use-focus-return";
+
 export function field(data: FormData, name: string) {
   return String(data.get(name) ?? "").trim();
 }
@@ -25,6 +27,7 @@ export function MutationForm({ children, action, onSave, afterSave, confirmation
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [stale, setStale] = useState(false);
+  useFocusReturn(busy);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

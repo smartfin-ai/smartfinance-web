@@ -6,6 +6,7 @@ import { type FormEvent, type ReactNode, useRef, useState } from "react";
 
 import { Link } from "@/i18n/routing";
 import { privacyVersion } from "@/lib/privacy";
+import { useFocusReturn } from "@/lib/use-focus-return";
 
 const loadAuth = () => import("@/lib/supabase/client");
 
@@ -25,6 +26,8 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
   const consent = useRef<HTMLInputElement>(null);
   // Opens in a new tab so that the details already typed in the form are kept.
   const policyLink = (chunks: ReactNode) => <Link href="/privacy" target="_blank">{chunks}</Link>;
+  const heading = useRef<HTMLHeadingElement>(null);
+  useFocusReturn(busy);
 
   function switchMode(nextMode: Mode) {
     setMode(nextMode);
@@ -32,6 +35,7 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
     setVisible(false);
     setError(null);
     setNotice(null);
+    heading.current?.focus();
   }
 
   const callbackUrl = (destination: string) =>
@@ -93,7 +97,7 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
   return (
     <form className="sf-form" onSubmit={submit} aria-busy={busy}
       onFocus={() => { void loadAuth().catch(() => undefined); }}>
-      <h1 id="login-title">{t(`${mode}Title`)}</h1>
+      <h1 id="login-title" ref={heading} tabIndex={-1}>{t(`${mode}Title`)}</h1>
       {mode !== "reset" && (
         <button type="button" className="sf-button sf-button--ghost" onClick={google} disabled={busy}>
           <span className="sf-google-mark" aria-hidden="true">G</span>{t("google")}
@@ -150,7 +154,7 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
           {error}
         </p>
       )}
-      {notice && <p role="status">{notice}</p>}
+      <div role="status">{notice}</div>
       <div className="sf-auth-links">
         {mode === "signin" ? (
           <>

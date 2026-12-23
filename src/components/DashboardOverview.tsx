@@ -121,9 +121,9 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
               {key === "net" && summary.savings_rate !== null && <dd className="sf-savings-rate">
                 {t("savingsRate", { rate: format.number(Number(summary.savings_rate), { style: "percent", maximumFractionDigits: 1 }) })}
               </dd>}
-              {href && <Link href={href} className="sf-metric-source" aria-label={t("metricSource", { metric: t(key) })}>
+              {href && <dd className="sf-metric-source"><Link href={href} aria-label={t("metricSource", { metric: t(key) })}>
                 <span className="sf-arrow" aria-hidden="true">↗</span>
-              </Link>}
+              </Link></dd>}
             </div>
           ))}
         </dl>
@@ -146,7 +146,7 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
             {summary.trends.map((point) => {
               const period = point.month.slice(0, 7);
               const href = ledger(monthRange(period)) ?? monthHref(period);
-              const label = t("pointLabel", { month: date(point.month, { month: "long", year: "numeric" }),
+              const label = t("pointLabel", { month: date(point.month, { month: "short", year: "numeric" }),
                 income: money(point.income), expense: money(point.expense) });
               const bars = <>
                 <span className="sf-chart-bars" aria-hidden="true">
@@ -298,7 +298,7 @@ export async function DashboardOverview({ summary, name, locale, workspaceId, fo
             </div>
             <bdi className="sf-amount">{money(account.balance)}</bdi>
             {workspaceId && <Link className="sf-overview-link" href={ledger({ to: summary.as_of, account_id: account.account_id })!}>
-              {t("allTransactions")} <span className="sf-arrow" aria-hidden="true">→</span>
+              {t("allTransactions")}<span className="sf-sr-only"> {account.name}</span> <span className="sf-arrow" aria-hidden="true">→</span>
             </Link>}
           </li>)}
         </ul>

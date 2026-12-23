@@ -4,6 +4,7 @@ import type { Me } from "@smartfin-ai/sdk";
 import { useTranslations } from "next-intl";
 
 import { MutationForm, field } from "@/components/MutationForm";
+import { OptionalLabel } from "@/components/OptionalLabel";
 import { locales, usePathname, useRouter, type Locale } from "@/i18n/routing";
 import { getBrowserApi } from "@/lib/api-client";
 
@@ -20,10 +21,10 @@ export function ProfileForm({ locale, profile }: { locale: string; profile: Pick
       });
       if (saved.locale !== locale) router.replace(pathname, { locale: saved.locale });
     }}>
-      <label>{t("displayName")}<input name="name" defaultValue={profile.display_name ?? ""} maxLength={80} /></label>
+      <label><OptionalLabel>{t("displayName")}</OptionalLabel><input name="name" autoComplete="name" defaultValue={profile.display_name ?? ""} maxLength={80} /></label>
       <label>{t("preferredLocale")}
         <select name="locale" defaultValue={profile.locale}>
-          {locales.map((item) => <option key={item} value={item}>{language(item)}</option>)}
+          {locales.map((item) => <option key={item} value={item} lang={item}>{language(item)}</option>)}
         </select>
       </label>
     </MutationForm>

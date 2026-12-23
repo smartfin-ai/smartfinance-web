@@ -36,6 +36,7 @@ export async function InsightList({ items, workspaceId, currency, categories }: 
       return <li className={`sf-insight sf-insight--${item.severity}`} key={`${item.type}-${item.sources.join("-")}-${index}`}>
         <span aria-hidden="true">✧</span>
         <div>
+          {item.severity !== "info" && <strong>{t(`severity.${item.severity}`)}</strong>}
           <p>{messages.has(item.message_key) ? messages(item.message_key, params) : t("insightsTitle")}</p>
           {workspaceId && <div className="sf-insight-sources">{[...new Set(item.sources)].map((source) => {
             const [type, id] = source.split(":");

@@ -3,8 +3,11 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { AccountForm, ArchiveAccount } from "@/components/AccountForm";
 import { LoadError } from "@/components/PageState";
 import { createServerApi } from "@/lib/api";
+import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
+
+export const generateMetadata = pageTitle("nav", "accounts");
 
 export default async function AccountsPage({ params, searchParams }: {
   params: WorkspaceParams;
@@ -34,7 +37,7 @@ export default async function AccountsPage({ params, searchParams }: {
             </div>
             {account.archived && <p className="sf-muted">{t("archived")}</p>}
             {canWrite && !account.archived && <details className="sf-editor">
-              <summary>{t("edit")}</summary>
+              <summary>{t("edit")}<span className="sf-sr-only"> {account.name}</span></summary>
               <AccountForm key={account.version} locale={locale} workspaceId={workspace.id} account={account} />
               <ArchiveAccount locale={locale} account={account} />
             </details>}

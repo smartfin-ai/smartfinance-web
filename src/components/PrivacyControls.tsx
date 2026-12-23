@@ -29,7 +29,7 @@ export function PrivacyControls({ locale, accountEmail }: { locale: string; acco
     }
   }
 
-  return <div className="sf-stack">
+  return <div className="sf-stack sf-privacy-controls">
     <h3>{t("profile.exportTitle")}</h3>
     <p>{t("profile.exportCopy")}</p>
     <div className="sf-actions">

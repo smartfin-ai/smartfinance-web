@@ -6,8 +6,11 @@ import { LoadError } from "@/components/PageState";
 import { Link } from "@/i18n/routing";
 import { createServerApi } from "@/lib/api";
 import { listCategories } from "@/lib/categories";
+import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
+
+export const generateMetadata = pageTitle("nav", "alerts");
 
 export default async function AlertsPage({ params, searchParams }: {
   params: WorkspaceParams; searchParams: Promise<{ unread?: string | string[] }>;

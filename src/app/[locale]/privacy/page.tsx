@@ -1,21 +1,15 @@
-import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Brand } from "@/components/Brand";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Link } from "@/i18n/routing";
+import { pageTitle } from "@/lib/page-title";
 import { privacyAuthorityUrl, privacyVersion } from "@/lib/privacy";
 
 type Section = { id: string; title: string; body: string[]; items: string[] };
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const [t, app] = await Promise.all([
-    getTranslations({ locale, namespace: "privacy" }), getTranslations({ locale, namespace: "app" }),
-  ]);
-  return { title: `${t("title")} | ${app("name")}` };
-}
+export const generateMetadata = pageTitle("privacy", "title");
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -29,7 +23,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
       <Brand />
       <div className="sf-header-actions"><LocaleSwitcher /><Link href="/">{t("back")}</Link></div>
     </header>
-    <main className="sf-container sf-legal">
+    <main id="main-content" tabIndex={-1} className="sf-container sf-legal">
       <h1>{t("title")}</h1>
       <p className="sf-muted">{t("updated", {
         date: format.dateTime(new Date(privacyVersion), { dateStyle: "long", timeZone: "UTC" }),

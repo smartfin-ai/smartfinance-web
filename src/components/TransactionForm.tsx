@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { MutationForm, field } from "@/components/MutationForm";
+import { OptionalLabel } from "@/components/OptionalLabel";
 import { getBrowserApi } from "@/lib/api-client";
 import { createTransactionAttempts, transactionTypes } from "@/lib/ledger";
 
@@ -92,7 +93,7 @@ export function TransactionForm({ locale, workspaceId, accounts, categories, tod
         </select>
       </label>}
       {transfer && destinations.length === 0 && <p className="sf-muted">{t("transferAccounts")}</p>}
-      {!transfer && <label>{t("category")}
+      {!transfer && <label><OptionalLabel>{t("category")}</OptionalLabel>
         <select key={type} name="category" defaultValue={transaction?.category_id ?? ""}>
           <option value="">{t("none")}</option>
           {availableCategories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
@@ -102,9 +103,9 @@ export function TransactionForm({ locale, workspaceId, accounts, categories, tod
         <input type="number" name="amount" dir="ltr" min="0.01" step="0.01" required defaultValue={transaction?.amount} />
       </label>
       <label>{t("date")}<input type="date" name="date" required defaultValue={transaction?.value_date ?? today} /></label>
-      <label>{t("description")}<input name="description" maxLength={200} defaultValue={transaction?.description ?? ""} /></label>
-      <label>{t("note")}<textarea name="note" maxLength={1000} defaultValue={transaction?.note ?? ""} /></label>
-      <label>{t("tags")}<input name="tags" defaultValue={transaction?.tags.join(", ") ?? ""} /></label>
+      <label><OptionalLabel>{t("description")}</OptionalLabel><input name="description" maxLength={200} defaultValue={transaction?.description ?? ""} /></label>
+      <label><OptionalLabel>{t("note")}</OptionalLabel><textarea name="note" maxLength={1000} defaultValue={transaction?.note ?? ""} /></label>
+      <label><OptionalLabel>{t("tags")}</OptionalLabel><input name="tags" defaultValue={transaction?.tags.join(", ") ?? ""} /></label>
     </MutationForm>
     {transaction && <MutationForm action={t("delete")} confirmation={t("confirmTransactionDelete")}
       onSave={() => getBrowserApi(locale).transactions.delete(workspaceId, transaction.id)} />}

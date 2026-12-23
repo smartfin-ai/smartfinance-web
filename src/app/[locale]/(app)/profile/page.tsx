@@ -5,7 +5,10 @@ import { PrivacyControls } from "@/components/PrivacyControls";
 import { ProfileForm } from "@/components/ProfileForm";
 import { Link } from "@/i18n/routing";
 import { createServerApi } from "@/lib/api";
+import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
+
+export const generateMetadata = pageTitle("nav", "profile");
 
 export default async function ProfilePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
