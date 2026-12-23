@@ -6,6 +6,7 @@ import { useRef, useState, type FormEvent } from "react";
 
 import { Link } from "@/i18n/routing";
 import { getBrowserApi } from "@/lib/api-client";
+import { useFocusReturn } from "@/lib/use-focus-return";
 
 const tools = {
   get_month_summary: "dashboard", compare_periods: "dashboard", get_budget_status: "planning", run_cashflow_forecast: "copilot#cashflow",
@@ -21,6 +22,7 @@ export function CopilotChat({ workspaceId, locale }: { workspaceId: string; loca
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const inFlight = useRef(false);
+  useFocusReturn(busy);
   const questionField = useRef<HTMLTextAreaElement>(null);
 
   async function send(event: FormEvent<HTMLFormElement>) {

@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { directionFor, routing } from "@/i18n/routing";
+import { AccessibilityMenu } from "@/components/AccessibilityMenu";
 import { AppInstallProvider } from "@/components/InstallApp";
+import { SkipLink } from "@/components/SkipLink";
 
 import "../globals.css";
 
@@ -22,7 +24,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "app" });
-  return { title: t("name"), description: t("tagline"), icons: { apple: "/icons/app-192.png" } };
+  return { title: { default: `${t("name")} · ${t("tagline")}`, template: `%s · ${t("name")}` }, description: t("tagline"), icons: { apple: "/icons/app-192.png" } };
 }
 
 export default async function LocaleLayout({
@@ -39,7 +41,11 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={directionFor(locale)}>
       <body>
-        <NextIntlClientProvider><AppInstallProvider>{children}</AppInstallProvider></NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <SkipLink />
+          <AccessibilityMenu />
+          <AppInstallProvider>{children}</AppInstallProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

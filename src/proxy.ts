@@ -22,9 +22,9 @@ export default async function proxy(request: NextRequest) {
   const response = intl(new NextRequest(request, { headers }));
   response.headers.set("Content-Security-Policy", policy);
 
-  // Public previews do not read session data. Keep locale negotiation for every page.
-  const publicPreview = /^\/(?:he|en)(?:\/demo)?\/?$/.test(pathname);
-  if (!publicPreview && !response.headers.has("location") && request.cookies.getAll().length) {
+  // Public pages do not read session data. Keep locale negotiation for every page.
+  const publicPage = /^\/(?:he|en)(?:\/(?:demo|accessibility))?\/?$/.test(pathname);
+  if (!publicPage && !response.headers.has("location") && request.cookies.getAll().length) {
     await refreshSession(request, response);
   }
   return response;

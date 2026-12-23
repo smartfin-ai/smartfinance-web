@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { field } from "@/components/MutationForm";
 import { getBrowserApi } from "@/lib/api-client";
+import { useFocusReturn } from "@/lib/use-focus-return";
 
 const pageSize = 40;
 const columns = ["date", "amount", "description", "category"] as const;
@@ -27,6 +28,7 @@ export function CsvImport({ workspaceId, locale, accounts, currency, open }: {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const pending = useRef<AbortController | null>(null);
+  useFocusReturn(busy);
   useEffect(() => () => { pending.current?.abort(); }, []);
   const api = () => getBrowserApi(locale);
 
@@ -120,9 +122,8 @@ export function CsvImport({ workspaceId, locale, accounts, currency, open }: {
       </fieldset>
     </form>
     {error && <p className="sf-error" role="alert">{error}</p>}
-    {message && <p role="status">{message}</p>}
+    <div role="status">{message || (preview && t("counts", preview.counts))}</div>
     {preview && <section className="sf-stack" aria-label={t("preview")}>
-      <p>{t("counts", preview.counts)}</p>
       <div className="sf-table-scroll" tabIndex={0} role="region" aria-label={t("preview")}>
         <table className="sf-table"><thead><tr>
           <th scope="col">{t("row")}</th><th scope="col">{t("statusLabel")}</th><th scope="col">{common("date")}</th>

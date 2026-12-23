@@ -23,8 +23,8 @@ export function LandingHero() {
   const money = (amount: number) => format.number(amount, {
     style: "currency", currency: "ILS", maximumFractionDigits: 0,
   });
-  const date = (month: string, short = false) => format.dateTime(new Date(month + "-01"), {
-    month: short ? "short" : "long", year: short ? undefined : "numeric", timeZone: "UTC",
+  const date = (month: string, style: "short" | "long" = "long", year = true) => format.dateTime(new Date(month + "-01"), {
+    month: style, year: year ? "numeric" : undefined, timeZone: "UTC",
   });
 
   return (
@@ -74,9 +74,9 @@ export function LandingHero() {
           </svg>
           {points.map(({ month, y }, i) =>
             <button type="button" key={month} onClick={() => select(i)}
-              aria-pressed={index === i} aria-label={date(month)}>
+              aria-pressed={index === i} aria-label={date(month, "short")}>
               <i style={{ top: `${y / 124 * 100}%` }} aria-hidden="true" />
-              <span>{date(month, true)}</span>
+              <span>{date(month, "short", false)}</span>
             </button>
           )}
         </div>

@@ -6,8 +6,11 @@ import { Link } from "@/i18n/routing";
 import { createServerApi } from "@/lib/api";
 import { listCategories } from "@/lib/categories";
 import { todayIn } from "@/lib/ledger";
+import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext } from "@/lib/workspaces";
+
+export const generateMetadata = pageTitle("nav", "transactionDetails");
 
 export default async function TransactionDetail({ params }: {
   params: Promise<{ locale: string; workspaceId: string; transactionId: string }>;

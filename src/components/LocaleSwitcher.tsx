@@ -14,6 +14,7 @@ export function LocaleSwitcher({ persist = false }: { persist?: boolean }) {
     <label className="sf-locale">
       <span className="sf-sr-only">{t("label")}</span>
       <select
+        title={t("switchHint")}
         value={locale}
         onChange={async (event) => {
           const next = event.target.value === "en" ? "en" : "he";
@@ -31,7 +32,7 @@ export function LocaleSwitcher({ persist = false }: { persist?: boolean }) {
         }}
       >
         {locales.map((code) => (
-          <option key={code} value={code}>
+          <option key={code} value={code} lang={code}>
             {t(code)}
           </option>
         ))}

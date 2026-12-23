@@ -4,6 +4,7 @@ import { LandingHero } from "@/components/LandingHero";
 import { Brand } from "@/components/Brand";
 import { InstallApp } from "@/components/InstallApp";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { SiteFooter } from "@/components/SiteFooter";
 import { Link } from "@/i18n/routing";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -12,12 +13,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations("home");
 
   return (
-    <div className="sf-landing">
+    <><div className="sf-landing">
       <header className="sf-container sf-landing-header">
         <Brand />
         <div className="sf-header-actions"><LocaleSwitcher /><InstallApp /><Link className="sf-button sf-button--ghost" href="/login">{t("cta")}</Link></div>
       </header>
-      <main className="sf-container">
+      <main id="main-content" tabIndex={-1} className="sf-container">
         <LandingHero />
         <section className="sf-landing-benefits" aria-label={t("benefits")}>
           <article>
@@ -35,5 +36,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </section>
       </main>
     </div>
+    <SiteFooter /></>
   );
 }

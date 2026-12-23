@@ -6,6 +6,7 @@ import { Brand } from "@/components/Brand";
 import { HeaderMenu } from "@/components/HeaderMenu";
 import { InstallApp } from "@/components/InstallApp";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SignOutButton } from "@/components/SignOutButton";
 import { AppNav, WorkspaceSwitcher } from "@/components/AppNav";
 import { CreateWorkspaceForm } from "@/components/CreateWorkspaceForm";
@@ -36,7 +37,6 @@ export default async function AppLayout({
   const workspaces = result.ok ? result.data : [];
   return (
     <>
-      <a className="sf-skip" href="#main-content">{t("skip")}</a>
       <header className="sf-shell-header">
         <div className="sf-app-header sf-container">
           <Brand />
@@ -57,6 +57,7 @@ export default async function AppLayout({
         <AppNav workspaces={workspaces} />
         <main id="main-content" className="sf-main" tabIndex={-1}>{children}</main>
       </div>
+      <SiteFooter />
     </>
   );
 }

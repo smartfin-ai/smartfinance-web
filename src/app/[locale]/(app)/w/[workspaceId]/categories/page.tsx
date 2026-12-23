@@ -4,8 +4,11 @@ import { CategoryForm } from "@/components/CategoryForm";
 import { LoadError } from "@/components/PageState";
 import { createServerApi } from "@/lib/api";
 import { listCategories } from "@/lib/categories";
+import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
+
+export const generateMetadata = pageTitle("nav", "categories");
 
 export default async function CategoriesPage({ params }: { params: WorkspaceParams }) {
   const [context, t, nav] = await Promise.all([
@@ -30,7 +33,7 @@ export default async function CategoriesPage({ params }: { params: WorkspacePara
               <bdi>{category.name}</bdi>
               {category.is_system && <span className="sf-muted"> · {t("systemCategory")}</span>}
               {canWrite && !category.is_system && <details className="sf-editor">
-                <summary>{t("edit")}</summary>
+                <summary>{t("edit")}<span className="sf-sr-only"> {category.name}</span></summary>
                 <CategoryForm locale={locale} workspaceId={workspace.id} category={category} />
               </details>}
             </li>)}

@@ -4,8 +4,11 @@ import { LoadError } from "@/components/PageState";
 import { ReportsForm } from "@/components/ReportsForm";
 import { createServerApi } from "@/lib/api";
 import { todayIn } from "@/lib/ledger";
+import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
+
+export const generateMetadata = pageTitle("nav", "reports");
 
 export default async function ReportsPage({ params }: { params: WorkspaceParams }) {
   const [context, t, nav] = await Promise.all([workspaceContext(params), getTranslations("reports"), getTranslations("nav")]);
