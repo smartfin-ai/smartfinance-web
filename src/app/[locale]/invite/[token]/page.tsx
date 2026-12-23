@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { AcceptInviteForm } from "@/components/AcceptInviteForm";
 import { Brand } from "@/components/Brand";
+import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { Link } from "@/i18n/routing";
 import { validInviteToken } from "@/lib/auth-return";
 import { createClient } from "@/lib/supabase/server";
@@ -15,7 +16,7 @@ export default async function InvitePage({ params }: { params: Promise<{ locale:
   const [t, auth, client] = await Promise.all([getTranslations("workspace"), getTranslations("auth"), createClient()]);
   const { data: { user } } = await client.auth.getUser();
   return <main className="sf-container sf-auth-flow">
-    <Brand />
+    <header className="sf-header"><Brand /><LocaleSwitcher /></header>
     <section className="sf-card sf-stack">
       <h1>{t("inviteTitle")}</h1>
       {user ? <>

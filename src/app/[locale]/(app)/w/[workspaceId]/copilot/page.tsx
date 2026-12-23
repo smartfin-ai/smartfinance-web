@@ -4,6 +4,7 @@ import { CopilotChat } from "@/components/CopilotChat";
 import { InsightList } from "@/components/Insights";
 import { LoadError } from "@/components/PageState";
 import { createServerApi } from "@/lib/api";
+import { listCategories } from "@/lib/categories";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
 
@@ -17,7 +18,7 @@ export default async function CopilotPage({ params }: { params: WorkspaceParams 
   const [forecast, insights, categories] = await Promise.all([
     readApi(() => api.analytics.forecast(workspace.id, 30)),
     readApi(() => api.analytics.insights(workspace.id)),
-    readApi(() => api.categories.list(workspace.id)),
+    readApi(() => listCategories(api, workspace.id, locale)),
   ]);
   const money = (value: string) => format.number(Number(value), { style: "currency", currency: workspace.base_currency });
   const date = (value: string) => format.dateTime(new Date(value), { dateStyle: "medium", timeZone: "UTC" });
