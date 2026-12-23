@@ -1,7 +1,9 @@
 // Test-only HTTP stand-ins for Supabase Auth and the SDK endpoints used in this flow.
 import { createServer } from "node:http";
 
-const user = { id: "test-user", email: "test@example.invalid", app_metadata: {}, user_metadata: {} };
+const user = { id: "test-user", email: "test@example.invalid", app_metadata: {}, user_metadata: { privacy_version: "2026-12-23" } };
+// Has an account but never recorded consent, like a first Google sign-in. Each sign-in starts over.
+const newcomer = { ...user, id: "new-user", email: "newcomer@example.invalid", user_metadata: {} };
 const workspace = { id: "test-space", name: "Test space", timezone: "UTC", role: "owner", base_currency: "ILS" };
 const account = { id: "test-account", name: "Test bank", type: "bank", archived: false, currency: "ILS", balance: "1000", version: 1 };
 const categories = [
@@ -17,7 +19,7 @@ createServer(async (req, res) => {
   const { pathname, searchParams } = new URL(req.url, "http://127.0.0.1");
   res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:3730");
   res.setHeader("Access-Control-Allow-Headers", req.headers["access-control-request-headers"] || "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+  res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,OPTIONS");
   res.setHeader("Content-Type", "application/json");
   const send = (data, status = 200) => {
     res.statusCode = status;
@@ -37,13 +39,23 @@ createServer(async (req, res) => {
   if (pathname === "/test/counts") return send(counts);
   if (pathname === "/auth/v1/token") {
     entries.length = 0;
-    return send({ user, access_token: "local-test-token", refresh_token: "local-test-refresh",
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    const isNew = body.includes(newcomer.email);
+    if (isNew) newcomer.user_metadata = {};
+    return send({ user: isNew ? newcomer : user, access_token: isNew ? "local-new-token" : "local-test-token", refresh_token: "local-test-refresh",
       token_type: "bearer", expires_in: 3600 });
   }
-  if (req.headers.authorization !== "Bearer local-test-token") return send({}, 401);
+  const isNew = req.headers.authorization === "Bearer local-new-token";
+  if (!isNew && req.headers.authorization !== "Bearer local-test-token") return send({}, 401);
   if (pathname === "/auth/v1/user") {
     counts.auth++;
-    return send(user);
+    if (isNew && req.method === "PUT") {
+      let body = "";
+      for await (const chunk of req) body += chunk;
+      Object.assign(newcomer.user_metadata, JSON.parse(body).data);
+    }
+    return send(isNew ? newcomer : user);
   }
   if (pathname === "/auth/v1/logout") return send({});
   if (pathname === "/v1/me") return send({ user_id: user.id, email: user.email, display_name: "Test", locale: "en", workspaces: [] });

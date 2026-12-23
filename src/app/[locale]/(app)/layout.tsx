@@ -6,6 +6,7 @@ import { Brand } from "@/components/Brand";
 import { HeaderMenu } from "@/components/HeaderMenu";
 import { InstallApp } from "@/components/InstallApp";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { PrivacyGate } from "@/components/PrivacyGate";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SignOutButton } from "@/components/SignOutButton";
 import { AppNav, WorkspaceSwitcher } from "@/components/AppNav";
@@ -30,6 +31,7 @@ export default async function AppLayout({
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect(`/${locale}/login`);
+  if (!user.user_metadata.privacy_version) return <PrivacyGate locale={locale} />;
 
   const [t, workspaceText, result] = await Promise.all([
     getTranslations("nav"), getTranslations("workspace"), listWorkspaces(locale),

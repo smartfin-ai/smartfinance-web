@@ -982,6 +982,7 @@ button:disabled { opacity: .65; cursor: wait; }
 .sf-privacy-notice { display: grid; gap: .5rem; font-size: .875rem; color: var(--sf-muted); }
 .sf-form .sf-consent { display: flex; align-items: flex-start; gap: .6rem; color: var(--sf-text); font-weight: 450; }
 .sf-form .sf-consent input { flex: none; inline-size: 1.25rem; block-size: 1.25rem; min-block-size: 0; margin: .15rem 0 0; accent-color: var(--sf-primary); }
+.sf-privacy-gate { overflow-wrap: anywhere; }
 
 .sf-stack h3 { margin: .5rem 0 0; font-size: 1rem; }
 .sf-privacy-controls { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
