@@ -5,6 +5,7 @@ import { CsvImport } from "@/components/CsvImport";
 import { TransactionForm } from "@/components/TransactionForm";
 import { Link } from "@/i18n/routing";
 import { createServerApi } from "@/lib/api";
+import { listCategories } from "@/lib/categories";
 import { ledgerHref, ledgerQuery, todayIn, transactionTypes } from "@/lib/ledger";
 import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
@@ -27,7 +28,7 @@ export default async function TransactionsPage({ params, searchParams }: {
   const [records, options] = await Promise.all([
     readApi(() => api.transactions.list(workspace.id, query)),
     readApi(async () => {
-      const [accounts, categories] = await Promise.all([api.accounts.list(workspace.id), api.categories.list(workspace.id)]);
+      const [accounts, categories] = await Promise.all([api.accounts.list(workspace.id), listCategories(api, workspace.id, locale)]);
       return { accounts, categories };
     }),
   ]);

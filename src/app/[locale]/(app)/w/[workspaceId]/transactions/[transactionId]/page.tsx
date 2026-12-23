@@ -4,6 +4,7 @@ import { LoadError } from "@/components/PageState";
 import { TransactionForm } from "@/components/TransactionForm";
 import { Link } from "@/i18n/routing";
 import { createServerApi } from "@/lib/api";
+import { listCategories } from "@/lib/categories";
 import { todayIn } from "@/lib/ledger";
 import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
@@ -23,7 +24,7 @@ export default async function TransactionDetail({ params }: {
   const [record, accounts, categories] = await Promise.all([
     readApi(() => api.transactions.get(workspace.id, transactionId)),
     readApi(() => api.accounts.list(workspace.id)),
-    readApi(() => api.categories.list(workspace.id)),
+    readApi(() => listCategories(api, workspace.id, locale)),
   ]);
   const path = `/w/${workspace.id}/transactions`;
   if (!record.ok) return <><Link href={path}>{nav("transactions")}</Link><LoadError /></>;

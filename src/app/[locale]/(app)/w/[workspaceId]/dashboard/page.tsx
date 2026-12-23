@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { DashboardOverview } from "@/components/DashboardOverview";
 import { LoadError } from "@/components/PageState";
 import { createServerApi } from "@/lib/api";
+import { listCategories } from "@/lib/categories";
 import { earliestDashboardMonth, monthParam } from "@/lib/ledger";
 import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
@@ -27,7 +28,7 @@ export default async function DashboardPage({ params, searchParams }: {
     if (!result.ok) return undefined;
     const items = result.data.items.slice(0, 3);
     if (!items.some((item) => item.params.category_id)) return { items };
-    const categories = await readApi(() => api.categories.list(workspace.id));
+    const categories = await readApi(() => listCategories(api, workspace.id, locale));
     return {
       items,
       categories: categories.ok ? Object.fromEntries(categories.data.map(({ id, name }) => [id, name])) : undefined,

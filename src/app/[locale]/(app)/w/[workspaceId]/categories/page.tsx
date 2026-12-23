@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { CategoryForm } from "@/components/CategoryForm";
 import { LoadError } from "@/components/PageState";
 import { createServerApi } from "@/lib/api";
+import { listCategories } from "@/lib/categories";
 import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
@@ -15,7 +16,7 @@ export default async function CategoriesPage({ params }: { params: WorkspacePara
   ]);
   if (!context) return <LoadError />;
   const { locale, workspace, canWrite } = context;
-  const result = await readApi(async () => (await createServerApi(locale)).categories.list(workspace.id));
+  const result = await readApi(async () => listCategories(await createServerApi(locale), workspace.id, locale));
   return <>
     <h1>{nav("categories")}</h1>
     {canWrite && <details className="sf-card sf-panel sf-editor">

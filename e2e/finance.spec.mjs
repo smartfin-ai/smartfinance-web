@@ -144,3 +144,32 @@ test("summary renders before a slow forecast without prefetching private pages",
   }
   await expect(page.locator('[aria-labelledby="forecast-title"] .sf-empty')).toBeVisible();
 });
+
+test("default categories, invitations and password update follow the selected language", async ({ page }) => {
+  const invite = "/invite/" + "a".repeat(24);
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.goto("/en" + invite);
+  await fits(page);
+  await page.locator(".sf-locale select").selectOption("he");
+  await expect(page).toHaveURL("/he" + invite);
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+
+  await page.goto("/en/login");
+  await page.locator("#email").fill("test@example.invalid");
+  await page.locator("#password").fill("fixture-only");
+  await page.locator("button[type=submit]").click();
+  await expect(page.locator(".sf-balance-number")).toBeVisible();
+
+  for (const [locale, name] of [["en", "Groceries"], ["he", "מזון וסופר"]]) {
+    await page.goto(`/${locale}/w/test-space/categories`);
+    await expect(page.locator(".sf-records bdi")).toHaveText([name, "Pets"]);
+    await page.goto(`/${locale}/w/test-space/transactions`);
+    await expect(page.locator(".sf-filter [name=category_id]")).toContainText(name);
+    await expect(page.locator("main")).not.toContainText("categories.");
+  }
+
+  await page.goto("/he/update-password");
+  await page.locator(".sf-locale select").selectOption("en");
+  await expect(page).toHaveURL("/en/update-password");
+  await expect(page.getByRole("heading", { name: "New password" })).toBeVisible();
+});
