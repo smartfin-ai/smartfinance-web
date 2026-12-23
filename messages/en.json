@@ -554,6 +554,7 @@
           "Information created by the service: forecasts, insights, alerts, reports and the workspace activity log.",
           "Invitee details: the email address of anyone invited to a workspace.",
           "Technical information: hosting providers process IP address, browser type and request data for operation and security. Our server logs also include user and workspace identifiers and the type of action.",
+          "Security log: user and workspace identifiers, the type of action, the server path and request identifier, whether it was allowed or refused, and when. It records refused access attempts, report exports, invitations and membership changes, and workspace deletions. It holds no IP address, email, amounts or content.",
           "Copilot questions: processed on the service’s servers to produce an answer. The conversation is not saved in the database and is not sent to an external AI provider."
         ]
       },
@@ -605,7 +606,8 @@
         "title": "How long we keep it",
         "body": [
           "Data is kept while the account or workspace exists, or until you delete it. Deleting a workspace deletes its financial data, activity log and report files.",
-          "To close your whole account, send a request from profile settings or write to us. Backups and technical logs may remain with providers for a further period, and information the law requires us to keep is retained for the required period."
+          "To close your whole account, send a request from profile settings or write to us. Backups and technical logs may remain with providers for a further period, and information the law requires us to keep is retained for the required period.",
+          "The security log is kept for 24 months, including after a workspace is deleted or an account is closed, so that security incidents can be investigated."
         ],
         "items": []
       },
