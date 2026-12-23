@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 
+import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 async function fits(page) {
@@ -126,6 +127,36 @@ test("sign-up needs explicit privacy consent and records the policy version", as
   await expect(page.getByText("We sent a confirmation link")).toBeVisible();
   expect(signup.data.privacy_version).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 });
+
+for (const locale of ["he", "en"]) {
+  test(`${locale} accounts without recorded consent approve the policy once`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 680 });
+    await page.goto(`/${locale}/login`);
+    await page.locator("#email").fill("newcomer@example.invalid");
+    await page.locator("#password").fill("fixture-only");
+    await page.locator("button[type=submit]").click();
+    const consent = page.locator(".sf-privacy-gate [name=privacy]");
+    await expect(consent).not.toBeChecked();
+    await expect(page.locator("main h1")).toHaveCount(1);
+    await expect(page.locator(".sf-balance-number")).toHaveCount(0);
+    await fits(page);
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(violations.map(({ id }) => id)).toEqual([]);
+    await page.goto(`/${locale}/profile`);
+    await expect(consent).toBeVisible();
+    await page.locator(".sf-privacy-gate button[type=submit]").click();
+    await expect(consent).toBeFocused();
+    await consent.check();
+    const saved = page.waitForRequest((request) => request.method() === "PUT" && request.url().includes("/auth/v1/user"));
+    await page.locator(".sf-privacy-gate button[type=submit]").click();
+    const { data } = (await saved).postDataJSON();
+    expect(data.privacy_version).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(Number.isNaN(Date.parse(data.privacy_accepted_at))).toBe(false);
+    await expect(page.locator(".sf-privacy-controls")).toBeVisible();
+    await page.reload();
+    await expect(page.locator(".sf-privacy-gate")).toHaveCount(0);
+  });
+}
 
 test("profile offers a personal data download and prepared privacy requests", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

@@ -551,7 +551,7 @@
         "title": "What we collect",
         "body": [],
         "items": [
-          "Account details: email address, sign-in credentials, preferred language, and a display name if you enter one. When you sign up by email we also keep the version of the policy you accepted. If you sign in with Google, we receive your email and basic profile details, such as name and picture, from Google.",
+          "Account details: email address, sign-in credentials, preferred language, and a display name if you enter one. We also keep the version of the policy you accepted and when you accepted it. If you sign in with Google, we receive your email and basic profile details, such as name and picture, from Google.",
           "Financial data you enter or import from a file: accounts and balances, transactions, categories, notes and tags, budgets, goals and recurring transactions. The site does not connect to your bank account.",
           "Information created by the service: forecasts, insights, alerts, reports and the workspace activity log.",
           "Invitee details: the email address of anyone invited to a workspace.",
@@ -678,8 +678,14 @@
       "summary": "Providing information is voluntary, but an account cannot be opened without an email. Your information, including financial data you enter, is used to run the service and is shared with our storage and sign-in providers and the members of your workspaces. You have the right to inspect your information and ask to correct it.",
       "controller": "Database controller: {name}. Contact: {email}.",
       "consent": "I have read the <link>privacy policy</link> and agree to my information, including financial information, being stored and processed under it.",
-      "signin": "Signing in with Google for the first time opens an account. The <link>privacy policy</link> explains how information is used.",
+      "signin": "Signing in with Google for the first time opens an account, and we ask you to approve the policy before you use it. The <link>privacy policy</link> explains how information is used.",
       "invite": "The address is stored and shown to workspace members. Make sure the invitee agrees."
+    },
+    "gate": {
+      "title": "Approve the privacy policy",
+      "copy": "To use your account, read and approve the privacy policy. You only need to do this once.",
+      "action": "Approve and continue",
+      "decline": "Prefer not to approve? You can sign out. To get a copy of your information or ask us to delete it, write to"
     },
     "profile": {
       "title": "Your privacy",

@@ -6,7 +6,7 @@ import { type FormEvent, type ReactNode, useRef, useState } from "react";
 
 import { Link } from "@/i18n/routing";
 import { isLeakedPassword } from "@/lib/leaked-password";
-import { privacyVersion } from "@/lib/privacy";
+import { privacyConsent } from "@/lib/privacy";
 import { useFocusReturn } from "@/lib/use-focus-return";
 
 const loadAuth = () => import("@/lib/supabase/client");
@@ -62,7 +62,7 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: callbackUrl(next), data: { locale, privacy_version: privacyVersion } },
+          options: { emailRedirectTo: callbackUrl(next), data: { locale, ...privacyConsent() } },
         });
         if (error) throw error;
         if (data.session) router.replace(next);
