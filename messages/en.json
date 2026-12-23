@@ -554,7 +554,7 @@
           "Information created by the service: forecasts, insights, alerts, reports and the workspace activity log.",
           "Invitee details: the email address of anyone invited to a workspace.",
           "Technical information: hosting providers process IP address, browser type and request data for operation and security. Our server logs also include user and workspace identifiers and the type of action.",
-          "Security log: user and workspace identifiers, the type of action, the server path and request identifier, whether it was allowed or refused, and when. It records refused access attempts, report exports, invitations and membership changes, and workspace deletions. It holds no IP address, email, amounts or content.",
+          "Security log: user and workspace identifiers, the type of action, the server path and request identifier, whether the action was allowed or refused, and when. It records refused access attempts, report exports, invitations and membership changes, and workspace deletions. It holds no IP address, email, amounts or content.",
           "Copilot questions: processed on the service’s servers to produce an answer. The conversation is not saved in the database and is not sent to an external AI provider."
         ]
       },
