@@ -3,8 +3,12 @@ import { redirect } from "next/navigation";
 
 import { Brand } from "@/components/Brand";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { SiteFooter } from "@/components/SiteFooter";
 import { UpdatePasswordForm } from "@/components/UpdatePasswordForm";
+import { pageTitle } from "@/lib/page-title";
 import { createClient } from "@/lib/supabase/server";
+
+export const generateMetadata = pageTitle("auth", "updateTitle");
 
 export default async function UpdatePasswordPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -12,8 +16,9 @@ export default async function UpdatePasswordPage({ params }: { params: Promise<{
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect(`/${locale}/login?error=auth`);
   const t = await getTranslations("auth");
-  return <main className="sf-container sf-auth-flow">
-    <header className="sf-header"><Brand /><LocaleSwitcher /></header>
+  return <>
+  <header className="sf-container sf-header"><Brand /><LocaleSwitcher /></header>
+  <main id="main-content" tabIndex={-1} className="sf-container sf-auth-flow">
     <section className="sf-card"><h1>{t("updateTitle")}</h1><UpdatePasswordForm locale={locale} /></section>
-  </main>;
+  </main><SiteFooter /></>;
 }

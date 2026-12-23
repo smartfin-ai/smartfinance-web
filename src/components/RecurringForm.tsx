@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { field, MutationForm } from "@/components/MutationForm";
+import { OptionalLabel } from "@/components/OptionalLabel";
 import { getBrowserApi } from "@/lib/api-client";
 import { transactionTypes } from "@/lib/ledger";
 
@@ -58,13 +59,13 @@ export function RecurringForm({ workspaceId, locale, rule, accounts, categories,
         <label>{t("interval")}<input name="interval" type="number" min={1} max={365} defaultValue={1} required /></label>
         <label>{t("start")}<input name="start" type="date" required defaultValue={today} /></label>
       </>}
-      <label>{common("description")}<input name="description" maxLength={200} defaultValue={rule?.description ?? ""} /></label>
+      <label><OptionalLabel>{common("description")}</OptionalLabel><input name="description" maxLength={200} defaultValue={rule?.description ?? ""} /></label>
       <label>{common("amount")}<input name="amount" type="number" min="0.01" step="0.01" required defaultValue={rule?.amount} /></label>
-      {type !== "transfer" && <label>{common("category")}<select name="category" key={type} defaultValue={rule?.category_id ?? ""}>
+      {type !== "transfer" && <label><OptionalLabel>{common("category")}</OptionalLabel><select name="category" key={type} defaultValue={rule?.category_id ?? ""}>
         <option value="">{common("none")}</option>
         {categories.filter((item) => item.kind === type).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
       </select></label>}
-      <label>{t("end")}<input name="end" type="date" defaultValue={rule?.end_date ?? ""} /></label>
+      <label><OptionalLabel>{t("end")}</OptionalLabel><input name="end" type="date" defaultValue={rule?.end_date ?? ""} /></label>
     </MutationForm>
     {rule && <>
       <MutationForm action={t(rule.paused ? "resume" : "pause")} onSave={() =>

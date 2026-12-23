@@ -5,10 +5,14 @@ import { Brand } from "@/components/Brand";
 import { InstallApp } from "@/components/InstallApp";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { LoginForm } from "@/components/LoginForm";
+import { SiteFooter } from "@/components/SiteFooter";
 import { authReturn } from "@/lib/auth-return";
+import { pageTitle } from "@/lib/page-title";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
+
+export const generateMetadata = pageTitle("auth", "signinTitle");
 
 export default async function LoginPage({ params, searchParams }: {
   params: Promise<{ locale: string }>; searchParams: Promise<{ next?: string; error?: string }>;
@@ -29,7 +33,7 @@ export default async function LoginPage({ params, searchParams }: {
         <Brand />
         <div className="sf-header-actions"><LocaleSwitcher /><InstallApp /></div>
       </header>
-      <main className="sf-container sf-login">
+      <main id="main-content" tabIndex={-1} className="sf-container sf-login">
         <div className="sf-login-intro">
           <p className="sf-eyebrow">{t("audience")}</p>
           <p className="sf-login-headline">{t("title")}</p>
@@ -39,6 +43,7 @@ export default async function LoginPage({ params, searchParams }: {
           <LoginForm locale={locale} next={next} callbackFailed={query.error === "auth"} />
         </section>
       </main>
+      <SiteFooter />
     </>
   );
 }

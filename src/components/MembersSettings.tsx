@@ -52,7 +52,7 @@ export function MembersSettings({ workspaceId, locale, members, userId }: {
         </div>
       </div>
       {member.status === "active" && member.user_id !== userId && <details className="sf-editor">
-        <summary>{common("edit")}</summary>
+        <summary>{common("edit")}<span className="sf-sr-only"> {member.display_name || member.email}</span></summary>
         <MutationForm key={member.role} action={common("save")} onSave={(data) =>
           getBrowserApi(locale).members.updateRole(workspaceId, member.user_id, field(data, "role") as Member["role"])
         }>

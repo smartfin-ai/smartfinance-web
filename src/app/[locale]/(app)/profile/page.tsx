@@ -3,7 +3,10 @@ import { getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/PageState";
 import { ProfileForm } from "@/components/ProfileForm";
 import { createServerApi } from "@/lib/api";
+import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
+
+export const generateMetadata = pageTitle("nav", "profile");
 
 export default async function ProfilePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

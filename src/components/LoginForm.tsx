@@ -2,7 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
+
+import { useFocusReturn } from "@/lib/use-focus-return";
 
 const loadAuth = () => import("@/lib/supabase/client");
 
@@ -18,6 +20,8 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [visible, setVisible] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useFocusReturn(busy);
 
   function switchMode(nextMode: Mode) {
     setMode(nextMode);
@@ -25,6 +29,7 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
     setVisible(false);
     setError(null);
     setNotice(null);
+    heading.current?.focus();
   }
 
   const callbackUrl = (destination: string) =>
@@ -85,7 +90,7 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
   return (
     <form className="sf-form" onSubmit={submit} aria-busy={busy}
       onFocus={() => { void loadAuth().catch(() => undefined); }}>
-      <h1 id="login-title">{t(`${mode}Title`)}</h1>
+      <h1 id="login-title" ref={heading} tabIndex={-1}>{t(`${mode}Title`)}</h1>
       {mode !== "reset" && (
         <button type="button" className="sf-button sf-button--ghost" onClick={google} disabled={busy}>
           <span className="sf-google-mark" aria-hidden="true">G</span>{t("google")}
@@ -131,7 +136,7 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
           {error}
         </p>
       )}
-      {notice && <p role="status">{notice}</p>}
+      <div role="status">{notice}</div>
       <div className="sf-auth-links">
         {mode === "signin" ? (
           <>

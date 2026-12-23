@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { field } from "@/components/MutationForm";
 import { getBrowserApi } from "@/lib/api-client";
+import { useFocusReturn } from "@/lib/use-focus-return";
 
 export function ReportsForm({ workspaceId, locale, currency, timezone, workspaceName, accounts, today }: {
   workspaceId: string; locale: "he" | "en"; currency: string; timezone: string; workspaceName: string; accounts: Account[]; today: string;
@@ -19,6 +20,7 @@ export function ReportsForm({ workspaceId, locale, currency, timezone, workspace
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const pending = useRef<AbortController | null>(null);
+  useFocusReturn(busy);
   useEffect(() => () => { pending.current?.abort(); }, []);
   const api = () => getBrowserApi(locale);
   const money = (value: string) => format.number(Number(value), { style: "currency", currency });
@@ -104,8 +106,8 @@ export function ReportsForm({ workspaceId, locale, currency, timezone, workspace
           <button type="button" className="sf-button" onClick={generate} disabled={busy}>{t("generate")}</button>
           {job?.result?.download_url && <a className="sf-button sf-button--ghost" href={job.result.download_url} rel="noreferrer">{t("download")}</a>}
         </div>
-        <p role="status">{busy ? t("preparing") : job ? t(`status.${job.status}`) : ""}</p>
       </>}
+      <div role="status">{!preview ? "" : busy ? t("preparing") : job ? t(`status.${job.status}`) : t("previewReady")}</div>
     </section>
   </div>;
 }
