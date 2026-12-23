@@ -11,6 +11,9 @@ export function field(data: FormData, name: string) {
   return String(data.get(name) ?? "").trim();
 }
 
+/** An error whose message is already translated and meant for the person filling in the form. */
+export class FormError extends Error {}
+
 export function MutationForm({ children, action, onSave, afterSave, confirmation, reset = false }: {
   children?: ReactNode;
   action: string;
@@ -51,7 +54,7 @@ export function MutationForm({ children, action, onSave, afterSave, confirmation
           : errors.has(error.code) ? errors(error.code)
             : t("apiError", { code: error.code }));
       } else {
-        setError(error instanceof NetworkError ? errors("network") : t("saveError"));
+        setError(error instanceof FormError ? error.message : error instanceof NetworkError ? errors("network") : t("saveError"));
       }
     } finally {
       inFlight.current = false;
