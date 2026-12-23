@@ -95,3 +95,18 @@ test("a leaked password is refused at sign-up and when changing the password", a
   await expect(page.locator("form [role=alert]")).toContainText("דליפת מידע");
   expect((await request.get("/api/password-range/abc")).status()).toBe(400);
 });
+
+test("a deployment's own address leads to the main address, where sign-in can return", async ({ request }) => {
+  const open = (host, path) => request.get(path, { headers: { host }, maxRedirects: 0 });
+  for (const host of ["smartfinance-abc123xyz-nisan-sinai-projects.vercel.app",
+    "smartfinance-web-nisan-sinai-projects.vercel.app"]) {
+    const response = await open(host, "/he/login?next=%2Fhe%2Fdashboard");
+    expect(response.status()).toBe(307);
+    const target = new URL(response.headers().location);
+    expect(target.origin + target.pathname).toBe("https://smartfinance-web.vercel.app/he/login");
+    expect(target.searchParams.get("next")).toBe("/he/dashboard");
+  }
+  for (const host of ["smartfinance-web.vercel.app", "127.0.0.1:3730"]) {
+    expect((await open(host, "/he/login")).status()).toBe(200);
+  }
+});
