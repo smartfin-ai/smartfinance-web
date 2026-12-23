@@ -971,6 +971,22 @@ button:disabled { opacity: .65; cursor: wait; }
 .sf-site-footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--sf-space-4); padding-block: var(--sf-space-1); }
 .sf-site-footer a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
 
+.sf-legal { display: grid; gap: 1.25rem; max-inline-size: 52rem; padding-block: 1.5rem 2rem; }
+.sf-legal section { display: grid; gap: .6rem; }
+.sf-legal h2 { font-size: 1.3rem; }
+.sf-legal ul { display: grid; gap: .4rem; margin: 0; padding-inline-start: 1.25rem; }
+.sf-legal dl { display: grid; gap: .5rem; }
+.sf-legal dt { font-weight: 700; }
+.sf-legal dd { overflow-wrap: anywhere; }
+
+.sf-privacy-notice { display: grid; gap: .5rem; font-size: .875rem; color: var(--sf-muted); }
+.sf-form .sf-consent { display: flex; align-items: flex-start; gap: .6rem; color: var(--sf-text); font-weight: 450; }
+.sf-form .sf-consent input { flex: none; inline-size: 1.25rem; block-size: 1.25rem; min-block-size: 0; margin: .15rem 0 0; accent-color: var(--sf-primary); }
+
+.sf-stack h3 { margin: .5rem 0 0; font-size: 1rem; }
+.sf-privacy-controls { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+.sf-privacy-controls ul { margin: 0; padding-inline-start: 1.25rem; }
+
 .sf-statement { display: grid; gap: var(--sf-space-2); max-inline-size: 52rem; padding-block: var(--sf-space-5); }
 .sf-statement h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
 .sf-statement h2 { margin-block-start: var(--sf-space-3); }

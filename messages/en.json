@@ -520,5 +520,181 @@
       "reset": "Reset settings",
       "statement": "Accessibility statement"
     }
+  },
+  "privacy": {
+    "link": "Privacy policy",
+    "title": "Privacy policy",
+    "back": "Back to the home page",
+    "updated": "Last updated: {date}",
+    "intro": "This policy explains what personal information SmartFinance AI collects, why it is used, who receives it, and your rights under Israel’s Protection of Privacy Law, 1981, including Amendment 13.",
+    "controller": {
+      "title": "Who is responsible",
+      "name": "Nisan Sinai",
+      "email": "nisan.sinai5@gmail.com",
+      "nameLabel": "Database controller",
+      "emailLabel": "Privacy requests"
+    },
+    "sections": [
+      {
+        "id": "duty",
+        "title": "Whether you must provide information",
+        "body": [
+          "You have no legal duty to give us information. Providing it depends on your choice and consent.",
+          "An account cannot be opened without an email address and a way to sign in. You choose whether to enter financial data; without it we cannot show balances, budgets, reports and forecasts. You can try the demo without providing any details."
+        ],
+        "items": []
+      },
+      {
+        "id": "data",
+        "title": "What we collect",
+        "body": [],
+        "items": [
+          "Account details: email address, sign-in credentials, preferred language, and a display name if you enter one. When you sign up by email we also keep the version of the policy you accepted. If you sign in with Google, we receive your email and basic profile details, such as name and picture, from Google.",
+          "Financial data you enter or import from a file: accounts and balances, transactions, categories, notes and tags, budgets, goals and recurring transactions. The site does not connect to your bank account.",
+          "Information created by the service: forecasts, insights, alerts, reports and the workspace activity log.",
+          "Invitee details: the email address of anyone invited to a workspace.",
+          "Technical information: hosting providers process IP address, browser type and request data for operation and security. Our server logs also include user and workspace identifiers and the type of action.",
+          "Copilot questions: processed on the service’s servers to produce an answer. The conversation is not saved in the database and is not sent to an external AI provider."
+        ]
+      },
+      {
+        "id": "sensitive",
+        "title": "Financial information is sensitive",
+        "body": [
+          "The law treats salary data and financial activity as “information of special sensitivity”. Enter only what you need. We recommend keeping passwords, card numbers, medical information and unnecessary details about other people out of descriptions and notes."
+        ],
+        "items": []
+      },
+      {
+        "id": "purposes",
+        "title": "Why we use it",
+        "body": [
+          "We use the information only for these purposes:"
+        ],
+        "items": [
+          "Opening an account, verifying identity and resetting passwords.",
+          "Showing your data, calculating balances, budgets, forecasts and insights, and producing reports.",
+          "Sharing a workspace with people you choose to invite.",
+          "Security, troubleshooting, handling requests and meeting legal duties."
+        ]
+      },
+      {
+        "id": "sharing",
+        "title": "Who receives it",
+        "body": [
+          "We do not sell personal information or use it for advertising. It is provided only to the following recipients, for the purposes listed here:"
+        ],
+        "items": [
+          "Workspace members: they see the workspace’s financial data, its activity log, and the name and email of other members.",
+          "Supabase: database and report storage, and account sign-in. The sign-in system is shared with the controller’s other services.",
+          "Vercel: hosting for the site and application server.",
+          "Google: sign-in verification, only if you choose to sign in with Google.",
+          "Competent authorities: when the law requires disclosure."
+        ]
+      },
+      {
+        "id": "abroad",
+        "title": "Transfers outside Israel",
+        "body": [
+          "The database and application servers are in Frankfurt, Germany. The providers are international companies, so some information, mainly technical data and data needed for support and security, may also be processed in other countries, including the United States."
+        ],
+        "items": []
+      },
+      {
+        "id": "retention",
+        "title": "How long we keep it",
+        "body": [
+          "Data is kept while the account or workspace exists, or until you delete it. Deleting a workspace deletes its financial data, activity log and report files.",
+          "To close your whole account, send a request from profile settings or write to us. Backups and technical logs may remain with providers for a further period, and information the law requires us to keep is retained for the required period."
+        ],
+        "items": []
+      },
+      {
+        "id": "rights",
+        "title": "Your rights",
+        "body": [
+          "Under sections 13 and 14 of the Protection of Privacy Law, you may inspect your personal information and ask to correct or delete information that is incorrect, incomplete, unclear or out of date.",
+          "You may also ask us to close your account and delete your information, and you may withdraw consent. Information you entered in a shared workspace may remain available to its other members."
+        ],
+        "items": [
+          "Inspect: all of your data is shown on the site, and you can download a copy of your information from profile settings.",
+          "Correct: edit data on its own page and your name in profile settings.",
+          "Delete: remove transactions and other items; workspace owners can delete the whole workspace.",
+          "Anything else: write to the address at the top of this page. We may need to verify your identity before we respond."
+        ]
+      },
+      {
+        "id": "complaint",
+        "title": "Contacting the Privacy Protection Authority",
+        "body": [
+          "If you believe your privacy was harmed, you can also contact the Privacy Protection Authority at Israel’s Ministry of Justice."
+        ],
+        "items": []
+      },
+      {
+        "id": "cookies",
+        "title": "Cookies and browser storage",
+        "body": [
+          "The site uses only the cookies and storage it needs to work. It has no advertising cookies or third-party analytics and tracking tools, so it does not show a cookie consent request."
+        ],
+        "items": [
+          "Sign-in cookies whose names start with sb: keep you signed in and secure the sign-in process.",
+          "NEXT_LOCALE: remembers your chosen language.",
+          "Offline storage: keeps the page shown when there is no internet connection in your browser, with no personal data.",
+          "sf-display: keeps your accessibility menu choices on your device. They are not sent to a server."
+        ]
+      },
+      {
+        "id": "security",
+        "title": "Security",
+        "body": [
+          "Traffic to the site is encrypted, access to data is limited by workspace membership and role, and report download links are valid for a short time. No system is completely immune, so choose a unique password and do not share it."
+        ],
+        "items": []
+      },
+      {
+        "id": "others",
+        "title": "Inviting other people",
+        "body": [
+          "Before you invite someone or enter information about them, make sure they know and agree. Invitees can contact us to inspect the stored address or ask us to delete it."
+        ],
+        "items": []
+      },
+      {
+        "id": "changes",
+        "title": "Changes to this policy",
+        "body": [
+          "When the policy changes we will update this page and the date at the top. We will announce a material change on the site before it takes effect."
+        ],
+        "items": []
+      }
+    ],
+    "authorityLink": "Visit the Privacy Protection Authority",
+    "notice": {
+      "summary": "Providing information is voluntary, but an account cannot be opened without an email. Your information, including financial data you enter, is used to run the service and is shared with our storage and sign-in providers and the members of your workspaces. You have the right to inspect your information and ask to correct it.",
+      "controller": "Database controller: {name}. Contact: {email}.",
+      "consent": "I have read the <link>privacy policy</link> and agree to my information, including financial information, being stored and processed under it.",
+      "signin": "Signing in with Google for the first time opens an account. The <link>privacy policy</link> explains how information is used.",
+      "invite": "The address is stored and shown to workspace members. Make sure the invitee agrees."
+    },
+    "profile": {
+      "title": "Your privacy",
+      "copy": "You can view, correct and delete data on the workspace pages. Here you can download a copy or send a request.",
+      "exportTitle": "Download your information",
+      "exportCopy": "The file includes your profile, the financial data in all of your workspaces and the actions you took. Other members’ details are left out of the log. The file contains sensitive information, so keep it somewhere safe.",
+      "export": "Download my information",
+      "exporting": "Preparing the file…",
+      "exported": "The file is ready and the download has started.",
+      "exportFailed": "The file could not be prepared. Please try again.",
+      "requestTitle": "Privacy requests",
+      "requestCopy": "Choosing a request opens a prepared email. You can also write directly to",
+      "requestBody": "Account email: {email}\n\nRequest details:\n",
+      "requests": {
+        "access": "Request to inspect information",
+        "correct": "Request to correct information",
+        "delete": "Request to close my account and delete my information",
+        "withdraw": "Withdrawal of consent to processing"
+      }
+    }
   }
 }

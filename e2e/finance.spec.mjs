@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 import { expect, test } from "@playwright/test";
 
 async function fits(page) {
@@ -78,6 +80,73 @@ test("guest routing and credential forms reset on mode changes", async ({ page }
   await page.locator("#email").fill("invalid");
   await page.locator("button[type=submit]").click();
   await expect(page.locator("#email:invalid")).toHaveCount(1);
+});
+
+for (const locale of ["he", "en"]) {
+  test(`${locale} privacy policy is public and linked from public pages`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 680 });
+    for (const path of ["", "/demo", "/login"]) {
+      await page.goto("/" + locale + path);
+      await expect(page.locator(".sf-site-footer a[href$='/privacy']")).toHaveAttribute("href", "/" + locale + "/privacy");
+      await fits(page);
+    }
+    await page.locator(".sf-site-footer a[href$='/privacy']").click();
+    await expect(page).toHaveURL("/" + locale + "/privacy");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator(".sf-legal section")).toHaveCount(14);
+    await fits(page);
+    const cookies = (await page.context().cookies()).map(({ name }) => name);
+    expect(cookies.filter((name) => name !== "NEXT_LOCALE")).toEqual([]);
+  });
+}
+
+test("sign-up needs explicit privacy consent and records the policy version", async ({ page }) => {
+  let signup;
+  await page.route("**/auth/v1/signup**", async (route) => {
+    if (route.request().method() === "POST") signup = route.request().postDataJSON();
+    await route.fulfill({
+      status: 200, contentType: "application/json", body: JSON.stringify({ id: "new-user", email: "new@example.invalid" }),
+      headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*" },
+    });
+  });
+  await page.goto("/en/login");
+  await expect(page.locator("[name=privacy]")).toHaveCount(0);
+  await page.locator(".sf-auth-links button").first().click();
+  const consent = page.locator("[name=privacy]");
+  await expect(consent).not.toBeChecked();
+  await page.locator("#email").fill("new@example.invalid");
+  await page.locator("#password").fill("fixture-only");
+  await page.locator("button[type=submit]").click();
+  await expect(consent).toBeFocused();
+  await page.getByRole("button", { name: "Continue with Google" }).click();
+  await expect(page).toHaveURL("/en/login");
+  expect(signup).toBeUndefined();
+  await consent.check();
+  await page.locator("button[type=submit]").click();
+  await expect(page.getByText("We sent a confirmation link")).toBeVisible();
+  expect(signup.data.privacy_version).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+});
+
+test("profile offers a personal data download and prepared privacy requests", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/en/login");
+  await page.locator("#email").fill("test@example.invalid");
+  await page.locator("#password").fill("fixture-only");
+  await page.locator("button[type=submit]").click();
+  await expect(page.locator(".sf-balance-number")).toBeVisible();
+  await page.goto("/en/profile");
+  await fits(page);
+  const pending = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download my information" }).click();
+  const download = await pending;
+  expect(download.suggestedFilename()).toMatch(/^smartfinance-data-.*\.json$/);
+  const data = JSON.parse(await readFile(await download.path(), "utf8"));
+  expect(data.profile.email).toBe("test@example.invalid");
+  expect(data.workspaces[0].accounts).toHaveLength(1);
+  expect(data.workspaces[0].own_activity.map(({ id }) => id)).toEqual(["a2"]);
+  expect(JSON.stringify(data)).not.toContain("other@example.invalid");
+  const removal = page.getByRole("link", { name: "Request to close my account" });
+  await expect(removal).toHaveAttribute("href", /^mailto:[^?]+@[^?]+\?subject=.+test%40example\.invalid/);
 });
 
 test("offline navigation uses the localized fallback", async ({ page, context }) => {
