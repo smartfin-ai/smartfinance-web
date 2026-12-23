@@ -62,6 +62,9 @@ scripts/check-i18n.mjs       fails on key mismatch or hard-coded Hebrew in src/ 
   to `perRequest` in `src/lib/csp.ts`; a new external host must be added to the policy there.
 - `next.config.ts` sets the other security headers.
 - Session cookies are `Secure` in production. Changing the password signs out all other sessions.
+- A new password is checked against the free Pwned Passwords list through `/api/password-range`. Only the first 5
+  characters of its SHA-1 hash are sent, and the check is skipped if the list is unavailable. This is a form check, not
+  server enforcement: the Supabase setting that enforces it needs a paid plan.
 
 ## Accessibility
 

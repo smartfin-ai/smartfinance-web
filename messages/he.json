@@ -221,7 +221,8 @@
     "emailOption": "או המשיכו עם דוא״ל",
     "showPassword": "הצגת סיסמה",
     "hidePassword": "הסתרת סיסמה",
-    "passwordHint": "לפחות 8 תווים"
+    "passwordHint": "לפחות 8 תווים",
+    "leakedPassword": "הסיסמה הזו הופיעה בדליפת מידע מאתר אחר. בחרו סיסמה אחרת."
   },
   "workspace": {
     "timezone": "אזור זמן",
