@@ -591,6 +591,7 @@
           "Workspace members: they see the workspace’s financial data, its activity log, and the name and email of other members.",
           "Supabase: database and report storage, and account sign-in. The sign-in system is shared with the controller’s other services.",
           "Vercel: hosting for the site and application server.",
+          "GitHub: backup copies of the database, kept in a private repository. A backup includes financial data and account details.",
           "Google: sign-in verification, only if you choose to sign in with Google.",
           "Competent authorities: when the law requires disclosure."
         ]
@@ -599,7 +600,7 @@
         "id": "abroad",
         "title": "Transfers outside Israel",
         "body": [
-          "The database and application servers are in Frankfurt, Germany. The providers are international companies, so some information, mainly technical data and data needed for support and security, may also be processed in other countries, including the United States."
+          "The database and application servers are in Frankfurt, Germany. The providers are international companies, so some information, mainly technical data and data needed for support and security, may also be processed in other countries, including the United States. Backup copies are kept with GitHub and may be located in the United States."
         ],
         "items": []
       },
@@ -608,7 +609,7 @@
         "title": "How long we keep it",
         "body": [
           "Data is kept while the account or workspace exists, or until you delete it. Deleting a workspace deletes its financial data, activity log and report files.",
-          "To close your whole account, send a request from profile settings or write to us. Backups and technical logs may remain with providers for a further period, and information the law requires us to keep is retained for the required period.",
+          "To close your whole account, send a request from profile settings or write to us. Deleted information may remain in backup copies for up to about 30 more days. Technical logs may remain with providers for a further period, and information the law requires us to keep is retained for the required period.",
           "The security log is kept for 24 months, including after a workspace is deleted or an account is closed, so that security incidents can be investigated."
         ],
         "items": []
