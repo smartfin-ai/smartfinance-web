@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { type FormEvent, type ReactNode, useRef, useState } from "react";
 
 import { Link } from "@/i18n/routing";
+import { isLeakedPassword } from "@/lib/leaked-password";
 import { privacyConsent } from "@/lib/privacy";
 import { useFocusReturn } from "@/lib/use-focus-return";
 
@@ -54,6 +55,10 @@ export function LoginForm({ locale, next, callbackFailed }: { locale: string; ne
         if (error) throw error;
         router.replace(next);
       } else if (mode === "signup") {
+        if (await isLeakedPassword(password)) {
+          setError(t("leakedPassword"));
+          return;
+        }
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
