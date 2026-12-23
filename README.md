@@ -55,6 +55,17 @@ scripts/check-i18n.mjs       fails on key mismatch or hard-coded Hebrew in src/ 
 - Amounts arrive from the API as decimal strings; format them, never do arithmetic in the browser.
 - API errors are `ApiError` instances with a stable `code`; map codes to `errors.*` keys.
 
+## Preview of a pull request
+
+`.github/workflows/preview.yml` deploys every pull request from this repository to Vercel. The pull request shows
+the link ("View deployment"). Previews are open only to people signed in to the Vercel team.
+
+- **A preview works on the live data.** It uses the production API and Supabase project, so changes made in it are real.
+- Each pull request uses one of five fixed addresses, `smartfinance-web-preview-1` to `-5.vercel.app`, chosen by its
+  number. Two open pull requests whose numbers differ by a multiple of 5 share an address, and the latest push wins.
+- Sign-in works because each address is listed in the Supabase redirect URLs and in `CORS_ORIGINS` of
+  smartfinance-api. They are exact addresses on purpose: a wildcard on `vercel.app` could match a stranger's site.
+
 ## Browser security
 
 - `src/proxy.ts` sends a Content-Security-Policy on every page. Pages rendered per request (sign-in, profile,
