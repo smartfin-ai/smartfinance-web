@@ -52,6 +52,14 @@ test("the sign-up form with its privacy notice passes the automated checks", asy
   expect(violations.map(({ id }) => id)).toEqual([]);
 });
 
+test("the sample figures are announced only after a month is picked", async ({ page }) => {
+  await page.goto("/he");
+  const status = page.locator(".sf-landing-figure [role=status]");
+  await expect(status).toBeEmpty();
+  await page.locator(".sf-preview-plot button").first().click();
+  await expect(status).toContainText("2026");
+});
+
 test("each page has its own title", async ({ page }) => {
   const titles = [];
   for (const path of publicPages) {

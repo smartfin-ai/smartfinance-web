@@ -494,9 +494,9 @@
       "enlarge": "Enlarge the display with Ctrl and the plus key, or Command and the plus key on a Mac."
     },
     "testingTitle": "How the site was tested",
-    "testing": "The site was tested in the Chromium browser with an automated checker, by keyboard and at phone screen width.",
+    "testing": "The site was tested in the Chromium browser with an automated checker, by keyboard, at phone screen width and with the Orca screen reader.",
     "limitsTitle": "Known limitations",
-    "limits": "PDF reports are not fully adapted for screen readers. The same report can be produced as Excel or CSV.",
+    "limits": "The site was not tested with the NVDA, JAWS, VoiceOver or TalkBack screen readers, or on a physical phone. PDF reports made before December 23, 2026 are not adapted for screen readers; you can produce them again.",
     "contactTitle": "Found an accessibility problem?",
     "contact": "Tell us which page the problem was on, what you were trying to do, and which browser or assistive technology you used.",
     "contactName": "Contact:",

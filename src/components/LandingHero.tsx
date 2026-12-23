@@ -14,7 +14,8 @@ const points = demoMonths.map((entry, index) => ({
 const line = points.map(({ x, y }, index) => index ? `L${x} ${y}` : `M${x} ${y}`).join(" ");
 
 export function LandingHero() {
-  const [index, select] = useState(demoMonths.length - 1);
+  const [picked, pick] = useState<number>();
+  const index = picked ?? demoMonths.length - 1;
   const t = useTranslations("home");
   const dashboard = useTranslations("dashboard");
   const format = useFormatter();
@@ -26,6 +27,12 @@ export function LandingHero() {
   const date = (month: string, style: "short" | "long" = "long", year = true) => format.dateTime(new Date(month + "-01"), {
     month: style, year: year ? "numeric" : undefined, timeZone: "UTC",
   });
+
+  const summary = [
+    date(selected.month),
+    `${dashboard("balance")} ${money(selected.balance)}`,
+    ...(["income", "expense", "net"] as const).map((key) => `${t(key)} ${money(selected[key])}`),
+  ].join(", ");
 
   return (
     <section className="sf-landing-hero" aria-labelledby="home-title">
@@ -45,7 +52,9 @@ export function LandingHero() {
             {date(selected.month)} <span className="sf-arrow" aria-hidden="true">↗</span>
           </Link>
         </figcaption>
-        <div aria-live="polite" aria-atomic="true">
+        {/* Empty until a month is picked, so screen readers do not read the sample figures on page load. */}
+        <p className="sf-sr-only" role="status">{picked !== undefined && summary}</p>
+        <div>
           <div className="sf-landing-balance">
             <span>{dashboard("balance")}</span>
             <strong><bdi>{money(selected.balance)}</bdi></strong>
@@ -73,7 +82,7 @@ export function LandingHero() {
             <path stroke="#5845cf" strokeDasharray="4 3" d={`M${selected.x} ${selected.y} V124`} />
           </svg>
           {points.map(({ month, y }, i) =>
-            <button type="button" key={month} onClick={() => select(i)}
+            <button type="button" key={month} onClick={() => pick(i)}
               aria-pressed={index === i} aria-label={date(month, "short")}>
               <i style={{ top: `${y / 124 * 100}%` }} aria-hidden="true" />
               <span>{date(month, "short", false)}</span>
