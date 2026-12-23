@@ -36,6 +36,13 @@ for (const [locale, width, display] of [["he", 1280, ""], ["en", 390, ""], ["he"
   });
 }
 
+test("the statement offers a way to report a problem", async ({ page }) => {
+  for (const locale of ["he", "en"]) {
+    await page.goto(`/${locale}/accessibility`);
+    await expect(page.locator("main a[href^='mailto:']")).toBeVisible();
+  }
+});
+
 test("the sign-up form with its privacy notice passes the automated checks", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto("/he/login");
