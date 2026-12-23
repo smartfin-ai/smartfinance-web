@@ -66,7 +66,8 @@
       "running": "Preparing",
       "succeeded": "Report ready.",
       "failed": "Report generation failed."
-    }
+    },
+    "previewReady": "The preview is ready."
   },
   "alerts": {
     "markRead": "Mark as read",
@@ -150,7 +151,8 @@
   "locale": {
     "label": "Language",
     "he": "עברית",
-    "en": "English"
+    "en": "English",
+    "switchHint": "Choosing a language switches the site immediately"
   },
   "home": {
     "headline": "Know where your",
@@ -191,7 +193,8 @@
     "categories": "Categories",
     "transactions": "Transactions",
     "workspaceSettings": "Workspace settings",
-    "profile": "Profile settings"
+    "profile": "Profile settings",
+    "transactionDetails": "Transaction details"
   },
   "auth": {
     "callbackError": "The sign-in link could not be verified. Request a new link or sign in again.",
@@ -253,7 +256,8 @@
     "switcher": "Select workspace",
     "currency": "Base currency (3-letter code)",
     "delete": "Delete workspace",
-    "confirmDelete": "Permanently delete {name} and its financial data?"
+    "confirmDelete": "Permanently delete {name} and its financial data?",
+    "switchHint": "Choosing a workspace opens it immediately"
   },
   "dashboard": {
     "accountBalances": "Balances by account",
@@ -332,7 +336,11 @@
     "compare": "Compare months",
     "compareWith": "Compare with",
     "backToLatest": "Latest month",
-    "partial": "This comparison includes a partial month."
+    "partial": "This comparison includes a partial month.",
+    "severity": {
+      "warning": "Needs attention",
+      "critical": "Urgent"
+    }
   },
   "insights": {
     "budget_threshold": "Budget {category_id} reached {utilization_pct}% ({spent} of {limit}).",
@@ -455,6 +463,62 @@
     "nextPage": "Next page",
     "displayName": "Display name",
     "preferredLocale": "Preferred language",
-    "unavailable": "This page is unavailable."
+    "unavailable": "This page is unavailable.",
+    "optional": "(optional)",
+    "home": "Go to the home page"
+  },
+  "accessibility": {
+    "title": "Accessibility statement",
+    "footer": "Site information",
+    "intro": "We want everyone, including people with disabilities, to be able to manage their money here. This page explains what has been adapted, how to use it and which limitations remain.",
+    "standardTitle": "The standard we follow",
+    "standard": "The adaptations follow Israel’s Equal Rights for Persons with Disabilities Regulations (Service Accessibility Adjustments), 2013, and Israeli Standard SI 5568 Part 1 at level AA, which is based on WCAG 2.0.",
+    "adjustmentsTitle": "What has been adapted",
+    "adjustments": {
+      "keyboard": "The site can be used with a keyboard alone, and the active element has a visible outline.",
+      "structure": "Every page has its own title, and headings and regions are marked up for screen readers.",
+      "forms": "Form fields have labels, and error and confirmation messages appear as text that is marked to be read aloud.",
+      "charts": "The data in charts is also available as text or in a table.",
+      "contrast": "Text and background colors were chosen to meet the contrast ratios in the standard.",
+      "zoom": "Content rearranges itself when enlarged and on narrow screens.",
+      "motion": "Animations are not shown when the device is set to reduce motion.",
+      "language": "The site is available in Hebrew and English, with the page language and reading direction set to match."
+    },
+    "usageTitle": "How to use the adaptations",
+    "usage": {
+      "menu": "The accessibility menu in the corner of the screen can enlarge text, increase contrast, highlight links, add spacing and stop animations. Your choices are kept only in this browser.",
+      "skip": "The first press of Tab shows a link that skips to the main content.",
+      "tab": "Press Tab to move between links, buttons and fields, and Shift+Tab to go back. Press Enter or Space to activate.",
+      "escape": "Press Escape to close an open menu.",
+      "enlarge": "Enlarge the display with Ctrl and the plus key, or Command and the plus key on a Mac."
+    },
+    "testingTitle": "How the site was tested",
+    "testing": "The site was tested in the Chromium browser with an automated checker, by keyboard and at phone screen width.",
+    "limitsTitle": "Known limitations",
+    "limits": "PDF reports are not fully adapted for screen readers. The same report can be produced as Excel or CSV.",
+    "contactTitle": "Found an accessibility problem?",
+    "contact": "Tell us which page the problem was on, what you were trying to do, and which browser or assistive technology you used.",
+    "contactName": "Contact:",
+    "contactEmail": "Email:",
+    "contactPhone": "Phone:",
+    "updated": "Statement updated {date}.",
+    "menu": {
+      "title": "Accessibility menu",
+      "size": "Text size",
+      "sizes": {
+        "regular": "Regular",
+        "large": "Large",
+        "larger": "Extra large"
+      },
+      "display": "Display",
+      "options": {
+        "contrast": "High contrast",
+        "links": "Highlight links",
+        "spacing": "Text spacing",
+        "still": "Stop animations"
+      },
+      "reset": "Reset settings",
+      "statement": "Accessibility statement"
+    }
   }
 }

@@ -3,6 +3,7 @@
 import type { Workspace } from "@smartfin-ai/sdk";
 import { useTranslations } from "next-intl";
 
+import { closeOnEscape } from "@/components/HeaderMenu";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 
 type WorkspaceOption = Pick<Workspace, "id" | "name" | "role">;
@@ -26,7 +27,7 @@ export function WorkspaceSwitcher({ workspaces }: { workspaces: WorkspaceOption[
   return (
     <label className="sf-locale sf-workspace-select">
       <span className="sf-sr-only">{t("switcher")}</span>
-      <select value={selected?.id ?? ""} onChange={(event) => {
+      <select title={t("switchHint")} value={selected?.id ?? ""} onChange={(event) => {
         const next = workspaces.find((item) => item.id === event.target.value);
         if (!next) return;
         const destination = section === "profile" || (section === "settings" && next.role === "owner")
@@ -61,7 +62,7 @@ export function AppNav({ workspaces }: { workspaces: WorkspaceOption[] }) {
           <span aria-hidden="true">{mark}</span>{t(label)}
         </Link>
       ))}
-      <details className="sf-mobile-menu" key={pathname}>
+      <details className="sf-mobile-menu" key={pathname} onKeyDown={closeOnEscape}>
         <summary><span aria-hidden="true">☰</span>{t("more")}</summary>
         <div className="sf-card sf-mobile-menu-panel">
           {links.filter(({ label }) => !mobileSections.has(label)).map(({ href, label, mark }) =>

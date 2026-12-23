@@ -6,8 +6,11 @@ import { TransactionForm } from "@/components/TransactionForm";
 import { Link } from "@/i18n/routing";
 import { createServerApi } from "@/lib/api";
 import { ledgerHref, ledgerQuery, todayIn, transactionTypes } from "@/lib/ledger";
+import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
+
+export const generateMetadata = pageTitle("nav", "transactions");
 
 export default async function TransactionsPage({ params, searchParams }: {
   params: WorkspaceParams;
@@ -113,7 +116,7 @@ export default async function TransactionsPage({ params, searchParams }: {
                 <bdi className="sf-amount">{money(transaction.amount)}</bdi>
               </div>
               {canWrite && options.ok && <details className="sf-editor">
-                <summary>{t("edit")}</summary>
+                <summary>{t("edit")}<span className="sf-sr-only"> {transaction.description || t(transaction.type)}</span></summary>
                 <TransactionForm key={transaction.version} {...editor} transaction={transaction} />
               </details>}
             </li>

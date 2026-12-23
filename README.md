@@ -30,6 +30,7 @@ src/app/[locale]/            locale-prefixed routes (he default, en)
   launch/route.ts            installed app entry, routed by session
   update-password/page.tsx   finishes password recovery
   invite/[token]/page.tsx    accepts a workspace invitation
+  accessibility/page.tsx     accessibility statement; contact details and review date in src/lib/accessibility.ts
   (app)/layout.tsx           protected area: requires a session, header with locale switcher + sign out
   (app)/dashboard/page.tsx   workspace selection and onboarding
   (app)/w/[workspaceId]/    overview, ledger, planning, recurring, reports, Copilot, alerts and activity
@@ -52,6 +53,18 @@ scripts/check-i18n.mjs       fails on key mismatch or hard-coded Hebrew in src/ 
   (`margin-inline`, `padding-block`, …). Numbers, dates and currency go through `next-intl`'s formatter.
 - Amounts arrive from the API as decimal strings; format them, never do arithmetic in the browser.
 - API errors are `ApiError` instances with a stable `code`; map codes to `errors.*` keys.
+
+## Accessibility
+
+The target is Israeli Standard 5568 part 1 at level AA (WCAG 2.0), as regulation 35A of the service accessibility
+regulations requires. The site also passes the automated WCAG 2.1 AA rules.
+
+- Every page exports `generateMetadata = pageTitle(namespace, key)` and has one `<main id="main-content" tabIndex={-1}>`.
+- The locale layout renders the skip link and the accessibility menu. Menu choices are stored in the browser under
+  `sf-display` and applied as `<html data-display>`; the styles are at the end of `globals.css`.
+- Forms that disable themselves while saving call `useFocusReturn(busy)`, so keyboard focus is not lost.
+- `e2e/accessibility.spec.mjs` runs axe on public and workspace pages. Automated rules cover part of the standard:
+  test with a screen reader too, then update the statement text and its review date.
 
 ## Requirements
 

@@ -4,8 +4,11 @@ import { CopilotChat } from "@/components/CopilotChat";
 import { InsightList } from "@/components/Insights";
 import { LoadError } from "@/components/PageState";
 import { createServerApi } from "@/lib/api";
+import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
+
+export const generateMetadata = pageTitle("nav", "copilot");
 
 export default async function CopilotPage({ params }: { params: WorkspaceParams }) {
   const [context, t, nav, dashboard, format] = await Promise.all([

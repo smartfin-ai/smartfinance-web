@@ -5,8 +5,11 @@ import { LoadError } from "@/components/PageState";
 import { Link } from "@/i18n/routing";
 import { createServerApi } from "@/lib/api";
 import { ledgerHref, monthParam, monthRange, todayIn } from "@/lib/ledger";
+import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
+
+export const generateMetadata = pageTitle("nav", "planning");
 
 export default async function PlanningPage({ params, searchParams }: {
   params: WorkspaceParams; searchParams: Promise<{ month?: string | string[] }>;
@@ -28,6 +31,9 @@ export default async function PlanningPage({ params, searchParams }: {
   const money = (value: string) => format.number(Number(value), { style: "currency", currency: workspace.base_currency });
   const date = (value: string) => format.dateTime(new Date(value), { dateStyle: "medium", timeZone: "UTC" });
   const meter = (value: string) => Math.max(0, Math.min(1, Number(value)));
+  const budgetName = (categoryId?: string | null) => categoryId
+    ? categories.ok && categories.data.find((item) => item.id === categoryId)?.name || t("categoryBudget")
+    : t("overall");
   const base = `/w/${workspace.id}`;
   return <>
     <header className="sf-page-head"><h1>{nav("planning")}</h1><p className="sf-muted">{t("subtitle")}</p></header>
@@ -50,18 +56,16 @@ export default async function PlanningPage({ params, searchParams }: {
           {budgets.data.map(({ budget, spent, remaining, level, utilization, projected_spend }) =>
             <li id={budget.id} key={budget.id} className="sf-card sf-panel">
               <div className="sf-record-heading">
-                <h2>{budget.category_id
-                  ? categories.ok && categories.data.find((item) => item.id === budget.category_id)?.name || t("categoryBudget")
-                  : t("overall")}</h2>
+                <h2>{budgetName(budget.category_id)}</h2>
                 <span className={`sf-budget-status sf-budget-status--${level}`}>{dashboard(`budgetLevel.${level}`)}</span>
               </div>
               <p>{dashboard("budgetAmounts", { spent: money(spent), limit: money(budget.limit) })}</p>
-              <meter className={`sf-budget-meter sf-budget-meter--${level}`} aria-label={dashboard("budgetTitle")} min={0} max={1} value={meter(utilization)} />
+              <meter className={`sf-budget-meter sf-budget-meter--${level}`} aria-label={budgetName(budget.category_id)} min={0} max={1} value={meter(utilization)} />
               <p className="sf-muted">{t("remaining", { value: money(remaining) })} · {t("projected", { value: money(projected_spend) })}</p>
               <Link className="sf-overview-link" href={ledgerHref(`${base}/transactions`, {
                 ...monthRange(month), type: "expense", category_id: budget.category_id ?? undefined,
-              })}>{dashboard("allTransactions")}</Link>
-              {canWrite && <details className="sf-editor"><summary>{common("edit")}</summary>
+              })}>{dashboard("allTransactions")}<span className="sf-sr-only"> {budgetName(budget.category_id)}</span></Link>
+              {canWrite && <details className="sf-editor"><summary>{common("edit")}<span className="sf-sr-only"> {budgetName(budget.category_id)}</span></summary>
                 <BudgetForm key={budget.version} {...scope} month={month} categories={[]} budget={budget} />
               </details>}
             </li>)}
@@ -81,7 +85,7 @@ export default async function PlanningPage({ params, searchParams }: {
               <p className="sf-muted">{t("remaining", { value: money(remaining_amount) })} · {t("goalDue", { date: date(goal.target_date) })}</p>
               <p>{achieved ? t("achieved") : t("requiredMonthly", { value: money(required_per_month) })}</p>
               {on_track !== null && !achieved && <p className="sf-muted">{t(on_track ? "onTrack" : "offTrack")}</p>}
-              {canWrite && <details className="sf-editor"><summary>{common("edit")}</summary>
+              {canWrite && <details className="sf-editor"><summary>{common("edit")}<span className="sf-sr-only"> {goal.name}</span></summary>
                 <GoalForm key={goal.version} {...scope} goal={goal} />
               </details>}
             </li>)}

@@ -3,7 +3,10 @@ import { redirect } from "next/navigation";
 
 import { CreateWorkspaceForm } from "@/components/CreateWorkspaceForm";
 import { LoadError } from "@/components/PageState";
+import { pageTitle } from "@/lib/page-title";
 import { listWorkspaces } from "@/lib/workspaces";
+
+export const generateMetadata = pageTitle("nav", "dashboard");
 
 export default async function DashboardEntry({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

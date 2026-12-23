@@ -5,9 +5,12 @@ import { LoadError } from "@/components/PageState";
 import { WorkspaceSettings } from "@/components/WorkspaceSettings";
 import { MembersSettings } from "@/components/MembersSettings";
 import { createServerApi } from "@/lib/api";
+import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
 import { createClient } from "@/lib/supabase/server";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
+
+export const generateMetadata = pageTitle("nav", "workspaceSettings");
 
 export default async function SettingsPage({ params }: { params: WorkspaceParams }) {
   const context = await workspaceContext(params);

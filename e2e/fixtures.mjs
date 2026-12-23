@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 
 const user = { id: "test-user", email: "test@example.invalid", app_metadata: {}, user_metadata: {} };
 const workspace = { id: "test-space", name: "Test space", timezone: "UTC", role: "owner", base_currency: "ILS" };
-const account = { id: "test-account", name: "Test bank", type: "bank", archived: false };
+const account = { id: "test-account", name: "Test bank", type: "bank", archived: false, currency: "ILS", balance: "1000", version: 1 };
 const entries = [];
 let forecastGate;
 let release;

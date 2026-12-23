@@ -4,8 +4,11 @@ import { LoadError } from "@/components/PageState";
 import { RecurringForm } from "@/components/RecurringForm";
 import { createServerApi } from "@/lib/api";
 import { todayIn } from "@/lib/ledger";
+import { pageTitle } from "@/lib/page-title";
 import { readApi } from "@/lib/read-api";
 import { workspaceContext, type WorkspaceParams } from "@/lib/workspaces";
+
+export const generateMetadata = pageTitle("nav", "recurring");
 
 export default async function RecurringPage({ params }: { params: WorkspaceParams }) {
   const [context, t, nav, common, format] = await Promise.all([
@@ -40,7 +43,7 @@ export default async function RecurringPage({ params }: { params: WorkspaceParam
           </div>
           <bdi className="sf-amount">{money(rule.amount)}</bdi>
         </div>
-        {renderEditor && <details className="sf-editor"><summary>{common("edit")}</summary>
+        {renderEditor && <details className="sf-editor"><summary>{common("edit")}<span className="sf-sr-only"> {rule.description || common(rule.type)}</span></summary>
           <RecurringForm key={rule.version} {...renderEditor} rule={rule} />
         </details>}
       </li>)}
