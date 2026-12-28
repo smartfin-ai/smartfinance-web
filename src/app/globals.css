@@ -883,6 +883,8 @@ button:disabled { opacity: .65; cursor: wait; }
 .sf-chat-answer .sf-insight-sources { margin-block-start: .5rem; }
 .sf-disclaimer { margin-block-start: .65rem; font-size: .8rem; }
 .sf-member { padding-block: .6rem; border-block-start: 1px solid var(--sf-border); }
+.sf-feature-grid + .sf-card { margin-block-start: var(--sf-space-3); }
+.sf-stack > label { display: grid; min-inline-size: 0; gap: var(--sf-space-1); }
 .sf-panel > .sf-actions { margin-block-start: .5rem; }
 .sf-panel > .sf-insights + .sf-actions { margin-block-start: .75rem; }
 .sf-main > .sf-empty { margin-block: 1rem; }

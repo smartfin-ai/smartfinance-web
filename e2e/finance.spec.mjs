@@ -174,6 +174,7 @@ test("profile offers a personal data download and prepared privacy requests", as
   const data = JSON.parse(await readFile(await download.path(), "utf8"));
   expect(data.profile.email).toBe("test@example.invalid");
   expect(data.workspaces[0].accounts).toHaveLength(1);
+  expect(data.workspaces[0].goal_contributions).toEqual([]);
   expect(data.workspaces[0].own_activity.map(({ id }) => id)).toEqual(["a2"]);
   expect(JSON.stringify(data)).not.toContain("other@example.invalid");
   const removal = page.getByRole("link", { name: "Request to close my account" });

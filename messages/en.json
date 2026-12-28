@@ -21,7 +21,12 @@
     "requiredMonthly": "{value} per month needed",
     "achieved": "Goal reached",
     "onTrack": "On track",
-    "offTrack": "Behind schedule"
+    "offTrack": "Behind schedule",
+    "contributions": "Contributions",
+    "addContribution": "Add contribution",
+    "noContributions": "No contributions recorded yet.",
+    "deleteContribution": "Delete the {amount} contribution from {date}? The amount saved goes down with it.",
+    "savedBelowContributions": "The amount saved can’t be lower than the recorded contributions."
   },
   "recurring": {
     "subtitle": "Manage scheduled income, expenses and transfers.",
@@ -67,7 +72,12 @@
       "succeeded": "Report ready.",
       "failed": "Report generation failed."
     },
-    "previewReady": "The preview is ready."
+    "previewReady": "The preview is ready.",
+    "history": "Previous reports",
+    "noHistory": "No reports generated yet.",
+    "createdOn": "Generated {date}",
+    "downloading": "Getting the file…",
+    "downloadError": "Could not download the report. Try again or generate it again."
   },
   "alerts": {
     "markRead": "Mark as read",
@@ -100,7 +110,10 @@
       "removed": "Removed",
       "invited": "Invited",
       "joined": "Joined",
-      "role_changed": "Role changed"
+      "role_changed": "Role changed",
+      "contribution_created": "Contribution added",
+      "contribution_deleted": "Contribution deleted",
+      "invite_revoked": "Invitation revoked"
     }
   },
   "csvImport": {
@@ -240,7 +253,6 @@
     "copyLink": "Copy invitation link",
     "copied": "Copied.",
     "linkUnavailable": "The server recorded the invitation but returned no shareable link.",
-    "invited": "Invited",
     "removeMember": "Remove member",
     "confirmRemove": "Remove {email} from this workspace?",
     "inviteTitle": "Workspace invitation",
@@ -258,7 +270,13 @@
     "currency": "Base currency (3-letter code)",
     "delete": "Delete workspace",
     "confirmDelete": "Permanently delete {name} and its financial data?",
-    "switchHint": "Choosing a workspace opens it immediately"
+    "switchHint": "Choosing a workspace opens it immediately",
+    "pendingInvites": "Pending invitations",
+    "noInvites": "No pending invitations.",
+    "inviteExpires": "Valid until {date}",
+    "revokeInvite": "Revoke invitation",
+    "confirmRevoke": "Revoke the invitation for {email}? The link they received will stop working.",
+    "alreadyInvited": "This address already belongs to a member or a pending invitation."
   },
   "dashboard": {
     "accountBalances": "Balances by account",

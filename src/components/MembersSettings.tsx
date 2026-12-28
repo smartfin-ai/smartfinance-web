@@ -1,21 +1,22 @@
 "use client";
 
-import type { Member } from "@smartfin-ai/sdk";
-import { useTranslations } from "next-intl";
+import { ApiError, type Member, type PendingInvite } from "@smartfin-ai/sdk";
+import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 
-import { field, MutationForm } from "@/components/MutationForm";
+import { field, FormError, MutationForm } from "@/components/MutationForm";
 import { getBrowserApi } from "@/lib/api-client";
 import { validInviteToken } from "@/lib/auth-return";
 
 const roles = ["member", "viewer", "owner"] as const;
 
-export function MembersSettings({ workspaceId, locale, members, userId }: {
-  workspaceId: string; locale: string; members: Member[]; userId: string;
+export function MembersSettings({ workspaceId, locale, timezone, members, invites, userId }: {
+  workspaceId: string; locale: string; timezone: string; members: Member[]; invites?: PendingInvite[]; userId: string;
 }) {
   const t = useTranslations("workspace");
   const common = useTranslations("p1");
   const privacy = useTranslations("privacy.notice");
+  const format = useFormatter();
   const [link, setLink] = useState("");
   const [copied, setCopied] = useState(false);
   const [missingLink, setMissingLink] = useState(false);
@@ -26,10 +27,12 @@ export function MembersSettings({ workspaceId, locale, members, userId }: {
       setCopied(false);
       setMissingLink(false);
       const member = await getBrowserApi(locale).members.invite(workspaceId, {
-        email: field(data, "email"), role: field(data, "role") as Member["role"],
+        email: field(data, "email"), role: field(data, "role") as Member["role"], locale: locale === "en" ? "en" : "he",
+      }).catch((error: unknown) => {
+        throw error instanceof ApiError && error.code === "conflict" ? new FormError(t("alreadyInvited")) : error;
       });
-      const token = "invite_token" in member ? member.invite_token : undefined;
-      if (typeof token === "string" && validInviteToken(token)) {
+      const token = member.invite_token;
+      if (validInviteToken(token)) {
         setLink(`${window.location.origin}/${locale}/invite/${token}`);
       } else {
         setMissingLink(true);
@@ -47,10 +50,10 @@ export function MembersSettings({ workspaceId, locale, members, userId }: {
       <p role="status">{copied && t("copied")}</p>
     </div>}
     {missingLink && <p className="sf-muted" role="status">{t("linkUnavailable")}</p>}
-    <ul className="sf-records">{members.map((member) => <li className="sf-member" key={member.user_id}>
+    <ul className="sf-records">{members.filter((member) => member.status !== "invited").map((member) => <li className="sf-member" key={member.user_id}>
       <div className="sf-record-heading">
         <div><strong><bdi>{member.display_name || member.email}</bdi></strong>
-          <p className="sf-muted">{t(`roles.${member.role}`)}{member.status === "invited" && ` · ${t("invited")}`}</p>
+          <p className="sf-muted">{t(`roles.${member.role}`)}</p>
         </div>
       </div>
       {member.status === "active" && member.user_id !== userId && <details className="sf-editor">
@@ -66,5 +69,20 @@ export function MembersSettings({ workspaceId, locale, members, userId }: {
           onSave={() => getBrowserApi(locale).members.remove(workspaceId, member.user_id)} />
       </details>}
     </li>)}</ul>
+    <h3 id="pending-invites">{t("pendingInvites")}</h3>
+    {!invites ? <p className="sf-error" role="alert">{common("loadError")}</p> : !invites.length ? <p className="sf-muted">{t("noInvites")}</p>
+      : <ul className="sf-records" aria-labelledby="pending-invites">{invites.map((invite) => <li className="sf-member" key={invite.id}>
+        <div className="sf-record-heading">
+          <div><strong><bdi>{invite.email}</bdi></strong>
+            <p className="sf-muted">{t(`roles.${invite.role}`)} · {t("inviteExpires", {
+              date: format.dateTime(new Date(invite.expires_at), { dateStyle: "medium", timeZone: timezone }),
+            })}</p>
+          </div>
+          <MutationForm action={t("revokeInvite")} confirmation={t("confirmRevoke", { email: invite.email })} onSave={async () => {
+            await getBrowserApi(locale).invites.revoke(workspaceId, invite.id);
+            setLink("");
+          }} />
+        </div>
+      </li>)}</ul>}
   </section>;
 }

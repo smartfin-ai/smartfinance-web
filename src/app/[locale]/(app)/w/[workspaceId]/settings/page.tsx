@@ -17,9 +17,11 @@ export default async function SettingsPage({ params }: { params: WorkspaceParams
   if (!context) return <LoadError />;
   const { workspace, locale } = context;
   if (workspace.role !== "owner") notFound();
-  const [t, members, auth] = await Promise.all([
+  const api = await createServerApi(locale);
+  const [t, members, invites, auth] = await Promise.all([
     getTranslations("nav"),
-    readApi(async () => (await createServerApi(locale)).members.list(workspace.id)),
+    readApi(() => api.members.list(workspace.id)),
+    readApi(() => api.invites.list(workspace.id)),
     createClient().then((client) => client.auth.getUser()),
   ]);
   return <>
@@ -27,7 +29,8 @@ export default async function SettingsPage({ params }: { params: WorkspaceParams
     <div className="sf-feature-grid">
       <WorkspaceSettings key={workspace.id} locale={locale} workspace={workspace} />
       {members.ok && auth.data.user ? <MembersSettings key={`${workspace.id}-members`} workspaceId={workspace.id}
-        userId={auth.data.user.id} locale={locale} members={members.data} /> : <LoadError />}
+        userId={auth.data.user.id} locale={locale} members={members.data} invites={invites.ok ? invites.data : undefined}
+        timezone={workspace.timezone} /> : <LoadError />}
     </div>
   </>;
 }

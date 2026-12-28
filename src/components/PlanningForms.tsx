@@ -1,9 +1,9 @@
 "use client";
 
-import type { Budget, Category, Goal } from "@smartfin-ai/sdk";
+import { ApiError, type Budget, type Category, type Goal } from "@smartfin-ai/sdk";
 import { useTranslations } from "next-intl";
 
-import { field, MutationForm } from "@/components/MutationForm";
+import { field, FormError, MutationForm } from "@/components/MutationForm";
 import { OptionalLabel } from "@/components/OptionalLabel";
 import { getBrowserApi } from "@/lib/api-client";
 
@@ -44,7 +44,14 @@ export function GoalForm({ workspaceId, locale, goal }: Scope & { goal?: Goal })
         saved_amount: field(data, "saved") || "0",
       };
       const monthly = field(data, "monthly");
-      if (goal) await api().update(workspaceId, goal.id, { ...values, planned_monthly_contribution: monthly || null, version: goal.version });
+      if (goal) {
+        try {
+          await api().update(workspaceId, goal.id, { ...values, planned_monthly_contribution: monthly || null, version: goal.version });
+        } catch (error) {
+          const belowContributions = error instanceof ApiError && error.message === "saved amount is below recorded contributions";
+          throw belowContributions ? new FormError(t("savedBelowContributions")) : error;
+        }
+      }
       else await api().create(workspaceId, { ...values, planned_monthly_contribution: monthly || undefined });
     }}>
       <label>{common("name")}<input name="name" maxLength={80} required defaultValue={goal?.name} /></label>
