@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { getBrowserApi } from "@/lib/api-client";
+import { reportFileUrl } from "@/lib/report-download";
 import { useFocusReturn } from "@/lib/use-focus-return";
 
 export function ReportHistory({ workspaceId, locale, timezone, reports }: {
@@ -24,7 +25,7 @@ export function ReportHistory({ workspaceId, locale, timezone, reports }: {
     setFailed("");
     try {
       const url = (await getBrowserApi(locale).jobs.get(workspaceId, report.job_id)).result?.download_url;
-      if (url) window.location.assign(url);
+      if (url) window.location.assign(reportFileUrl(url));
       else setFailed(report.id);
     } catch {
       setFailed(report.id);

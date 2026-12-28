@@ -45,7 +45,8 @@ createServer(async (req, res) => {
   }
   if (pathname === "/test/counts") return send(counts);
   if (pathname === "/test/report.pdf") {
-    res.setHeader("Content-Disposition", "attachment; filename=report.pdf");
+    // Like the real storage: a file only when the link asks for one.
+    if (searchParams.has("download")) res.setHeader("Content-Disposition", "attachment; filename=report.pdf");
     return send({});
   }
   if (pathname === "/auth/v1/token") {
@@ -107,7 +108,7 @@ createServer(async (req, res) => {
     return send({ items: contributions });
   }
   if (endpoint === "reports") return send({ items: reports });
-  if (endpoint === "jobs/job-1") return send({ id: "job-1", status: "succeeded", result: { download_url: "http://127.0.0.1:54329/test/report.pdf" } });
+  if (endpoint === "jobs/job-1") return send({ id: "job-1", status: "succeeded", result: { download_url: "http://127.0.0.1:54329/test/report.pdf?token=fixture" } });
   if (endpoint === "members" || endpoint.startsWith("invites")) {
     if (req.method === "POST") {
       let body = "";

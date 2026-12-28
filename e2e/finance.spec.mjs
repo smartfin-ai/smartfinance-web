@@ -214,7 +214,9 @@ test("local auth, degraded forecast, expense creation, reload and logout", async
   await expect(page.locator(".sf-record-heading .sf-amount")).toContainText("43.75");
   await fits(page);
   await page.locator(".sf-account--user summary").click();
+  const signedOut = page.waitForRequest((request) => request.method() === "POST" && request.url().includes("/auth/v1/logout"));
   await page.getByRole("button", { name: "Sign out" }).click();
+  expect(new URL((await signedOut).url()).searchParams.get("scope")).toBe("local");
   await expect(page).toHaveURL("/en/login");
   await page.goto("/en/dashboard");
   await expect(page).toHaveURL("/en/login");

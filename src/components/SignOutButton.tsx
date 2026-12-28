@@ -10,7 +10,8 @@ export function SignOutButton({ locale }: { locale: string }) {
   const router = useRouter();
 
   async function signOut() {
-    await createClient().auth.signOut();
+    // Only this device. The default would also end the sessions on the person's other devices.
+    await createClient().auth.signOut({ scope: "local" });
     router.replace(`/${locale}/login`);
     router.refresh();
   }
