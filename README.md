@@ -98,7 +98,7 @@ Node ≥ 20 (CI uses 22), a token with `read:packages` to install the SDK from G
 ```bash
 cp .env.example .env.local           # API URL + Supabase URL/anon key
 export NODE_AUTH_TOKEN=<read:packages token>    # Windows: $env:NODE_AUTH_TOKEN="..."
-npm install                          # first install after the SDK is published creates package-lock.json
+npm ci                               # installs the locked versions, including the private SDK
 npm run dev                          # http://localhost:3000/he
 npm run lint && npm run typecheck && npm test && npm run build
 ```
@@ -108,9 +108,8 @@ profile, open the site and use its install button or Chrome’s install action. 
 opens at sign-in or the workspace dashboard according to the session. The service worker caches
 the two public offline pages. Workspace data is fetched from the API when online.
 
-Until `@smartfin-ai/sdk@0.1.0` is published, install it from the local build for development only:
-`npm install ../smartfinance-packages/sdk/smartfin-ai-sdk-0.1.0.tgz --no-save`
-(never commit a `file:` dependency; the lockfile is created from the published package).
+To try an unpublished SDK build, install its local package with `npm install <path to the .tgz> --no-save`.
+Never commit a `file:` dependency.
 
 ## End-to-end checks
 
@@ -126,7 +125,7 @@ the intended environment before serving a real workspace.
 | `NEXT_PUBLIC_API_BASE_URL` | Vercel (per environment), `.env.local` | API origin, e.g. `https://api-test.…` |
 | `NEXT_PUBLIC_SUPABASE_URL` | same | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | same | public anon key (RLS protects data) |
-| `NODE_AUTH_TOKEN` | Vercel build, CI, local shell | installs the private SDK |
+| `NODE_AUTH_TOKEN` | GitHub Actions, local shell | installs the private SDK through `.npmrc` |
 
 Supabase Auth → URL configuration must list `https://<domain>/auth/callback` for every Vercel
 environment (and `http://localhost:3000/auth/callback`).
