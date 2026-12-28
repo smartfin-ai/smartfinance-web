@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { field } from "@/components/MutationForm";
 import { getBrowserApi } from "@/lib/api-client";
+import { reportFileUrl } from "@/lib/report-download";
 import { useFocusReturn } from "@/lib/use-focus-return";
 
 export function ReportsForm({ workspaceId, locale, currency, timezone, workspaceName, accounts, today }: {
@@ -108,7 +109,7 @@ export function ReportsForm({ workspaceId, locale, currency, timezone, workspace
         </ul>}
         <div className="sf-actions">
           <button type="button" className="sf-button" onClick={generate} disabled={busy}>{t("generate")}</button>
-          {job?.result?.download_url && <a className="sf-button sf-button--ghost" href={job.result.download_url} rel="noreferrer">{t("download")}</a>}
+          {job?.result?.download_url && <a className="sf-button sf-button--ghost" href={reportFileUrl(job.result.download_url)} rel="noreferrer">{t("download")}</a>}
         </div>
       </>}
       <div role="status">{!preview ? "" : busy ? t("preparing") : job ? t(`status.${job.status}`) : t("previewReady")}</div>
