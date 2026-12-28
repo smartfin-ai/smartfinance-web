@@ -21,7 +21,12 @@
     "requiredMonthly": "נדרשים {value} בחודש",
     "achieved": "היעד הושג",
     "onTrack": "בקצב המתוכנן",
-    "offTrack": "מתחת לקצב המתוכנן"
+    "offTrack": "מתחת לקצב המתוכנן",
+    "contributions": "הפקדות",
+    "addContribution": "הוספת הפקדה",
+    "noContributions": "עדיין לא נרשמו הפקדות.",
+    "deleteContribution": "למחוק את ההפקדה של {amount} מתאריך {date}? הסכום שנחסך יקטן בהתאם.",
+    "savedBelowContributions": "הסכום שנחסך לא יכול להיות נמוך מסך ההפקדות שנרשמו."
   },
   "recurring": {
     "subtitle": "נהלו הכנסות, הוצאות והעברות מחזוריות.",
@@ -67,7 +72,12 @@
       "succeeded": "הדוח מוכן.",
       "failed": "הפקת הדוח נכשלה."
     },
-    "previewReady": "התצוגה המקדימה מוכנה."
+    "previewReady": "התצוגה המקדימה מוכנה.",
+    "history": "דוחות קודמים",
+    "noHistory": "עדיין לא הופקו דוחות.",
+    "createdOn": "הופק בתאריך {date}",
+    "downloading": "הקובץ בדרך…",
+    "downloadError": "לא ניתן להוריד את הדוח. נסו שוב או הפיקו אותו מחדש."
   },
   "alerts": {
     "markRead": "סימון כנקראה",
@@ -100,7 +110,10 @@
       "removed": "הוסר",
       "invited": "הוזמן",
       "joined": "הצטרף",
-      "role_changed": "ההרשאה שונתה"
+      "role_changed": "ההרשאה שונתה",
+      "contribution_created": "נרשמה הפקדה",
+      "contribution_deleted": "נמחקה הפקדה",
+      "invite_revoked": "ההזמנה בוטלה"
     }
   },
   "csvImport": {
@@ -240,7 +253,6 @@
     "copyLink": "העתקת קישור להזמנה",
     "copied": "הקישור הועתק.",
     "linkUnavailable": "השרת רשם את ההזמנה אך לא סיפק קישור לשיתוף.",
-    "invited": "הוזמן",
     "removeMember": "הסרת חבר",
     "confirmRemove": "להסיר את {email} מהמרחב?",
     "inviteTitle": "הזמנה למרחב עבודה",
@@ -258,7 +270,13 @@
     "currency": "מטבע בסיס (קוד בן שלוש אותיות)",
     "delete": "מחיקת מרחב העבודה",
     "confirmDelete": "למחוק לצמיתות את {name} ואת הנתונים הכספיים שלו?",
-    "switchHint": "בחירת מרחב פותחת אותו מיד"
+    "switchHint": "בחירת מרחב פותחת אותו מיד",
+    "pendingInvites": "הזמנות ממתינות",
+    "noInvites": "אין הזמנות ממתינות.",
+    "inviteExpires": "בתוקף עד {date}",
+    "revokeInvite": "ביטול הזמנה",
+    "confirmRevoke": "לבטל את ההזמנה של {email}? הקישור שנשלח יפסיק לעבוד.",
+    "alreadyInvited": "הכתובת הזו כבר שייכת לחבר או להזמנה ממתינה."
   },
   "dashboard": {
     "accountBalances": "יתרות לפי חשבון",

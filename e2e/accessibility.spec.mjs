@@ -2,7 +2,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const publicPages = ["", "/demo", "/login", "/accessibility", "/privacy", "/missing-page"];
-const workspacePages = ["dashboard", "transactions", "accounts", "categories", "reports", "copilot"]
+const workspacePages = ["dashboard", "transactions", "accounts", "categories", "planning", "reports", "copilot", "settings"]
   .map((name) => "/w/test-space/" + name).concat("/profile");
 
 async function signIn(page, locale) {

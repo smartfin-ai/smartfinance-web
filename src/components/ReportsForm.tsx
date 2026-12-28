@@ -2,6 +2,7 @@
 
 import type { Account, Job, ReportRequest, TransactionPage } from "@smartfin-ai/sdk";
 import { useFormatter, useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { field } from "@/components/MutationForm";
@@ -14,6 +15,7 @@ export function ReportsForm({ workspaceId, locale, currency, timezone, workspace
   const t = useTranslations("reports");
   const common = useTranslations("p1");
   const format = useFormatter();
+  const router = useRouter();
   const [preview, setPreview] = useState<{ request: ReportRequest; page: TransactionPage }>();
   const [kind, setKind] = useState<ReportRequest["kind"]>("transactions");
   const [job, setJob] = useState<Job>();
@@ -58,7 +60,9 @@ export function ReportsForm({ workspaceId, locale, currency, timezone, workspace
       if (controller.signal.aborted) return;
       setJob(queued);
       const result = await api().jobs.waitFor(workspaceId, queued.id, { signal: controller.signal });
-      if (!controller.signal.aborted) setJob(result);
+      if (controller.signal.aborted) return;
+      setJob(result);
+      router.refresh();
     } catch {
       if (!controller.signal.aborted) setError(t("generateError"));
     } finally {

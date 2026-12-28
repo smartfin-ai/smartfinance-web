@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 
+import { GoalContributions } from "@/components/GoalContributions";
 import { BudgetForm, GoalForm } from "@/components/PlanningForms";
 import { LoadError } from "@/components/PageState";
 import { Link } from "@/i18n/routing";
@@ -21,7 +22,8 @@ export default async function PlanningPage({ params, searchParams }: {
   ]);
   if (!context) return <LoadError />;
   const { workspace, locale, canWrite } = context;
-  const month = monthParam(query.month) ?? todayIn(workspace.timezone).slice(0, 7);
+  const today = todayIn(workspace.timezone);
+  const month = monthParam(query.month) ?? today.slice(0, 7);
   const api = await createServerApi(locale);
   const [budgets, goals, categories] = await Promise.all([
     readApi(() => api.budgets.list(workspace.id, month)),
@@ -86,6 +88,8 @@ export default async function PlanningPage({ params, searchParams }: {
               <p className="sf-muted">{t("remaining", { value: money(remaining_amount) })} · {t("goalDue", { date: date(goal.target_date) })}</p>
               <p>{achieved ? t("achieved") : t("requiredMonthly", { value: money(required_per_month) })}</p>
               {on_track !== null && !achieved && <p className="sf-muted">{t(on_track ? "onTrack" : "offTrack")}</p>}
+              <GoalContributions {...scope} goal={goal} currency={workspace.base_currency} timezone={workspace.timezone}
+                today={today} canWrite={canWrite} />
               {canWrite && <details className="sf-editor"><summary>{common("edit")}<span className="sf-sr-only"> {goal.name}</span></summary>
                 <GoalForm key={goal.version} {...scope} goal={goal} />
               </details>}

@@ -32,8 +32,9 @@ export async function collectPersonalData(api: SmartFinanceClient) {
       readAll((cursor) => api.alerts.list(id, { limit: 200, cursor })),
       readAll((cursor) => api.activity.list(id, { limit: 200, cursor })),
     ]);
+    const contributions = (await Promise.all(goals.map(({ goal }) => api.goals.listContributions(id, goal.id)))).flat();
     workspaces.push({
-      workspace, accounts, categories, budgets, goals, recurring_rules: recurringRules, transactions, alerts,
+      workspace, accounts, categories, budgets, goals, goal_contributions: contributions, recurring_rules: recurringRules, transactions, alerts,
       own_activity: activity.filter((entry) => entry.actor_id === profile.user_id),
     });
   }
